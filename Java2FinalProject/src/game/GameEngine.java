@@ -11,13 +11,17 @@ import java.time.LocalTime;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
+import java.util.function.Supplier;
 
 /**
  * Main class which controls the gameplay
  */
 public class GameEngine 
 {	
-	// Instantiate Logging Object to be used by the class
+	/**
+	 * Instantiate Logging Object to be used by the class
+	 * 1.5 Proper use of the Static keyword
+	 */
 	final static Logger log = 
 			LogManager.getLogger();
 
@@ -28,7 +32,8 @@ public class GameEngine
 	 */
 	public static void main(String[] args) 
 	{
-		// Create locale
+		// Create locale and GameState Singleton
+		GameState gameState = GameState.getInstance();
 		Locale us = Locale.of("en", "US");
 		Locale spanish = Locale.of("es");
 
@@ -52,21 +57,14 @@ public class GameEngine
 			commonRoom.setExit("south", pantry);
 			commonRoom.setExit("west", courtyard);
 			commonRoom.setExit("east", kitchen);
-
 			pantry.setExit("north", commonRoom);
-
 			nellsRoom.setExit("south", commonRoom);
 			nellsRoom.setExit("east", nellsWorkshop);
-
 			nellsWorkshop.setExit("west", nellsRoom);
-
 			courtyard.setExit("east", commonRoom);
-
 			kitchen.setExit("west", commonRoom);
 			kitchen.setExit("south", llensRoom);
-
 			llensRoom.setExit("north", kitchen);
-
 
 			// Create the Player object
 			Player player = new Player(commonRoom);
@@ -74,10 +72,18 @@ public class GameEngine
 			// Create Helper Text
 			Helper help = new Helper();
 
-			// Introduction to the game play
-			// Use the current time to drive the introduction message
-			LocalTime currentTime = LocalTime.now();
-			GameState.getGreeting(us, currentTime);
+			/**
+			 * Introduction to the game play
+		  	 * Use the current time to drive the introduction message
+			 * 2.1 Use of lambda expressions in at least five scenarios (#4)
+			 */
+			Supplier<LocalTime> currentTime = () -> LocalTime.now();
+			
+			String greeting = gameState.getGreeting(us, currentTime);
+			
+			//System.out.println(gameState.toString());
+			
+			System.out.println(greeting);
 
 			System.out.println("""
 
@@ -136,8 +142,6 @@ public class GameEngine
 					try 
 					{
 						Action action = Action.valueOf(verb);
-						//System.out.println("Action provided: " + action);
-						//System.out.println("Noun provided: " + noun);
 
 						switch (action) 
 						{
@@ -160,6 +164,12 @@ public class GameEngine
 							System.out.println("You have quit the game.");
 							isPlaying = false;
 
+							break;
+							
+						case ROOMS:
+							
+							player.displayVisitedRooms();
+							
 							break;
 
 						case CLOSE:
@@ -297,6 +307,7 @@ public class GameEngine
 									{
 										// if so, update the player's current room to the neighboring room
 										player.setCurrentRoom(newRoom);
+										player.visitRoom(newRoom);
 										System.out.println(newRoom.getDescription());
 									}
 
@@ -371,7 +382,10 @@ public class GameEngine
 
 						case TAKE:
 
-							// Check to see if the object exists in the player's current room
+							/**
+							 * Check to see if the object exists in the player's current room
+							 * 2.2 Valid example of encapsulation in at least two scenarios
+							 */
 							InteractableObject objectToTake = player.getCurrentRoom().searchInventory(noun);
 
 							// If the object exists
@@ -439,6 +453,10 @@ public class GameEngine
 									{
 										// Use the item on the target
 										Boolean usageSuccessful = u.useItem(player.getCurrentRoom(), usageTarget);
+										
+										/*
+										 * 2.2 Valid example of encapsulation in at least two scenarios (#1)
+										 */
 										String message = u.useMessage(currentRoom);
 										
 										if (message != null && !message.isBlank())

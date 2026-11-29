@@ -136,7 +136,7 @@ public abstract class Room
 	 */
 	public Boolean hasItem(String name) 
 	{
-		return itemList.hasItem(name);
+		return itemList.getHasItem(name);
 	}
 	
 	/**

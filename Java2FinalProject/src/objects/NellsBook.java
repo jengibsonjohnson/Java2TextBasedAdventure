@@ -7,6 +7,7 @@ import enums.*;
 
 /**
  * Class for Nell's Alchemy Book which is an InteractableObject
+ * 1.3 Use of overloaded methods and/or constructors
  */
 public class NellsBook extends InteractableObject implements Takeable, Droppable, Legible, Usable, Reusable
 {

@@ -14,6 +14,7 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	private Boolean fireLit = false;
 	private Boolean woodAdded = false;
 	private Boolean ashesCreated = false;
+	private String resultMessage = null; 
 	
 	/**
 	 * Default constructor
@@ -21,7 +22,7 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	public Hearth()
 	{
 		super("HEARTH", """
-				The stone hearth is cold and dark. Freshly swept and free of ASH, it looks as though 
+				The stone hearth is cold and dark. Freshly swept and free of ASHES, it looks as though 
 				it hasn't been used recently.
 				""");
 	}
@@ -29,15 +30,35 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	@Override
 	public Boolean useItem(Room currentRoom, InteractableObject item) 
 	{
+		resultMessage = null;
+		
 		if (currentRoom instanceof Kitchen)
 		{
-			System.out.println("You are in the kitchen so you can use the HEARTH");
 			return true;
-		}
-
+//			if (targetItem instanceOf.......
+//			if(!fireLit && !woodAdded)
+//			{
+//				resultMessage = """
+//
+//						""";
+//				return false;
+//			}
+//			else if (woodAdded)
+//			{
+//				resultMessage = """
+//
+//						""";
+//				return false;
+//			}
+//			else
+//			{
+//				resultMessage = """
+//
+//						""";
+//				return true;
+			}
 		else
 		{
-			System.out.println("You cannot use HEARTH here.");
 			return false;
 		}
 	}
@@ -101,5 +122,15 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	public void setAshesCreated(Boolean ashesCreated)
 	{
 		this.ashesCreated = ashesCreated;
+	}
+	
+	/**
+	 * Creates ashes in the room the player is in
+	 * @param room
+	 */
+	public void createAshes(Room room)
+	{
+		Ashes ashes = new Ashes("ASHES","These are ashes.");
+		room.addItem(ashes);
 	}
 }

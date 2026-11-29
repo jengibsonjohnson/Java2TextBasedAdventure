@@ -7,6 +7,8 @@ import enums.*;
 
 public class Firewood extends InteractableObject implements Takeable, Droppable, Usable
 {
+	private String resultMessage = "";
+
 	public Firewood()
 	{
 		super("FIREWOOD", """
@@ -17,31 +19,82 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Room currentRoom, InteractableObject targetItem) 
 	{
-		if (currentRoom instanceof Kitchen)
-		{
-			System.out.println("You lay the FIREWOOD in the HEARTH.");
-			return true;
-		}
+		resultMessage = null;
 
-		else
+		// Check if targetItem is null
+		if (targetItem == null)
 		{
-			System.out.println("You cannot use FIREWOOD here.");
 			return false;
 		}
+
+		// Check if currentRoom is null
+		if (currentRoom == null)
+		{
+			return false;
+		}
+
+		if (currentRoom instanceof Kitchen k)
+		{
+			// Player can only set a fire in the hearth
+			if (targetItem instanceof Hearth h)
+			{
+				// If KINDLING has been used, but WOOD hasn't been added
+				if (h.getFireLit() && !h.getWoodAdded())
+				{
+					resultMessage = """
+							You lay the FIREWOOD into the HEARTH onto the glowing KINDLING. After some
+							cracking and popping, the flames catch and roar to life, filling the kitchen
+							with welcome warmth. A bed of ASHES begins to form.
+							""";
+					h.setWoodAdded(true);
+					h.setAshesCreated(true);
+						
+					// Create ashes and add them to the room
+					h.createAshes(currentRoom);
+					
+					return true;
+				}
+				// If KINDLING has NOT been added, and WOOD has not been added
+				else if (!h.getFireLit() && !h.getWoodAdded())
+				{
+					resultMessage = """
+							You set the heavy logs in the cold hearth, but they are far too thick to
+							catch on their own. You will need something smaller, like KINDLING, to get
+							a fire started here.
+							""";
+					h.setWoodAdded(true);
+					return true;
+				}
+				else 
+				{
+					resultMessage = """
+							The fire in the HEARTH is already burning strong, you do not need more
+							FIREWOOD now.
+							""";
+					return false;
+				}
+			}
+			else
+			{
+				return false;
+			}
+
+		}
+		return false;
 	}
 
 	@Override
-	public String useMessage(Room playerCurrentRoom) {
-		// TODO Auto-generated method stub
-		return null;
+	public String useMessage(Room playerCurrentRoom) 
+	{
+		return resultMessage;
 	}
 
 	@Override
 	public void drop() 
 	{
-		
+		// No special actions
 	}
 
 	@Override
@@ -53,12 +106,12 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	@Override
 	public void take() 
 	{
-
+		// No special actions
 	}
 
 	@Override
 	public String pickupMessage() 
 	{
-		return "FIREWOOD add to your inventory.";
+		return "FIREWOOD added to your inventory.";
 	}
 }

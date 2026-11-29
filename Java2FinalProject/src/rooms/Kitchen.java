@@ -12,7 +12,7 @@ public class Kitchen extends Room
 	// Constructor for superclass name and this room's description
 	public Kitchen() 
 	{
-		super("KITCHEN", """
+		super("Kitchen", """
 				You enter the kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
 				central TABLE, a cold stone HEARTH, and a vase of FLOWERS visible at a glance. The
 				Common Room is to the WEST and your room is to the SOUTH.

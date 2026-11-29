@@ -13,7 +13,7 @@ import enums.*;
  */
 public class Kindling extends InteractableObject implements Takeable, Droppable, Usable
 {
-	String resultMessage = null;
+	private String resultMessage = null;
 	
 	/**
 	 * Default constructor
@@ -25,6 +25,8 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 
 	/**
 	 * (Override) Use the item
+	 * 1.4 Use of overridden methods and/or constructors
+	 * 1.9 Proper use of @Override notation
 	 */
 	@Override
 	public Boolean useItem(Room currentRoom, InteractableObject targetItem)
@@ -49,7 +51,8 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 			// Player can only set a fire in the hearth
 			if (targetItem instanceof Hearth h)
 			{
-				if (!h.getFireLit())
+				// If KINDLING hasn't been used and FIREWOOD hasn't been added
+				if (!h.getFireLit() && !h.getWoodAdded())
 				{
 					resultMessage = """
 							After a few tries, you get a spark lit and a small fire starts to glow. Without 
@@ -57,6 +60,22 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 							FIREWOOD to feed it.
 							""";
 					h.setFireLit(true);
+					return true;
+				}
+				// If KINDLING hasn't been used but FIREWOOD has been added already
+				else if (!h.getFireLit() && h.getWoodAdded())
+				{
+					resultMessage = """
+							You lay the KINDLING into the HEARTH onto the FIREWOOD. After some cracking
+							and popping, the flames catch and roar to life, filling the kitchen with
+							welcome warmth. A bed of ASHES begins to form.
+							""";
+					h.setFireLit(true);
+					h.setAshesCreated(true);
+					
+					// Create ashes and add them to the room
+					h.createAshes(currentRoom);
+					
 					return true;
 				}
 				else
@@ -70,7 +89,6 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 			}
 			else 
 			{
-				resultMessage = "You cannot use KINDLING on " + targetItem.getName().toUpperCase();
 				return false;
 			}
 		}

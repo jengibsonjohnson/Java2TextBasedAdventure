@@ -55,6 +55,7 @@ public final class Helper
 				HELP\t\t- Display this help menu
 				INVENTORY\t- View your current inventory
 				QUIT\t\t- Exit the game
+				ROOMS\t- View your visited Rooms
 				
 				=====================
 				""";

@@ -7,6 +7,10 @@ import java.util.List;
  */
 public class Inventory 
 {
+	/**
+	 * 3.2 Use of an Array List
+	 * 
+	 */
 	private List<InteractableObject> itemList;
 
 	/**
@@ -46,21 +50,25 @@ public class Inventory
 
 	/**
 	 * Check to see if an inventory has an object
+	 * 2.1 Use of lambda expressions in at least five scenarios (#1)
+	 * 2.5 Valid object comparison in at least one scenario
 	 * @param name
 	 * @return
 	 */
-	public Boolean hasItem(String name) 
+	public Boolean getHasItem(String name) 
 	{
 		return itemList.stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
 	}
 	
 	/**
 	 * Search the inventory by keyword and return the object
+	 * 2.1 Use of lambda expressions in at least five scenarios (#2)
+	 * 4.1 Use of a variables in lambda expression
 	 * @param name
 	 * @return
 	 */
 	public InteractableObject searchInventory(String name)
 	{
-		return getInventory().stream().filter(item -> item.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+		return getInventory().stream().filter(i -> i.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
 	}
 }

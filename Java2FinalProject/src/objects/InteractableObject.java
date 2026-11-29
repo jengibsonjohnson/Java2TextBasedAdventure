@@ -6,6 +6,7 @@ import enums.*;
 
 /**
  * Base class for InteractableObject
+ * 1.2 Polymorphic class structure with use of parent classes and interfaces
  */
 public class InteractableObject 
 {

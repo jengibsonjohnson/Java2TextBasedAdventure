@@ -1,7 +1,9 @@
 package game;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.function.Supplier;
 
 import enums.*;
 import rooms.*;
@@ -10,51 +12,102 @@ import objects.*;
 
 /**
  * Handles time-of-day evaluation and localized text for the game.
+ * 2.3 Use of the Singleton pattern
+ * 1.1 Proper use of visibility modifiers
  */
 public class GameState 
 {
 	/**
+	 * 1.6 Proper use of the final keyword
+	 */
+	private static final GameState GAME_STATE_INSTANCE = new GameState();
+	private Locale currentLocale;
+	private LocalTime initializedGameTime;
+	
+	/**
+	 * Default constructor
+	 */
+	private GameState()
+	{
+		// Default locale
+		currentLocale = Locale.US;
+		initializedGameTime = LocalTime.now();
+	}
+	
+	/**
+	 * 
+	 */
+	public static GameState getInstance()
+	{
+		return GAME_STATE_INSTANCE;
+	}
+	
+	
+	/**
      * Get the correct localized greeting that matches the given time
-     *
+     * 5.1 Use of dates and times in your application
+     * 4.2 Use of at least two of the built-in functional interfaces (#1)
      * @param locale      the locale used to select the resource bundle
      * @param currentTime the time of day evaluated
      */
-	public static void getGreeting(Locale locale, LocalTime currentTime)
+	public String getGreeting(Locale locale, Supplier<LocalTime> currentTime)
 	{
-		if (!currentTime.isAfter(LocalTime.of(6, 0, 0)))
+		if (locale == null)
 		{
-			getLocalizedText(locale, "EarlyMorning");
+			return "";
 		}
-		else if (!currentTime.isAfter(LocalTime.of(11, 59, 59)))
+		
+		if (currentTime == null)
 		{
-			getLocalizedText(locale, "Morning");
+			return "";
 		}
-		else if (!currentTime.isAfter(LocalTime.of(12, 59, 59)))
+		
+		currentLocale = locale;
+		LocalTime initializedGameTime = currentTime.get();
+		
+		if (!initializedGameTime.isAfter(LocalTime.of(6, 0, 0)))
 		{
-			getLocalizedText(locale, "Noon");
+			return getLocalizedText(locale, "EarlyMorning");
 		}
-		else if (!currentTime.isAfter(LocalTime.of(20, 59, 59)))
+		else if (!initializedGameTime.isAfter(LocalTime.of(11, 59, 59)))
 		{
-			getLocalizedText(locale, "Afternoon");
+			return getLocalizedText(locale, "Morning");
+		}
+		else if (!initializedGameTime.isAfter(LocalTime.of(12, 59, 59)))
+		{
+			return getLocalizedText(locale, "Noon");
+		}
+		else if (!initializedGameTime.isAfter(LocalTime.of(20, 59, 59)))
+		{
+			return getLocalizedText(locale, "Afternoon");
 		}
 		else
 		{
-			getLocalizedText(locale, "Evening");
+			return getLocalizedText(locale, "Evening");
 		}
 	}
 	
 	/**
      * Loads the resource bundle for the specified locale, looks up the message key,
-     * and prints the resulting text to standard output.
+     * and returns the resulting text.
      *
      * @param locale the target locale for bundle
      * @param key    the key corresponding to the message
 	 */
-	public static void getLocalizedText(Locale locale, String key)
+	private String getLocalizedText(Locale locale, String key)
 	{
 		ResourceBundle rb = ResourceBundle.getBundle("Game", locale);
 		
-		System.out.println(rb.getString(key));
+		return rb.getString(key);
+	}
+	
+	/**
+	 1.4.a Including override of .toString() in at least one scenario
+	 */
+	@Override
+	public String toString()
+	{
+		return "GameState [initializedGameTime = " + initializedGameTime + ", locale = " + currentLocale + "]";
 	}
 	
 	/**
@@ -63,7 +116,7 @@ public class GameState
      * @param currentTime the simulated time to test
      * @param locale      the locale to test against the resource bundle
      */
-    public static void testGreeting(Locale locale, LocalTime currentTime) 
+    public void testGreeting(Locale locale, Supplier<LocalTime> currentTime) 
     {
         System.out.println("Testing time = " + currentTime + " & locale = " + locale);
         

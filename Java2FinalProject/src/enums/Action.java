@@ -7,6 +7,7 @@ import rooms.*;
 
 /**
  * Enum for Player Actions
+ * 1.8 Use of enumerations (enums)
  */
 public enum Action 
 {
@@ -24,5 +25,6 @@ public enum Action
 	//Single-word actions
 	HELP,
 	INVENTORY,
-	QUIT
+	QUIT,
+	ROOMS
 }
