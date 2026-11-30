@@ -18,5 +18,8 @@ public interface Takeable
 	/** 
 	 * Message presented to player when attempting to take object 
 	 */
-	public String pickupMessage();
+	default public String pickupMessage(InteractableObject item) 
+	{
+		return item.getName() + " was added to your inventory.";
+	}
 }

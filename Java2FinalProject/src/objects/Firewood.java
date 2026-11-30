@@ -98,20 +98,8 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	}
 
 	@Override
-	public String dropMessage() 
-	{
-		return "FIREWOOD removed from your inventory.";
-	}
-
-	@Override
 	public void take() 
 	{
 		// No special actions
-	}
-
-	@Override
-	public String pickupMessage() 
-	{
-		return "FIREWOOD added to your inventory.";
 	}
 }

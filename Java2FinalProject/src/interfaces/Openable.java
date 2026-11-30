@@ -1,10 +1,17 @@
-package objects;
+package interfaces;
+
+import rooms.*;
 
 /**
  * Openable Interface, indicated that an object can be opened or closed
  */
 public interface Openable 
 {
+	/** 
+	 * Message presented to player when attempting to use object 
+	 */
+	public String openMessage();
+	
 	/**
 	 * Open the object
 	 */
@@ -19,6 +26,6 @@ public interface Openable
 	 * Check whether the object is open or closed
 	 * @return	isOpen flag
 	 */
-	public Boolean isOpen();
+	public Boolean isLocked();
 	
 }

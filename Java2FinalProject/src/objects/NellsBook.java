@@ -11,19 +11,21 @@ import enums.*;
  */
 public class NellsBook extends InteractableObject implements Takeable, Droppable, Legible, Usable, Reusable
 {
-	private CommonRoom commonRoom;
-	private String pickupMessage = "You have added BOOK to your inventory";
-	private String dropMessage = "You have removed BOOK from your inventory.";
+	private String resultMessage = null;
+	private NellsRoom nellsRoom;
 	private String text = """
+			
+			The BOOK falls open to a recipe towards the middle. The pages crackle from being dampened 
+			and dried several times. You remember that Nell got this BOOK from Old Martha Whittle, 
+			the local witch and alchemist.
 
 			You see Nell's hasty script in the margin for a TONIC of clarity:
 
 			\tText calls for nightshade, but a gentler herb works better!
 			\tSteep three petals of red ROSE, pollen of white LILY
-			\tThe mixture will boil violently until you temper with a pinch of ASH.
+			\tThe mixture will boil violently until tempered with a pinch of ASHES.
 
 			\tMust gather fresh KINDLING before attempting another batch!
-
 			""";
 	private boolean hasBeenRead = false;
 
@@ -33,6 +35,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	public NellsBook()
 	{
 		super("BOOK", """
+				
 				The BOOK falls open to a recipe towards the middle. The pages crackle from being dampened
 				and dried several times. You remember that Nell got this BOOK from Old Martha Whittle, 
 				the local witch and alchemist.
@@ -43,13 +46,13 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	}
 
 	/**
-	 * Constructor with the Common Room input to tie the room to the book
+	 * Overloaded Constructor with the Common Room input to tie the room to the book
 	 * @param commonRoom	Room object
 	 */
-	public NellsBook(CommonRoom commonRoom) 
+	public NellsBook(NellsRoom nellsRoom) 
 	{
 		this();
-		this.commonRoom = commonRoom;
+		this.nellsRoom = nellsRoom;
 	}
 
 	/**
@@ -58,16 +61,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public void take()
 	{
-		commonRoom.removeBookFromRoomDescription();
-	}
-
-	/**
-	 * Message presented to player when attempting to take object
-	 */
-	@Override
-	public String pickupMessage()
-	{
-		return pickupMessage;
+		nellsRoom.removeBookFromRoomDescription();
 	}
 
 	/**
@@ -76,16 +70,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public void drop()
 	{
-		commonRoom.addBookToRoomDescription();
-	}
-
-	/**
-	 *  Message presented to player when attempting to drop object
-	 */
-	@Override
-	public String dropMessage()
-	{
-		return dropMessage;
+		nellsRoom.addBookToRoomDescription();
 	}
 
 	/**
@@ -122,6 +107,8 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public Boolean useItem(Room currentRoom, InteractableObject item)
 	{	
+		resultMessage = null;
+
 		return true;
 	}
 
@@ -131,6 +118,8 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public String useMessage(Room playerCurrentRoom) 
 	{
-		return "You used the book!";
+		return resultMessage;
 	}
+
+
 }

@@ -74,15 +74,15 @@ public class GameEngine
 
 			/**
 			 * Introduction to the game play
-		  	 * Use the current time to drive the introduction message
+			 * Use the current time to drive the introduction message
 			 * 2.1 Use of lambda expressions in at least five scenarios (#4)
 			 */
 			Supplier<LocalTime> currentTime = () -> LocalTime.now();
-			
+
 			String greeting = gameState.getGreeting(us, currentTime);
-			
+
 			//System.out.println(gameState.toString());
-			
+
 			System.out.println(greeting);
 
 			System.out.println("""
@@ -165,11 +165,11 @@ public class GameEngine
 							isPlaying = false;
 
 							break;
-							
+
 						case ROOMS:
-							
+
 							player.displayVisitedRooms();
-							
+
 							break;
 
 						case CLOSE:
@@ -220,7 +220,7 @@ public class GameEngine
 
 								// Tell the user it was dropped from their inventory
 								d.drop();
-								System.out.println(d.dropMessage());
+								System.out.println(d.dropMessage(objectToDrop));
 							}
 
 							else
@@ -326,6 +326,50 @@ public class GameEngine
 
 							break;
 
+						case KNOCK:
+
+							InteractableObject knockTarget;
+
+							// If the Player just typed knock, prompt for target
+							if (noun.isBlank())
+							{
+								System.out.println("Knock on what?");
+								noun = sc.nextLine().toUpperCase().trim();
+
+								// If the Player does not provide a target
+								if (noun.isBlank())
+								{
+									System.out.println("Nothing was chosen.");
+									break;
+								}
+							}
+
+							// First try exactly what the Player typed
+							knockTarget = player.getCurrentRoom().searchInventory(noun);
+
+							// If not found and they typed "ON X", remove the ON and try again
+							if (knockTarget == null && noun.startsWith("ON "))
+							{
+								noun = noun.substring(3).trim();
+								knockTarget = player.getCurrentRoom().searchInventory(noun);
+							}
+
+							if (knockTarget instanceof Knockable k)
+							{
+								k.knock(player);
+								System.out.println(k.getKnockMessage());
+							}
+							else if (knockTarget == null)
+							{
+								System.out.println("You don't see that here.");
+							}
+							else
+							{
+								System.out.println("You cannot knock on that.");
+							}
+
+							break;
+
 						case OPEN:
 
 							// CHeck if the object exists in the player's inventory or their current room
@@ -344,6 +388,7 @@ public class GameEngine
 							if (objectToOpen != null && objectToOpen instanceof Openable o) 
 							{
 								o.open();
+								System.out.println(o.openMessage());
 							} 
 							else 
 							{
@@ -402,8 +447,17 @@ public class GameEngine
 
 									// Tell the user it was added to their inventory
 									t.take();
-									System.out.println(t.pickupMessage());
+									System.out.println(t.pickupMessage(objectToTake));
 								}
+
+								// Check if the object is collectable
+								else if (objectToTake instanceof Collectable c)
+								{
+									c.canCollect(player, objectToTake);
+									System.out.println(c.collectMessage(objectToTake));
+
+								}
+
 								// If cannot be picked up, tell the player they cannot take that
 								else
 								{
@@ -453,12 +507,12 @@ public class GameEngine
 									{
 										// Use the item on the target
 										Boolean usageSuccessful = u.useItem(player.getCurrentRoom(), usageTarget);
-										
+
 										/*
 										 * 2.2 Valid example of encapsulation in at least two scenarios (#1)
 										 */
 										String message = u.useMessage(currentRoom);
-										
+
 										if (message != null && !message.isBlank())
 										{
 											System.out.println(message);											
@@ -467,7 +521,7 @@ public class GameEngine
 										{
 											System.out.println("You cannot use " + objectToUse.getName() + " on " + usageTarget.getName() + ".");
 										}
-										
+
 										if (usageSuccessful)
 										{
 											if (!(objectToUse instanceof Reusable))

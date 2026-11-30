@@ -6,9 +6,10 @@ import interfaces.*;
 import enums.*;
 
 
-public class Rose extends InteractableObject implements Takeable, Droppable, Usable
+public class Rose extends Ingredient
 {
-
+	private String resultMessage = null;
+	
 	public Rose() 
 	{
 		super("ROSE", """
@@ -18,45 +19,39 @@ public class Rose extends InteractableObject implements Takeable, Droppable, Usa
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Room currentRoom, InteractableObject targetItem) 
 	{
-		// TODO Auto-generated method stub
-		return null;
+		resultMessage = null;
+		
+		if (currentRoom instanceof Kitchen k)
+		{
+			if (targetItem instanceof CookingPot p)
+			{
+				p.addIngredient(this, currentRoom);
+				resultMessage = p.getResultMessage();
+				return true;
+			}
+		}
+		
+		return false;
 	}
 
 	@Override
 	public String useMessage(Room playerCurrentRoom) 
 	{
-		// TODO Auto-generated method stub
-		return null;
+		return resultMessage;
 	}
 
 	@Override
 	public void drop() 
 	{
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public String dropMessage() 
-	{
-		// TODO Auto-generated method stub
-		return null;
+		// No special action
 	}
 
 	@Override
 	public void take() 
 	{
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public String pickupMessage() 
-	{
-		// TODO Auto-generated method stub
-		return null;
+		// No special action
 	}
 
 }

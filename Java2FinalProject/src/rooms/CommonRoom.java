@@ -20,14 +20,12 @@ public class CommonRoom extends Room
 		super("Common Room", """
 				A cozy, well-maintained common room. A sturdy CHAIR and a worn BENCH sit nearby. Nell's 
 				room is to the NORTH of you, the pantry to the SOUTH, a heavy wooden FRONT DOOR to the 
-				WEST opens out to a courtyard, and the kitchen lies to the EAST. There is a BOOK laying 
-				open on the BENCH.
+				WEST opens out to a courtyard, and the kitchen lies to the EAST. 
 				""",
 				"""
 				The common room is warm and inviting, clearly the heart of the house. Years of use have 
 				smoothed the arms of the sturdy CHAIR and left the BENCH polished in places. A faint 
-				scent of herbs and freshly baked bread drifts in from the kitchen. The open BOOK on the 
-				bench appears well read, its pages dog-eared and marked by frequent visits.
+				scent of herbs and freshly baked bread drifts in from the kitchen. 
 				""");
 
 		InteractableObject chair = new InteractableObject("CHAIR","""
@@ -40,48 +38,11 @@ public class CommonRoom extends Room
 				regular use, yet it remains as sturdy as the day it was built.
 				""");
 		frontDoor = new FrontDoor();
-		NellsBook book = new NellsBook(this);
+
 
 		super.addItem(chair);
 		super.addItem(bench);
-		super.addItem(book);
 		super.addItem(frontDoor);
-	}
-
-	/**
-	 * Remove the BOOK from the room description if the Player takes it
-	 */
-	public void removeBookFromRoomDescription()
-	{
-		this.setDescription("""
-				A cozy, well-maintained common room. A sturdy CHAIR and a worn BENCH sit nearby. Nell's 
-				room is to the NORTH of you, your room to the SOUTH, a heavy wooden FRONT DOOR to the 
-				WEST opens out to a courtyard, and the kitchen lies to the EAST.
-				""");
-		this.setExaminationDescription("""
-				The common room is warm and inviting, clearly the heart of the house. Years of use have 
-				smoothed the arms of the sturdy CHAIR and left the BENCH polished in places. A faint 
-				scent of herbs and freshly baked bread drifts in from the kitchen.
-				""");
-	}
-
-	/**
-	 * Add the BOOK from the room description if the Player takes it
-	 */
-	public void addBookToRoomDescription()
-	{
-		this.setDescription("""
-				A cozy, well-maintained common room. A sturdy CHAIR and a worn BENCH sit nearby. Nell's 
-				room is to the NORTH of you, your room to the SOUTH, a heavy wooden FRONT DOOR to the 
-				WEST opens out to a courtyard, and the kitchen lies to the EAST. There is a BOOK laying 
-				open on the BENCH.
-				""");
-		this.setExaminationDescription("""
-				The common room is warm and inviting, clearly the heart of the house. Years of use have 
-				smoothed the arms of the sturdy CHAIR and left the BENCH polished in places. A faint 
-				scent of herbs and freshly baked bread drifts in from the kitchen. The open book on the 
-				bench appears well read, its pages dog-eared and marked by frequent visitors.
-				""");
 	}
 
 	/**

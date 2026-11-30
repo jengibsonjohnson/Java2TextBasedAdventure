@@ -61,25 +61,13 @@ public class Bread extends InteractableObject implements Takeable, Droppable, Ed
 	@Override
 	public void drop() 
 	{
-
-	}
-
-	@Override
-	public String dropMessage() 
-	{
-		return "BREAD was removed from your inventory.";
+		// No special action
 	}
 
 	@Override
 	public void take() 
 	{
-		
-	}
-
-	@Override
-	public String pickupMessage() 
-	{
-		return "BREAD was added to your inventory.";
+		// No special action	
 	}
 
 }

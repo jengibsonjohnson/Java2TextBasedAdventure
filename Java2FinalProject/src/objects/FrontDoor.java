@@ -1,5 +1,8 @@
 package objects;
 
+import interfaces.*;
+import rooms.*;
+
 /**
  * Class for the Front Door InteractableObject
  */
@@ -7,6 +10,7 @@ public class FrontDoor extends InteractableObject implements Openable
 {
 	// Variables
 	private Boolean isOpen = true;
+	private String resultMessage = null;
 
 	/**
 	 * Default constructor
@@ -14,6 +18,7 @@ public class FrontDoor extends InteractableObject implements Openable
 	public FrontDoor()
 	{
 		super("FRONT DOOR", """
+				
 				This sturdy front door has clearly weathered many seasons. Its iron hinges are slightly
 				tarnished, but the door itself remains solid and dependable.
 				""");
@@ -24,14 +29,20 @@ public class FrontDoor extends InteractableObject implements Openable
 	 */
 	public void open()
 	{
+		resultMessage = null;
+		
 		if(isOpen == false)
 		{
 			this.isOpen = true;
-			System.out.println("You open the FRONT DOOR with a squeak. To the WEST, you can see the courtyard beyond.");
+			resultMessage = """
+					
+					You open the FRONT DOOR with a squeak. To the WEST, you can see the courtyard 
+					beyond.
+					""";
 		}
 		else
 		{
-			System.out.println("The FRONT DOOR is already open.");
+			resultMessage = "\nThe FRONT DOOR is already open.";
 		}
 	}
 
@@ -43,14 +54,15 @@ public class FrontDoor extends InteractableObject implements Openable
 		if(isOpen == true)
 		{
 			this.isOpen = false;			
-			System.out.println("""
+			resultMessage = """
+					
 					The FRONT DOOR closes with a sharp squeak of its iron hinges. The draft you felt
 					previously is gone.
-					""");
+					""";
 		}
 		else
 		{
-			System.out.println("The FRONT DOOR is already closed.");
+			resultMessage = "\nThe FRONT DOOR is already closed.";
 		}
 	}
 
@@ -61,5 +73,17 @@ public class FrontDoor extends InteractableObject implements Openable
 	public Boolean isOpen()
 	{
 		return isOpen;
+	}
+
+	@Override
+	public String openMessage() 
+	{
+		return resultMessage;
+	}
+
+	@Override
+	public Boolean isLocked() {
+		// TODO Auto-generated method stub
+		return null;
 	}	
 }

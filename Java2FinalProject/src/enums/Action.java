@@ -17,6 +17,7 @@ public enum Action
 	EAT,
 	EXAMINE,
 	GO,
+	KNOCK,
 	OPEN,
 	READ,
 	TAKE,

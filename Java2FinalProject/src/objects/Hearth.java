@@ -1,9 +1,7 @@
 package objects;
 
-import interfaces.Reusable;
-import interfaces.Usable;
-import rooms.Kitchen;
-import rooms.Room;
+import interfaces.*;
+import rooms.*;
 
 /**
  * Class for Hearth InteractableObejct
@@ -130,7 +128,7 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	 */
 	public void createAshes(Room room)
 	{
-		Ashes ashes = new Ashes("ASHES","These are ashes.");
+		Ashes ashes = new Ashes();
 		room.addItem(ashes);
 	}
 }

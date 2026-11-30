@@ -7,14 +7,14 @@ import java.util.ArrayList;
 import enums.*;
 
 /**
- * 3.1 Appropriate use of a Generic Class
- * @param <T>
+ * Class for CookingPot, where the Player will create the Tonic of Clarity
  */
-public class CookingPot <T extends InteractableObject> extends InteractableObject implements Usable, Reusable
+public class CookingPot extends InteractableObject implements Usable, Reusable
 {
-	private ArrayList<T> ingredients;
+	private ArrayList<Ingredient> ingredients;
 	private Boolean isBrewed;
 	private Boolean isBoiling;
+	private String resultMessage = null;
 
 	/**
 	 * Default constructor, sets up list for ingredients
@@ -22,7 +22,8 @@ public class CookingPot <T extends InteractableObject> extends InteractableObjec
 	public CookingPot()
 	{
 		super("COOKING POT","""
-				Description for cooking pot
+				A black iron pot hangs over the hearth. A murky liquid fills the bottom, releasing an 
+				acrid smell that immediately discourages you from drinking it.
 				""");
 
 		ingredients = new ArrayList<>();
@@ -52,15 +53,75 @@ public class CookingPot <T extends InteractableObject> extends InteractableObjec
 
 	/**
 	 * Add an ingredient to the pot
+	 * 2.1 Use of lambda expressions in at least five scenarios (#5)
 	 * @param ingredient
 	 */
-	public void addIngredient(T ingredient) 
+	public void addIngredient(Ingredient ingredient, Room currentRoom) 
 	{
+		resultMessage = null;
+		
+		if (ingredient == null)
+		{
+			return;
+		}
+		
 		// Check that the ingredient being passed is not null
 		if (ingredient != null)
 		{
-			// And the ingredient hasn't already been added
+			// Check if the ingredient being added doesn't match what's already there
+			if (getIngredients().stream().noneMatch(item -> item.getName().equalsIgnoreCase(ingredient.getName())))
+			{
+				// Add the ingredient hasn't already been added
+				ingredients.add(ingredient);
 
+				// Check if all the ingredients have been added
+				if (hasAllIngredients(this))
+				{
+					this.isBrewed = true;
+					this.isBoiling = false;
+					resultMessage = """
+							As you swirl the mixture around, you see the liquid turn a shimmery blue. 
+							According to Nell's notes, this is the TONIC she was trying to create.
+							""";
+					
+					if (currentRoom instanceof Kitchen k)
+					{
+						Tonic tonic = new Tonic();
+						k.addItem(tonic);
+					}
+					
+				}
+				else
+				{
+					boolean hasRose = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("ROSE"));
+					boolean hasLily = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("LILY"));
+					
+					if (hasRose && hasLily)
+					{
+						this.isBoiling = true;
+						resultMessage = """
+								The mixture starts to boil violently, gurgling and roiling. According 
+								to Nell's notes, a pinch of ASHES should calm it.
+								""";
+					}
+					else if (hasRose)
+					{
+						resultMessage = """
+								The velvety red petal of the ROSE sink into the mixture with a soft hiss.
+								""";
+					}
+					else if (hasLily)
+					{
+						resultMessage = """
+								The thin white petals of the LILY sink into the mixture with a soft hiss.
+								""";
+					}
+				}
+			}
+			else
+			{
+				resultMessage = "That ingredient is already in the COOKING POT.";
+			}
 		}
 	}
 
@@ -68,7 +129,7 @@ public class CookingPot <T extends InteractableObject> extends InteractableObjec
 	 * Get the ingredients already added to the pot
 	 * @return
 	 */
-	public ArrayList<T> getIngredient()
+	public ArrayList<Ingredient> getIngredients()
 	{
 		return ingredients;
 	}
@@ -76,11 +137,41 @@ public class CookingPot <T extends InteractableObject> extends InteractableObjec
 	/**
 	 * Check for whether the cooking pot has all the ingredients
 	 * 3.1.a. Use of an Upper-bounded, lower-bounded, or unbounded wildcard when using the generic class
+	 * @param pot
 	 * @return
 	 */
-	public Boolean hasAllIngredients()
+	public static Boolean hasAllIngredients(CookingPot pot)
 	{
-		return false;
+		if (pot == null)
+		{
+			return false;
+		}
+
+		boolean hasRose = pot.getIngredients().stream()
+				.anyMatch(item -> 
+					item != null &&
+					item.getName() != null &&
+					item.getName().equalsIgnoreCase("ROSE"));
+		boolean hasLily = pot.getIngredients().stream()
+				.anyMatch(item -> 
+					item != null &&
+					item.getName() != null &&	
+					item.getName().equalsIgnoreCase("LILY"));
+		boolean hasAshes = pot.getIngredients().stream()
+				.anyMatch(item -> 
+					item != null &&
+					item.getName() != null &&	
+					item.getName().equalsIgnoreCase("ASHES"));
+
+		if (hasRose && hasLily && hasAshes)
+		{
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+
 	}
 
 	/**
@@ -99,5 +190,14 @@ public class CookingPot <T extends InteractableObject> extends InteractableObjec
 	public Boolean isBoiling()
 	{
 		return isBoiling;
+	}
+	
+	/**
+	 * Get the result message
+	 * @return
+	 */
+	public String getResultMessage()
+	{
+		return resultMessage;
 	}
 }

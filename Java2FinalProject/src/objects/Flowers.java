@@ -44,15 +44,8 @@ public class Flowers extends InteractableObject
 		if(!hasBeenExamined)
 		{
 			// Create the new flower objects
-			InteractableObject daisy = new InteractableObject("DAISY","""
-					A handful of daisies with elongated white petals and a butter-yellow center.
-					""");
-
-			InteractableObject sage = new InteractableObject("SAGE","""
-					A bundle of late-season sage with silvery-green leaves toughened by the 
-					approaching cold. Crushing a leaf releases a sharp, earthy scent.
-					""");
-
+			Daisy daisy = new Daisy();
+			Sage sage = new Sage();
 			Rose rose = new Rose();
 			Lily lily = new Lily();
 

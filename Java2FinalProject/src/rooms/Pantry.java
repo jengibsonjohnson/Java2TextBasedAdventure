@@ -13,7 +13,23 @@ public class Pantry extends Room
 	// Constructor for superclass name and this room's description
 	public Pantry() 
 	{
-		super("Pantry", "Pantry Description","Pantry examination");
+		super("Pantry", """
+				A narrow pantry occupies this small space. Wooden shelves line the walls from floor 
+				to ceiling, crowded with jars, sacks, and storage bins. The air is cool and dry, 
+				carrying the faint scents of flour, herbs, and old wood. Everything appears neatly 
+				organized, though a thin layer of dust has settled on some of the less-used items.
+				""",
+				"""
+				Among the pantry's contents, an EMPTY BOTTLE and a pair of SPICE JARS stand 
+				out as items worth examining more closely. The remaining dry goods appear 
+				mundane.
+				""");
+		
+		SpiceJars spiceJars = new SpiceJars();
+		Bottle emptyBottle = new Bottle();
+		
+		addItem(spiceJars);
+		addItem(emptyBottle);
 	}
 
 	/**
@@ -22,16 +38,14 @@ public class Pantry extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println(getRoomName());
+		System.out.println("You are in your home's " + getRoomName() + "\n\n");
 		System.out.println(getExaminationDescription());
 	}
-	
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
+
 	@Override
-	public void onEnter(Player player, GameState state)
+	public void onEnter(Player player, GameState state) 
 	{
+		// TODO Auto-generated method stub
 		
 	}
 }

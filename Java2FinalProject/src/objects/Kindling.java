@@ -109,30 +109,12 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	}
 
 	/**
-	 * Message presented to player when attempting to take object
-	 */
-	@Override
-	public String pickupMessage()
-	{
-		return "KINDLING addded to your inventory.";
-	}
-
-	/**
 	 * Drop the object and remove from inventory
 	 */
 	@Override	
 	public void drop()
 	{
 		// No special actions
-	}
-
-	/**
-	 * Message presented to player when attempting to drop object
-	 */
-	@Override
-	public String dropMessage()
-	{
-		return "KINDLING was removed from your inventory.";
 	}
 
 	/**

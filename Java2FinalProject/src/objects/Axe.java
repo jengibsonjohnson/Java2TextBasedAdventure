@@ -39,22 +39,11 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	}
 
 	@Override
-	public String dropMessage() 
-	{
-		return "AXE removed from your inventory.";
-	}
-
-	@Override
 	public void take() 
 	{
 
 	}
 
-	@Override
-	public String pickupMessage() 
-	{
-		return "AXE add to your inventory.";
-	}
 }
 
 

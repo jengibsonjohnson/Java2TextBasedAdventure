@@ -5,23 +5,38 @@ import rooms.*;
 import interfaces.*;
 import enums.*;
 
-
-public class Ashes extends InteractableObject implements Takeable, Droppable, Usable
+/**
+ * Class for Ashes, created by combining Kindling and Firewood in Hearth
+ */
+public class Ashes extends Ingredient
 {
-
 	private String resultMessage = null;
-	
-	public Ashes(String objectName, String objectDescription) 
+
+	/**
+	 * Default constructor
+	 */
+	public Ashes() 
 	{
-		super(objectName, objectDescription);
-		// TODO Auto-generated constructor stub
+		super("ASHES", """
+					The powdery remains of burned wood. It is now cool and gray and coats your fingers.	
+						""");
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
-		
+
+		if (currentRoom instanceof Kitchen k)
+		{
+			if (targetItem instanceof CookingPot p)
+			{
+				p.addIngredient(this, currentRoom);
+				resultMessage = p.getResultMessage();
+				return true;
+			}
+		}
+
 		return false;
 	}
 
@@ -38,21 +53,8 @@ public class Ashes extends InteractableObject implements Takeable, Droppable, Us
 	}
 
 	@Override
-	public String dropMessage() 
-	{
-		return "ASHES removed from your inventory.";
-	}
-
-	@Override
 	public void take() 
 	{
 		// No special actions
 	}
-
-	@Override
-	public String pickupMessage() 
-	{
-		return "ASHES added to your inventory.";
-	}
-
 }

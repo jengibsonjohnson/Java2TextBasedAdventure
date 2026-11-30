@@ -43,7 +43,7 @@ public class Kitchen extends Room
 		InteractableObject bread = new Bread();
 		InteractableObject hearth = new Hearth();
 		InteractableObject flowers = new Flowers(this);	
-		InteractableObject cookingPot = new CookingPot();	
+		CookingPot cookingPot = new CookingPot();	
 		InteractableObject firetools = new FireTools(this);
 		
 		super.addItem(table);
@@ -62,7 +62,7 @@ public class Kitchen extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println(getRoomName());
+		System.out.println("You are in the " + getRoomName() + "\n\n");
 		System.out.println(getExaminationDescription());
 	}
 	

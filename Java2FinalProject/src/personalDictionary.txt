@@ -6,3 +6,5 @@ takeable
 openable
 interactable
 gameplay
+brewable
+collectable
