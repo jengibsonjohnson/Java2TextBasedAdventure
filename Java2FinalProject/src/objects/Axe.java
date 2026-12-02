@@ -20,7 +20,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) {
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject item) {
 		// TODO Auto-generated method stub
 		return null;
 	}

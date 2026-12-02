@@ -90,7 +90,7 @@ public class GameState
 	/**
      * Loads the resource bundle for the specified locale, looks up the message key,
      * and returns the resulting text.
-     *
+     * 5.3.a Use of a Resource Bundle
      * @param locale the target locale for bundle
      * @param key    the key corresponding to the message
 	 */

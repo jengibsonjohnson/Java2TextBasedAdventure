@@ -26,7 +26,7 @@ public class Hearth extends InteractableObject implements Usable, Reusable
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject item) 
 	{
 		resultMessage = null;
 		

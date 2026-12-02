@@ -19,7 +19,7 @@ public class Lily extends Ingredient
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject targetItem) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
 		
@@ -27,7 +27,7 @@ public class Lily extends Ingredient
 		{
 			if (targetItem instanceof CookingPot p)
 			{
-				p.addIngredient(this, currentRoom);
+				p.addIngredient(this, currentRoom, player);
 				resultMessage = p.getResultMessage();
 				return true;
 			}

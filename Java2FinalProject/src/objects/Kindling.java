@@ -29,7 +29,7 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 * 1.9 Proper use of @Override notation
 	 */
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject targetItem)
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem)
 	{
 		resultMessage = null;
 		

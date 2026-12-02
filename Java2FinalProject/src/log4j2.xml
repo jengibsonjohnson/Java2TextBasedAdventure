@@ -17,12 +17,13 @@
     </RollingFile>
     
     <Console name="Console">
+    <ThresholdFilter level="error" onMatch="ACCEPT" onMismatch="DENY"/>
       <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [%logger{36}] - %msg%n"/>
     </Console>
   </Appenders>
   
   <Loggers>
-    <Logger name="LoggingExample" level="debug">
+    <Logger name="game.GameEngin" level="debug">
       <AppenderRef ref="fileLogger" level="debug"/>
     </Logger>
     <Root level="all">

@@ -125,21 +125,16 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		{
 			knockMessage = """
 					
-					Relief fills Nell's voice for the first time all day.
-
 					"You finished it? Thank you."
 
-					A thump sounds from inside the workshop, followed by a sharp intake of breath.
+					Relief fills Nell's voice for the first time all day. A thump sounds from inside 
+					the workshop, followed by a sharp intake of breath.
 
 					"I don't know how much longer I could've held on."
 
 					The silence stretches for several seconds.
 
-					"I'm so sorry, Llen."
-
-					Another pause.
-
-					"...For earlier... what I did to you. For all of it."
+					"I'm so sorry, Llen... For earlier... what I did to you. For all of it."
 
 					You hear movement near the door.
 

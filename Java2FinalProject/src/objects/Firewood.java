@@ -19,7 +19,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject targetItem) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
 

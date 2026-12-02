@@ -23,7 +23,7 @@ public class Bread extends InteractableObject implements Takeable, Droppable, Ed
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject item) 
 	{
 		// TODO Auto-generated method stub
 		return null;

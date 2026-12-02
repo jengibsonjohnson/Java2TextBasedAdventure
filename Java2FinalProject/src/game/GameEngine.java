@@ -20,11 +20,85 @@ public class GameEngine
 {	
 	/**
 	 * Instantiate Logging Object to be used by the class
+	 * Create locale and GameState Singleton
 	 * 1.5 Proper use of the Static keyword
 	 */
-	final static Logger log = 
-			LogManager.getLogger();
+	final static Logger log = LogManager.getLogger();
+	private static Player player;
+	private static Helper helper;
+	private static GameState gameState = GameState.getInstance();
+	private static Locale us = Locale.of("en", "US");
+	// private Locale spanish = Locale.of("es");
 
+	private static GameData initializeGame()
+	{
+		// Instantiate room objects
+		CommonRoom commonRoom = new CommonRoom();
+		Kitchen kitchen = new Kitchen();
+		NellsRoom nellsRoom = new NellsRoom();
+		NellsWorkshop nellsWorkshop = new NellsWorkshop();
+		Pantry pantry = new Pantry();
+		Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());
+		LlensRoom llensRoom = new LlensRoom();
+
+		// Set up exits
+		commonRoom.setExit("north", nellsRoom);
+		commonRoom.setExit("south", pantry);
+		commonRoom.setExit("west", courtyard);
+		commonRoom.setExit("east", kitchen);
+		pantry.setExit("north", commonRoom);
+		nellsRoom.setExit("south", commonRoom);
+		nellsRoom.setExit("east", nellsWorkshop);
+		nellsWorkshop.setExit("west", nellsRoom);
+		courtyard.setExit("east", commonRoom);
+		kitchen.setExit("west", commonRoom);
+		kitchen.setExit("south", llensRoom);
+		llensRoom.setExit("north", kitchen);
+
+		// Create the Player object
+		Player player = new Player(commonRoom);
+		
+		// Create the Game Data instance
+		GameData gameData = new GameData(player, new Helper());
+		
+		// Log game is initialized
+		log.info("Game Initialized");
+		
+		/**
+		 * Introduction to the game play
+		 * Use the current time to drive the introduction message
+		 * 2.1 Use of lambda expressions in at least five scenarios (#4)
+		 * 5.3 Proper use of String localization
+		 */
+		Supplier<LocalTime> currentTime = () -> LocalTime.now();
+
+		String greeting = gameState.getGreeting(us, currentTime);
+
+		//System.out.println(gameState.toString());
+
+		System.out.println(greeting);
+
+		System.out.println("""
+
+				You know you are in your house. But you are on the floor.
+
+				Snow drifts in lazily through the open FRONT DOOR and settles near you. You simply 
+				stare at it for a moment, confused.
+
+				Then the pain arrives. A throbbing ache in your shoulder and a burning heat on your 
+				cheek. Every muscle protests as you force yourself upright. You touch your shoulder 
+				and pull away your hand with a hiss. The injuries are fresh, but what happened?
+
+				As you stand up, fighting the dizzyness, you search your memory. The last thing you 
+				recall is an argument with your twin sister, Nell. 
+
+				Raised voices. Anger. Fright. Then, nothing but darkness.
+
+				Nell is nowhere to be seen.
+				""");
+
+		return gameData;
+	}
 
 	/**
 	 * Main method which controls the overall gameplay
@@ -32,86 +106,21 @@ public class GameEngine
 	 */
 	public static void main(String[] args) 
 	{
-		// Create locale and GameState Singleton
-		GameState gameState = GameState.getInstance();
-		Locale us = Locale.of("en", "US");
-		Locale spanish = Locale.of("es");
-
 		try 
 		{
-
 			Scanner sc = new Scanner(System.in);
 			boolean isPlaying = true;
 
-			// Instantiate room objects
-			CommonRoom commonRoom = new CommonRoom();
-			Kitchen kitchen = new Kitchen();
-			NellsRoom nellsRoom = new NellsRoom();
-			NellsWorkshop nellsWorkshop = new NellsWorkshop();
-			Pantry pantry = new Pantry();
-			Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());
-			LlensRoom llensRoom = new LlensRoom();
-
-			// Set up exits
-			commonRoom.setExit("north", nellsRoom);
-			commonRoom.setExit("south", pantry);
-			commonRoom.setExit("west", courtyard);
-			commonRoom.setExit("east", kitchen);
-			pantry.setExit("north", commonRoom);
-			nellsRoom.setExit("south", commonRoom);
-			nellsRoom.setExit("east", nellsWorkshop);
-			nellsWorkshop.setExit("west", nellsRoom);
-			courtyard.setExit("east", commonRoom);
-			kitchen.setExit("west", commonRoom);
-			kitchen.setExit("south", llensRoom);
-			llensRoom.setExit("north", kitchen);
-
-			// Create the Player object
-			Player player = new Player(commonRoom);
-
-			// Create Helper Text
-			Helper help = new Helper();
-
-			/**
-			 * Introduction to the game play
-			 * Use the current time to drive the introduction message
-			 * 2.1 Use of lambda expressions in at least five scenarios (#4)
-			 */
-			Supplier<LocalTime> currentTime = () -> LocalTime.now();
-
-			String greeting = gameState.getGreeting(us, currentTime);
-
-			//System.out.println(gameState.toString());
-
-			System.out.println(greeting);
-
-			System.out.println("""
-
-					You know you are in your house. But you are on the floor.
-
-					Snow drifts in lazily through the open FRONT DOOR and settles near you. You simply 
-					stare at it for a moment, confused.
-
-					Then the pain arrives. A throbbing ache in your shoulder and a burning heat on your 
-					cheek. Every muscle protests as you force yourself upright. You touch your shoulder 
-					and pull away your hand with a hiss. The injuries are fresh, but what happened?
-
-					As you stand up, fighting the dizzyness, you search your memory. The last thing you 
-					recall is an argument with your twin sister, Nell. 
-
-					Raised voices. Anger. Fright. Then, nothing but darkness.
-
-					Nell is nowhere to be seen.
-					""");
-
-			//// Testing with manual time entry
-			//LocalTime currentTimeManual = LocalTime.of(12, 00);
-
-			//GameState.testGreeting(us, currentTimeManual);
-			//GameState.testGreeting(spanish, currentTimeManual);
+			// Initialize the game
+			GameData gameData = initializeGame();
+			player = gameData.getPlayer();
+			helper = gameData.getHelper();
 
 			while (isPlaying == true)
 			{
+				/**
+				 * 8-10.1 Demonstration of reading/writing data from the console
+				 */
 				String command = sc.nextLine().toUpperCase().trim();
 
 				if(command.length() < 1)
@@ -148,7 +157,7 @@ public class GameEngine
 						case HELP:
 
 							// Show the game's help text
-							help.displayHelpText();
+							helper.displayHelpText();
 
 							break;
 
@@ -162,19 +171,21 @@ public class GameEngine
 						case QUIT:
 
 							System.out.println("You have quit the game.");
+							log.info("Game Quit");
 							isPlaying = false;
 
 							break;
 
 						case ROOMS:
 
+							// Display the rooms the player has visited
 							player.displayVisitedRooms();
 
 							break;
 
 						case CLOSE:
 
-							// CHeck if the object exists in the player's inventory or their current room
+							// Check if the object exists in the player's inventory or their current room
 							InteractableObject objectToClose = null;
 
 							// Check player's inventory first
@@ -200,16 +211,41 @@ public class GameEngine
 
 						case DRINK:
 
-							//TODO
+							InteractableObject itemToDrink = null;
+
+							itemToDrink = player.searchInventory(noun);
+
+							if (itemToDrink == null)
+							{
+								itemToDrink = player.getCurrentRoom().searchInventory(noun);
+							}
+
+							// Close if found
+							if (itemToDrink != null && itemToDrink instanceof Drinkable d) 
+							{
+								Boolean drank = d.drinkEffect(player, player.getCurrentRoom());
+								
+								// If the Player drinks the tonic, start the game over
+								if (drank && itemToDrink instanceof Tonic)
+								{
+									gameData = initializeGame();
+									player = gameData.getPlayer();
+									helper = gameData.getHelper();
+								}
+							}
+							else 
+							{
+								System.out.println("You cannot drink that.");
+							}
 
 							break;
 
 						case DROP:
 
-							// Check to see if the object exists in the player's current room
+							// Check to see if the object exists in the player's inventory
 							InteractableObject objectToDrop = player.searchInventory(noun);
 
-							// If the object exists
+							// If the object exists and can be dropped
 							if (objectToDrop != null && objectToDrop instanceof Droppable d) 
 							{
 								// if so, drop the item (and add it to the current room's inventory)
@@ -218,15 +254,19 @@ public class GameEngine
 								// Add it to room inventory
 								player.getCurrentRoom().addItem(objectToDrop);
 
-								// Tell the user it was dropped from their inventory
+								/**
+								 * Tell the user it was dropped from their inventory
+								 * 5.1.a Consider logging output to a database/flat file
+								 */
 								d.drop();
 								System.out.println(d.dropMessage(objectToDrop));
+								log.info("Player dropped up " + objectToDrop.getName());
 							}
 
 							else
 							{
 								// if they don't have the item, tell them they cannot drop it
-								System.out.println("You do not have that item.");
+								System.out.println("You do not have that item to drop.");
 							}
 
 							break;
@@ -285,7 +325,7 @@ public class GameEngine
 								} 
 								else 
 								{
-									System.out.println("You don't see that here.");
+									System.out.println("You don't see that item here.");
 								}
 							}
 
@@ -305,10 +345,14 @@ public class GameEngine
 
 									if (newRoom != null)
 									{
-										// if so, update the player's current room to the neighboring room
+										/**
+										 * if so, update the player's current room to the neighboring room
+										 * 5.1.a Consider logging output to a database/flat file
+										 */
 										player.setCurrentRoom(newRoom);
 										player.visitRoom(newRoom);
 										System.out.println(newRoom.getDescription());
+										log.info("Player moved " + direction + " to " + newRoom.getRoomName());
 									}
 
 									else 
@@ -372,7 +416,7 @@ public class GameEngine
 
 						case OPEN:
 
-							// CHeck if the object exists in the player's inventory or their current room
+							// Check if the object exists in the player's inventory or their current room
 							InteractableObject objectToOpen = null;
 
 							// Check player's inventory first
@@ -420,7 +464,7 @@ public class GameEngine
 							else 
 							{
 								// if no, tell the player they cannot do that
-								System.out.println("You do not have that item.");
+								System.out.println("You do not have that item in your inventory.");
 							}
 
 							break;
@@ -448,6 +492,8 @@ public class GameEngine
 									// Tell the user it was added to their inventory
 									t.take();
 									System.out.println(t.pickupMessage(objectToTake));
+									log.info("Player picked up " + objectToTake.getName());
+
 								}
 
 								// Check if the object is collectable
@@ -506,7 +552,7 @@ public class GameEngine
 									if (usageTarget != null)
 									{
 										// Use the item on the target
-										Boolean usageSuccessful = u.useItem(player.getCurrentRoom(), usageTarget);
+										Boolean usageSuccessful = u.useItem(player, player.getCurrentRoom(), usageTarget);
 
 										/*
 										 * 2.2 Valid example of encapsulation in at least two scenarios (#1)

@@ -26,7 +26,7 @@ public final class Helper
 	{
 		this.helpText = """
 				
-				======Help Menu======
+				====== Help Menu ==================
 				
 				Most common commands are:
 				ACTION + OBJECT
@@ -44,8 +44,9 @@ public final class Helper
 				DROP\t\t- Drop an item from inventory
 				EAT\t\t- Eat a food item
 				EXAMINE\t\t- Examine an object more closely
+				KNOCK\t\t- Knock on an item
 				GO\t\t- Move to another location
-				OPEN\t\t - Open an object
+				OPEN\t\t- Open an object
 				READ\t\t- Read an object
 				TAKE\t\t- Add an item to your inventory
 				USE\t\t- Use an item
@@ -55,9 +56,9 @@ public final class Helper
 				HELP\t\t- Display this help menu
 				INVENTORY\t- View your current inventory
 				QUIT\t\t- Exit the game
-				ROOMS\t- View your visited Rooms
+				ROOMS\t\t- View your visited Rooms
 				
-				=====================
+				===================================
 				""";
 	}
 

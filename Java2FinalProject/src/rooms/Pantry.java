@@ -20,7 +20,7 @@ public class Pantry extends Room
 				organized, though a thin layer of dust has settled on some of the less-used items.
 				""",
 				"""
-				Among the pantry's contents, an EMPTY BOTTLE and a pair of SPICE JARS stand 
+				Among the pantry's contents, an empty BOTTLE and a pair of SPICE JARS stand 
 				out as items worth examining more closely. The remaining dry goods appear 
 				mundane.
 				""");
@@ -38,7 +38,7 @@ public class Pantry extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("You are in your home's " + getRoomName() + "\n\n");
+		System.out.println("You are in your home's " + getRoomName() + "\n");
 		System.out.println(getExaminationDescription());
 	}
 

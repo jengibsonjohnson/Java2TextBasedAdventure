@@ -35,7 +35,7 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	 * 
 	 */
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject item) 
 	{
 		// TODO Auto-generated method stub
 		return null;
@@ -56,15 +56,15 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	 * 2.1 Use of lambda expressions in at least five scenarios (#5)
 	 * @param ingredient
 	 */
-	public void addIngredient(Ingredient ingredient, Room currentRoom) 
+	public void addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
 	{
 		resultMessage = null;
-		
+
 		if (ingredient == null)
 		{
 			return;
 		}
-		
+
 		// Check that the ingredient being passed is not null
 		if (ingredient != null)
 		{
@@ -83,19 +83,19 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 							As you swirl the mixture around, you see the liquid turn a shimmery blue. 
 							According to Nell's notes, this is the TONIC she was trying to create.
 							""";
-					
+
 					if (currentRoom instanceof Kitchen k)
 					{
 						Tonic tonic = new Tonic();
 						k.addItem(tonic);
 					}
-					
+
 				}
 				else
 				{
 					boolean hasRose = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("ROSE"));
 					boolean hasLily = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("LILY"));
-					
+
 					if (hasRose && hasLily)
 					{
 						this.isBoiling = true;
@@ -120,7 +120,9 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 			}
 			else
 			{
-				resultMessage = "That ingredient is already in the COOKING POT.";
+				resultMessage = """
+						That ingredient is already in the COOKING POT.
+						""";
 			}
 		}
 	}
@@ -136,7 +138,6 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 
 	/**
 	 * Check for whether the cooking pot has all the ingredients
-	 * 3.1.a. Use of an Upper-bounded, lower-bounded, or unbounded wildcard when using the generic class
 	 * @param pot
 	 * @return
 	 */
@@ -149,19 +150,19 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 
 		boolean hasRose = pot.getIngredients().stream()
 				.anyMatch(item -> 
-					item != null &&
-					item.getName() != null &&
-					item.getName().equalsIgnoreCase("ROSE"));
+				item != null &&
+				item.getName() != null &&
+				item.getName().equalsIgnoreCase("ROSE"));
 		boolean hasLily = pot.getIngredients().stream()
 				.anyMatch(item -> 
-					item != null &&
-					item.getName() != null &&	
-					item.getName().equalsIgnoreCase("LILY"));
+				item != null &&
+				item.getName() != null &&	
+				item.getName().equalsIgnoreCase("LILY"));
 		boolean hasAshes = pot.getIngredients().stream()
 				.anyMatch(item -> 
-					item != null &&
-					item.getName() != null &&	
-					item.getName().equalsIgnoreCase("ASHES"));
+				item != null &&
+				item.getName() != null &&	
+				item.getName().equalsIgnoreCase("ASHES"));
 
 		if (hasRose && hasLily && hasAshes)
 		{
@@ -178,7 +179,7 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	 * Check that the mixture is brewed/done
 	 * @return
 	 */
-	public Boolean isBrewed()
+	public Boolean getIsBrewed()
 	{
 		return isBrewed;
 	}
@@ -187,11 +188,11 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	 * Check that the mixture is boiling
 	 * @return
 	 */
-	public Boolean isBoiling()
+	public Boolean getIsBoiling()
 	{
 		return isBoiling;
 	}
-	
+
 	/**
 	 * Get the result message
 	 * @return

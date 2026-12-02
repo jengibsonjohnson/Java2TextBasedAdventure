@@ -8,3 +8,5 @@ interactable
 gameplay
 brewable
 collectable
+wildcard
+knockable

@@ -16,13 +16,20 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 	}
 
 	@Override
-	public Boolean useItem(Room currentRoom, InteractableObject item) 
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
 
-		//TODO
-
-		return null;
+		if (targetItem instanceof Tonic t)
+		{
+			t.collectTonic(player, t, this);
+			resultMessage = t.collectMessage(t);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
 	}
 
 	@Override

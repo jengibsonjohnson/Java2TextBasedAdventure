@@ -10,7 +10,7 @@ import rooms.Room;
 public interface Collectable 
 {
 	/**
-	 * 
+	 * Indicates that the Player can collect 
 	 * @param player
 	 * @param item
 	 * @return
@@ -18,7 +18,7 @@ public interface Collectable
 	public Boolean canCollect(Player player, InteractableObject item);
 	
 	/** 
-	 * Message presented to player when attempting to use object 
+	 * Message presented to player when attempting to collect object 
 	 */
 	public String collectMessage(InteractableObject item);
 }

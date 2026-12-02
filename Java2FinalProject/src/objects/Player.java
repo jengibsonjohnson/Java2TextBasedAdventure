@@ -69,11 +69,11 @@ public class Player
 	 */
 	public void displayVisitedRooms()
 	{
-		System.out.println("====== Discovered Locations ======\n");
+		System.out.println("====== Discovered Locations =======\n");
 
 		visitedRooms.forEach(room -> System.out.println("* " + room));
 
-		System.out.println("\n==================================");
+		System.out.println("\n===================================");
 	}
 
 	/**
@@ -94,13 +94,13 @@ public class Player
 	 */
 	public void displayPlayerInventory()
 	{
-		System.out.println("====== Inventory ======\n");
+		System.out.println("====== Inventory ==================\n");
 
 		this.getInventory().stream()
 		.sorted(Comparator.comparing(InteractableObject::getName))
 		.forEach(item -> System.out.println("* " + item.getName()));
 
-		System.out.println("\n=====================");
+		System.out.println("\n===================================");
 	}
 
 	/**
