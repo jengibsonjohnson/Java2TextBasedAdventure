@@ -5,6 +5,7 @@ import game.*;
 import interfaces.*;
 import objects.*;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,15 +14,18 @@ import java.util.Map;
  * Abstract Class for Room
  * Making Room an abstract class with an abstract examine() method requires
  * instances to define its own text upon examination
+ * Comparable defines the natural/default ordering of the Room objects. Unlike Comparator, the sorting rule is built directly into the class
+ * by overriding the base compareTo() method. Any collection of Room objects can then be sorted with this ordering without having to create a
+ * new class.
  */
-public abstract class Room 
+public abstract class Room implements Comparable<Room>
 {
 	// Variables
-	protected String roomName;
-	private String roomDescription;			// general room description on entering
-	private String examinationDescription;	// further details when Player examines the room
-	private Map<String, Room> exits;
-	private Inventory itemList;
+	protected String roomName;					// Name of the room
+	private String roomDescription;				// General room description on entering
+	private String examinationDescription;		// Further details when Player examines the room
+	private Map<String, Room> exits;			// Mapping the exits to the rooms
+	private Inventory itemList;					// Inventory for the room
 	
 	/**
 	 * Default constructor for the Room object
@@ -35,6 +39,18 @@ public abstract class Room
 		this.examinationDescription = examine;
 		this.exits = new HashMap<>();
 		this.itemList = new Inventory();
+	}
+	
+	/**
+	 * Override of the base compareTo method on Comparable interface. This method defines 
+	 * how the list should be sorted (Room Name). 
+	 * @param other
+	 * @return
+	 */
+	@Override
+	public int compareTo (Room other)
+	{
+		return this.roomName.compareTo(other.roomName);
 	}
 	
 	/**

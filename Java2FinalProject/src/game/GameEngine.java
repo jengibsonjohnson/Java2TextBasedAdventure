@@ -8,6 +8,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
@@ -28,18 +31,32 @@ public class GameEngine
 	private static Helper helper;
 	private static GameState gameState = GameState.getInstance();
 	private static Locale us = Locale.of("en", "US");
-	// private Locale spanish = Locale.of("es");
+	private static ArrayList<Room> rooms = new ArrayList<Room>();
 
+	/**
+	 * Initialize the Game data
+	 * @return		gameData
+	 */
 	private static GameData initializeGame()
 	{
 		// Instantiate room objects
-		CommonRoom commonRoom = new CommonRoom();
-		Kitchen kitchen = new Kitchen();
-		NellsRoom nellsRoom = new NellsRoom();
-		NellsWorkshop nellsWorkshop = new NellsWorkshop();
-		Pantry pantry = new Pantry();
-		Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());
+		CommonRoom commonRoom = new CommonRoom();		
+		Kitchen kitchen = new Kitchen();	
+		NellsRoom nellsRoom = new NellsRoom();	
+		NellsWorkshop NellsWorkshop = new NellsWorkshop();		
+		Pantry pantry = new Pantry();		
+		Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());		
 		LlensRoom llensRoom = new LlensRoom();
+
+		rooms.add(commonRoom);
+		rooms.add(kitchen);
+		rooms.add(nellsRoom);
+		rooms.add(NellsWorkshop);
+		rooms.add(pantry);
+		rooms.add(courtyard);
+		rooms.add(llensRoom);
+
+		//displayAllRooms(rooms);
 
 		// Set up exits
 		commonRoom.setExit("north", nellsRoom);
@@ -48,8 +65,8 @@ public class GameEngine
 		commonRoom.setExit("east", kitchen);
 		pantry.setExit("north", commonRoom);
 		nellsRoom.setExit("south", commonRoom);
-		nellsRoom.setExit("east", nellsWorkshop);
-		nellsWorkshop.setExit("west", nellsRoom);
+		nellsRoom.setExit("east", NellsWorkshop);
+		NellsWorkshop.setExit("west", nellsRoom);
 		courtyard.setExit("east", commonRoom);
 		kitchen.setExit("west", commonRoom);
 		kitchen.setExit("south", llensRoom);
@@ -57,13 +74,13 @@ public class GameEngine
 
 		// Create the Player object
 		Player player = new Player(commonRoom);
-		
+
 		// Create the Game Data instance
 		GameData gameData = new GameData(player, new Helper());
-		
+
 		// Log game is initialized
 		log.info("Game Initialized");
-		
+
 		/**
 		 * Introduction to the game play
 		 * Use the current time to drive the introduction message
@@ -98,6 +115,21 @@ public class GameEngine
 				""");
 
 		return gameData;
+	}
+
+	/**
+	 * Test method to display all rooms in descending alphabetical order. Uses the Room’s compareTo()
+	 * method from the Comparable interface and allows the list to be sorted in another order (in
+	 * this case, it is reverse-alphabetical
+	 * @param rooms		List of rooms
+	 */
+	public static void displayAllRooms(List<Room> rooms)
+	{
+		// Sort the rooms list reverse alphabetical
+		Collections.sort(rooms, Collections.reverseOrder());
+
+		// Print the room list
+		rooms.forEach(room -> System.out.println(room.getRoomName()));
 	}
 
 	/**
@@ -224,7 +256,7 @@ public class GameEngine
 							if (itemToDrink != null && itemToDrink instanceof Drinkable d) 
 							{
 								Boolean drank = d.drinkEffect(player, player.getCurrentRoom());
-								
+
 								// If the Player drinks the tonic, start the game over
 								if (drank && itemToDrink instanceof Tonic)
 								{
@@ -347,7 +379,9 @@ public class GameEngine
 									{
 										/**
 										 * if so, update the player's current room to the neighboring room
-										 * 5.1.a Consider logging output to a database/flat file
+										 * Add the visited room to the Player’s visited room list; the Set will
+										 * prevent the room being added more than once so the Player will not
+										 * see duplicate rooms when viewing the list
 										 */
 										player.setCurrentRoom(newRoom);
 										player.visitRoom(newRoom);
@@ -499,9 +533,16 @@ public class GameEngine
 								// Check if the object is collectable
 								else if (objectToTake instanceof Collectable c)
 								{
-									c.canCollect(player, objectToTake);
-									System.out.println(c.collectMessage(objectToTake));
-
+									try 
+									{
+										c.canCollect(player, objectToTake);
+										System.out.println(c.collectMessage(objectToTake));
+									}
+									catch (GameplayException e)
+									{
+										// 6.3 Use and creation of a custom exception
+										System.out.println(e.getMessage());
+									}
 								}
 
 								// If cannot be picked up, tell the player they cannot take that

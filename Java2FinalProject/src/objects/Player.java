@@ -4,8 +4,11 @@ import rooms.*;
 import interfaces.*;
 import enums.*;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
@@ -20,16 +23,25 @@ public class Player
 	private Room currentRoom;
 	private Inventory inventory;
 	private TreeSet<String> visitedRooms;
+	private TreeMap<String, Integer> roomVisitCount;
 
 	/**
 	 * Default constructor
-	 * @param startingRoom	the room they start in
+	 * @param startingRoom	the room the Player starts in
 	 */
 	public Player(Room startingRoom)
 	{		
-		// Start their visited room history
 		this.currentRoom = startingRoom;
-		this.visitedRooms = new TreeSet();
+
+		// Start Tree Set for player's visited room history
+		// TreeSet stores the unique room names and keeps them in alphabetical order
+		this.visitedRooms = new TreeSet<String>();
+
+		// Initialize Tree Map for room visit counts
+		// TreeMap stores room name and visit counts while automatically maintaining the keys in alphabetical order
+		this.roomVisitCount = new TreeMap<>();
+
+
 		visitRoom(currentRoom);
 
 		// Add starting inventory
@@ -56,22 +68,33 @@ public class Player
 	}
 
 	/**
-	 * Add to the list of Player's visited Rooms
+	 * Add to the list of Player's visited Rooms. As visitedRoom is a TreeSet, a room will only be added once
+	 * no matter how many times a Player visits that room. The roomVisitCount is a TreeMap, so this will store
+	 * the roomName as the key and the number of visits as the value and will increment when the Player returns.
 	 * @param room
 	 */
 	public void visitRoom(Room room)
 	{
-		visitedRooms.add(room.getRoomName());
+		String roomName = room.getRoomName();
+
+		// Add the visited room to the TreeSet
+		visitedRooms.add(roomName);
+
+		// Add +1 to the room count in the TreeMap
+		roomVisitCount.put(roomName, roomVisitCount.getOrDefault(roomName, 0) + 1);
 	}
 
 	/**
-	 * 
+	 * Display the set list of rooms the player has visited according to the TreeSet. It will display them by default
+	 * which is by Room Name ascending, no sorting logic needed (like Collections.sort()). The TreeMap will get the count of the 
+	 * times the Player has been in that particular room.
 	 */
 	public void displayVisitedRooms()
 	{
 		System.out.println("====== Discovered Locations =======\n");
 
-		visitedRooms.forEach(room -> System.out.println("* " + room));
+		// Display the rooms visited and the count of how many times the player was in that room
+		visitedRooms.forEach(room -> System.out.println("* " + room + "\t\t (" + roomVisitCount.get(room) + " visits)"));
 
 		System.out.println("\n===================================");
 	}
@@ -90,15 +113,25 @@ public class Player
 	 * 2.1 Use of lambda expressions in at least five scenarios (#3)
 	 * 3.4 Use of the Comparator or Comparable interface
 	 * 3.5 Valid example of a foreach statement
-	 * 4.5 Use of the stream pipeline and console
 	 */
 	public void displayPlayerInventory()
 	{
 		System.out.println("====== Inventory ==================\n");
 
-		this.getInventory().stream()
-		.sorted(Comparator.comparing(InteractableObject::getName))
-		.forEach(item -> System.out.println("* " + item.getName()));
+		// Put the player's inventory into a new list
+		List<InteractableObject> sortedInventory = new ArrayList<InteractableObject>(this.getInventory());
+
+		// Sort the new inventory list
+		// Comparator defines a sorting rule without modifying the InteractableObject class. 
+		// The list is sorted alphabetically using comparing() function. Unlike Comparable, it does not require
+        // modifying the class. This allows for different sorting rules to be created whenever needed.
+		Collections.sort(sortedInventory, Comparator.comparing(InteractableObject::getName));	
+
+		// Print each item name in the sorted inventory
+		for (InteractableObject item : sortedInventory)
+		{
+			System.out.println("* " + item.getName());
+		}
 
 		System.out.println("\n===================================");
 	}

@@ -11,14 +11,14 @@ public class Inventory
 	 * 3.2 Use of an Array List
 	 * 
 	 */
-	private List<InteractableObject> itemList;
+	private ArrayList<InteractableObject> itemList;
 
 	/**
 	 * Default constructor
 	 */
 	public Inventory()
 	{
-		this.itemList = new ArrayList<>();
+		this.itemList = new ArrayList<InteractableObject>();
 	}
 	
 	/**
@@ -43,7 +43,7 @@ public class Inventory
 	 * Get the current inventory for the Player
 	 * @return		inventory List<InteractableObject>
 	 */
-	public List<InteractableObject> getInventory()
+	public ArrayList<InteractableObject> getInventory()
 	{
 		return itemList;
 	}

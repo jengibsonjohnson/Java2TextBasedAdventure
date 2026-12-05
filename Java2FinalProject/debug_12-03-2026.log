@@ -1,0 +1,14 @@
+12-03-2026 20:32:36.920 INFO  [game.GameEngine] - Game Initialized
+12-03-2026 20:32:44.038 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-03-2026 20:32:47.122 INFO  [game.GameEngine] - Player picked up AXE
+12-03-2026 20:32:51.089 INFO  [game.GameEngine] - Player picked up FIREWOOD
+12-03-2026 20:32:54.155 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-03-2026 20:32:56.751 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-03-2026 20:32:59.292 INFO  [game.GameEngine] - Player picked up BOTTLE
+12-03-2026 20:39:20.163 INFO  [game.GameEngine] - Game Initialized
+12-03-2026 20:39:24.718 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-03-2026 20:39:30.824 INFO  [game.GameEngine] - Player picked up FIREWOOD
+12-03-2026 20:39:33.663 INFO  [game.GameEngine] - Player picked up AXE
+12-03-2026 20:39:36.005 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-03-2026 20:39:38.335 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-03-2026 20:39:41.440 INFO  [game.GameEngine] - Player picked up BOTTLE

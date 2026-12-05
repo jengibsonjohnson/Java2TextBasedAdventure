@@ -1,5 +1,6 @@
 package objects;
 
+import game.*;
 import interfaces.*;
 import rooms.*;
 
@@ -25,12 +26,12 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	}
 
 	/**
-	 * Determine whether the Player can collect the tonic from the pot after creation
+	 * Determine whether the Player can collect the Tonic from the pot after Tonic creation
+	 * 6.3 Use and creation of a custom exception
 	 * @param player	the Player
-	 * @param tonic		the Tonic object being collected
-	 * @return			Boolean for whether the collection was successful
+	 * @param item		the Tonic object being collected
 	 */
-	public Boolean canCollect(Player player, InteractableObject item)
+	public void canCollect(Player player, InteractableObject item) throws GameplayException
 	{
 		resultMessage = null;
 		InteractableObject requiredBottle;
@@ -42,20 +43,16 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		// If the PLayer does not have a bottle, then do not let them collect the tonic from the pot
 		if (requiredBottle == null)
 		{
-			resultMessage = """
+			throw new GameplayException("""
 					You have nothing suitable to store the tonic in.
-					""";
-			return false;
+					""");
 		}
-		else 
-		{
-			// If they have the bottle, collect the tonic
-			collectTonic(player, tonic, requiredBottle);
-			setIsCollected(true);
-			return true;
-		}
+
+		// If they have the bottle, collect the tonic
+		collectTonic(player, tonic, requiredBottle);
+		setIsCollected(true);
 	}
-	
+
 	/**
 	 * Get the isCollected value for the Tonic
 	 * @return		Boolean for isCollected
@@ -73,7 +70,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	{
 		this.isCollected = value;
 	}
-	
+
 	/**
 	 * Method to collect tonic. This method will be shared.
 	 * @param player			the Player

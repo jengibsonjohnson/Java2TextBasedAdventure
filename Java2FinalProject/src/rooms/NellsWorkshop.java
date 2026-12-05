@@ -12,7 +12,7 @@ public class NellsWorkshop extends Room
 	// Constructor for superclass name and this room's description
 	public NellsWorkshop() 
 	{
-		super("Nell's Workshop", "Nell's workshop description","Nell's workshop examination");
+		super("Nell's Workshop", "Nell's workshop description", "Nell's workshop examination");
 	}
 	
 	/**
