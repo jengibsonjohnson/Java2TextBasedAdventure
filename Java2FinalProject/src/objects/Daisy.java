@@ -8,6 +8,7 @@ public class Daisy extends InteractableObject implements Takeable, Droppable
 	public Daisy() 
 	{
 		super("DAISY","""
+				
 				A handful of daisies with elongated white petals and a butter-yellow center. Where
 				on earth did Nell find these in late autumn?
 				""");

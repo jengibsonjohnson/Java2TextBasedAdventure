@@ -20,7 +20,7 @@ public class FrontDoor extends InteractableObject implements Openable
 		super("FRONT DOOR", """
 				
 				This sturdy front door has clearly weathered many seasons. Its iron hinges are slightly
-				tarnished, but the door itself remains solid and dependable.
+				tarnished, but the door itself remains solid and dependable.	
 				""");
 	}
 
@@ -37,12 +37,15 @@ public class FrontDoor extends InteractableObject implements Openable
 			resultMessage = """
 					
 					You open the FRONT DOOR with a squeak. To the WEST, you can see the courtyard 
-					beyond.
+					beyond.			
 					""";
 		}
 		else
 		{
-			resultMessage = "\nThe FRONT DOOR is already open.";
+			resultMessage = """
+					
+					The FRONT DOOR is already open.			
+					""";
 		}
 	}
 
@@ -57,12 +60,15 @@ public class FrontDoor extends InteractableObject implements Openable
 			resultMessage = """
 					
 					The FRONT DOOR closes with a sharp squeak of its iron hinges. The draft you felt
-					previously is gone.
+					previously is gone.		
 					""";
 		}
 		else
 		{
-			resultMessage = "\nThe FRONT DOOR is already closed.";
+			resultMessage = """
+					
+					The FRONT DOOR is already closed.			
+					""";
 		}
 	}
 
@@ -82,7 +88,8 @@ public class FrontDoor extends InteractableObject implements Openable
 	}
 
 	@Override
-	public Boolean isLocked() {
+	public Boolean isLocked() 
+	{
 		// TODO Auto-generated method stub
 		return null;
 	}	

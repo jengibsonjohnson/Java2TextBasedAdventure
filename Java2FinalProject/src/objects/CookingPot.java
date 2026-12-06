@@ -22,8 +22,9 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	public CookingPot()
 	{
 		super("COOKING POT","""
+
 				A black iron pot hangs over the hearth. A murky liquid fills the bottom, releasing an 
-				acrid smell that immediately discourages you from drinking it.
+				acrid smell that immediately discourages you from drinking it.		
 				""");
 
 		ingredients = new ArrayList<>();
@@ -60,6 +61,25 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 	{
 		resultMessage = null;
 
+		if(!player.getHasStartedFire())
+		{
+			resultMessage = """
+
+					You hesistate. Without any heat, the ingredients will never combine properly.
+					""";
+			return;
+		}
+
+		if(!player.getHasReadNellsBook())
+		{
+			resultMessage = """
+
+					You hesitate. Throwing ingredients together at random seems unwise without knowing
+					the proper recipe.
+					""";
+			return;
+		}
+
 		if (ingredient == null)
 		{
 			return;
@@ -80,6 +100,7 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 					this.isBrewed = true;
 					this.isBoiling = false;
 					resultMessage = """
+
 							As you swirl the mixture around, you see the liquid turn a shimmery blue. 
 							According to Nell's notes, this is the TONIC she was trying to create.
 							""";
@@ -100,6 +121,7 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 					{
 						this.isBoiling = true;
 						resultMessage = """
+
 								The mixture starts to boil violently, gurgling and roiling. According 
 								to Nell's notes, a pinch of ASHES should calm it.
 								""";
@@ -107,12 +129,14 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 					else if (hasRose)
 					{
 						resultMessage = """
-								The velvety red petal of the ROSE sink into the mixture with a soft hiss.
+
+								The velvety red petal of the ROSE sink into the mixture with a soft hiss.	
 								""";
 					}
 					else if (hasLily)
 					{
 						resultMessage = """
+
 								The thin white petals of the LILY sink into the mixture with a soft hiss.
 								""";
 					}
@@ -121,7 +145,8 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 			else
 			{
 				resultMessage = """
-						That ingredient is already in the COOKING POT.
+
+						That ingredient is already in the COOKING POT.	
 						""";
 			}
 		}

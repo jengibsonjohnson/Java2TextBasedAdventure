@@ -1,17 +1,13 @@
 package game;
-import java.time.LocalDateTime;
+
 import java.time.LocalTime;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
-import enums.*;
-import rooms.*;
-import interfaces.*;
-import objects.*;
-
 /**
- * Handles time-of-day evaluation and localized text for the game.
+ * Handles time-of-day evaluation and localized text for the game. GameState is Singleton.
+ * 
  * 2.3 Use of the Singleton pattern
  * 1.1 Proper use of visibility modifiers
  */
@@ -19,13 +15,18 @@ public class GameState
 {
 	/**
 	 * 1.6 Proper use of the final keyword
+	 * 
+	 * The static keyword ensures the instance belongs to the class rather than
+	 * an individual object. Being final prevents the value from being changed or
+	 * reassigned which means only one GameState instance can exist
 	 */
 	private static final GameState GAME_STATE_INSTANCE = new GameState();
 	private Locale currentLocale;
 	private LocalTime initializedGameTime;
 	
 	/**
-	 * Default constructor
+	 * Private constructor used by the Singleton pattern
+	 * Prevents external classes from creating additional GameState instances
 	 */
 	private GameState()
 	{
@@ -35,21 +36,26 @@ public class GameState
 	}
 	
 	/**
-	 * 
+	 * Get the single game instance
+	 * @return 		the sole GameState instance shared throughout the application
 	 */
 	public static GameState getInstance()
 	{
 		return GAME_STATE_INSTANCE;
 	}
 	
-	
 	/**
-     * Get the correct localized greeting that matches the given time
+     * Get the appropriate localized greeting that matches the given time
+     * 
      * 5.1 Use of dates and times in your application
-     * 4.2 Use of at least two of the built-in functional interfaces (#1)
-     * @param locale      the locale used to select the resource bundle
-     * @param currentTime the time of day evaluated
-     */
+     * 
+     * 4.2 Use of at least two of the built-in functional interfaces (#1) 
+     * Uses a Supplier<LocalTime> to provide the current time when the greeting is evaluated.
+     * 
+     * @param locale      	the locale used to select the resource bundle
+     * @param currentTime 	the time of day evaluated
+	 * @return				the greeting to be displayed
+	 */
 	public String getGreeting(Locale locale, Supplier<LocalTime> currentTime)
 	{
 		if (locale == null)
@@ -90,9 +96,12 @@ public class GameState
 	/**
      * Loads the resource bundle for the specified locale, looks up the message key,
      * and returns the resulting text.
+     * 
      * 5.3.a Use of a Resource Bundle
-     * @param locale the target locale for bundle
-     * @param key    the key corresponding to the message
+     * 
+     * @param locale 	the target locale for bundle
+     * @param key    	the key corresponding to the message
+	 * @return			the localized text associated with the specified key
 	 */
 	private String getLocalizedText(Locale locale, String key)
 	{
@@ -102,7 +111,12 @@ public class GameState
 	}
 	
 	/**
-	 1.4.a Including override of .toString() in at least one scenario
+	 * Provide a String representation of the current GameState. Displays the initialized
+	 * game time and current locale for testing/debugging purposes
+	 * 
+	 * 1.4.a Including override of .toString() in at least one scenario
+	 * 
+	 * @return		formatted String containing GameState information
 	 */
 	@Override
 	public String toString()

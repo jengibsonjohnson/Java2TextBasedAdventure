@@ -19,6 +19,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	public Tonic() 
 	{
 		super("TONIC", """
+				
 				The tonic's luminous blue liquid catches your eye immediately. It shimmers gently, 
 				casting a faint glow that seems almost alive.
 				""");
@@ -44,6 +45,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		if (requiredBottle == null)
 		{
 			throw new GameplayException("""
+					
 					You have nothing suitable to store the tonic in.
 					""");
 		}
@@ -82,6 +84,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		player.removeItem(requiredBottle);
 		player.addItem(tonic);
 		resultMessage = """
+				
 				You carefully fill the bottle with the shimmering blue tonic.
 				""";
 	}
@@ -103,13 +106,14 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	public Boolean drinkEffect(Player player, Room currentRoom) 
 	{
 		System.out.println("""
+				
 				You drink the tonic.
 
 				The world fades away.
 
 				...
 
-				You open your eyes.	Somehow, this feels familiar.
+				You open your eyes.	Somehow, this feels familiar.	
 				""");
 
 		return true;

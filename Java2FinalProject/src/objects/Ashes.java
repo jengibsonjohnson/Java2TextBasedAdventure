@@ -18,8 +18,9 @@ public class Ashes extends Ingredient
 	public Ashes() 
 	{
 		super("ASHES", """
-					The powdery remains of burned wood. It is now cool and gray and coats your fingers.	
-						""");
+
+				The powdery remains of burned wood. It is now cool and gray and coats your fingers.	
+					""");
 	}
 
 	@Override

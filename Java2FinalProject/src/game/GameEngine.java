@@ -157,7 +157,11 @@ public class GameEngine
 
 				if(command.length() < 1)
 				{
-					System.out.println("Please provide a command to continue.");
+					System.out.println("""
+							
+							Please provide a command to continue.
+							
+							""");
 				}
 				else
 				{
@@ -202,7 +206,11 @@ public class GameEngine
 
 						case QUIT:
 
-							System.out.println("You have quit the game.");
+							System.out.println("""
+									
+									You have quit the game.
+									
+									""");
 							log.info("Game Quit");
 							isPlaying = false;
 
@@ -236,7 +244,11 @@ public class GameEngine
 							} 
 							else 
 							{
-								System.out.println("You cannot close that item.");
+								System.out.println("""
+										
+										You cannot close that item.
+										
+										""");
 							}
 
 							break;
@@ -267,7 +279,11 @@ public class GameEngine
 							}
 							else 
 							{
-								System.out.println("You cannot drink that.");
+								System.out.println("""
+										
+										You cannot drink that.
+										
+										""");
 							}
 
 							break;
@@ -298,7 +314,11 @@ public class GameEngine
 							else
 							{
 								// if they don't have the item, tell them they cannot drop it
-								System.out.println("You do not have that item to drop.");
+								System.out.println("""
+										
+										You do not have that item to drop.
+										
+										""");
 							}
 
 							break;
@@ -324,7 +344,11 @@ public class GameEngine
 							} 
 							else 
 							{
-								System.out.println("You cannot eat that.");
+								System.out.println("""
+										
+										You cannot eat that.
+										
+										""");
 							}	
 
 							break;
@@ -357,7 +381,11 @@ public class GameEngine
 								} 
 								else 
 								{
-									System.out.println("You don't see that item here.");
+									System.out.println("""
+											
+											You don't see that item here.
+											
+											""");
 								}
 							}
 
@@ -392,14 +420,22 @@ public class GameEngine
 									else 
 									{
 										// if not, tell the player they cannot go that way
-										System.out.println("You cannot go that way.");
+										System.out.println("""
+												
+												You cannot go that way.
+												
+												""");
 									}
 								}
 							}
 							catch (IllegalArgumentException e)
 							{
 								// Catches invalid strings and safely triggers your fallback feedback
-								System.out.println("Not a valid direction.");
+								System.out.println("""
+										
+										Not a valid direction.
+										
+										""");
 							}
 
 							break;
@@ -411,13 +447,21 @@ public class GameEngine
 							// If the Player just typed knock, prompt for target
 							if (noun.isBlank())
 							{
-								System.out.println("Knock on what?");
+								System.out.println("""
+										
+										Knock on what?
+										
+										""");
 								noun = sc.nextLine().toUpperCase().trim();
 
 								// If the Player does not provide a target
 								if (noun.isBlank())
 								{
-									System.out.println("Nothing was chosen.");
+									System.out.println("""
+											
+											Nothing was chosen.
+											
+											""");
 									break;
 								}
 							}
@@ -439,11 +483,19 @@ public class GameEngine
 							}
 							else if (knockTarget == null)
 							{
-								System.out.println("You don't see that here.");
+								System.out.println("""
+										
+										You don't see that here.
+										
+										""");
 							}
 							else
 							{
-								System.out.println("You cannot knock on that.");
+								System.out.println("""
+										
+										You cannot knock on that.
+										
+										""");
 							}
 
 							break;
@@ -470,7 +522,11 @@ public class GameEngine
 							} 
 							else 
 							{
-								System.out.println("You cannot open that item.");
+								System.out.println("""
+										
+										You cannot open that item.
+										
+										""");
 							}
 
 							break;
@@ -491,14 +547,22 @@ public class GameEngine
 
 								else
 								{
-									System.out.println("You cannot read that.");
+									System.out.println("""
+											
+											You cannot read that.
+											
+											""");
 								}
 							}
 
 							else 
 							{
 								// if no, tell the player they cannot do that
-								System.out.println("You do not have that item in your inventory.");
+								System.out.println("""
+										
+										You do not have that item in your inventory.
+										
+										""");
 							}
 
 							break;
@@ -507,7 +571,7 @@ public class GameEngine
 
 							/**
 							 * Check to see if the object exists in the player's current room
-							 * 2.2 Valid example of encapsulation in at least two scenarios
+							 * 2.2 Valid example of encapsulation in at least two scenarios (#2)
 							 */
 							InteractableObject objectToTake = player.getCurrentRoom().searchInventory(noun);
 
@@ -531,6 +595,7 @@ public class GameEngine
 								}
 
 								// Check if the object is collectable
+								// 6.1 Proper use of Try-Catch blocks
 								else if (objectToTake instanceof Collectable c)
 								{
 									try 
@@ -548,14 +613,22 @@ public class GameEngine
 								// If cannot be picked up, tell the player they cannot take that
 								else
 								{
-									System.out.println("You cannot take that.");
+									System.out.println("""
+											
+											You cannot take that.
+											
+											""");
 								}
 							}
 
 							// If the object does not exist
 							else
 							{
-								System.out.println("That item does not exist here.");
+								System.out.println("""
+										
+										That item does not exist here.
+										
+										""");
 							}
 
 							break;
@@ -578,7 +651,11 @@ public class GameEngine
 
 									if (target.isEmpty())
 									{
-										System.out.println("Nothing was chosen.");
+										System.out.println("""
+												
+												Nothing was chosen.
+												
+												""");
 										break;
 									}
 
@@ -619,25 +696,41 @@ public class GameEngine
 									}
 									else
 									{
-										System.out.println("You don't see that here.");
+										System.out.println("""
+												
+												You don't see that here.
+												
+												""");
 									}
 								}
 								else
 								{
-									System.out.println("You cannot use that item.");
+									System.out.println("""
+											
+											You cannot use that item.
+											
+											""");
 								}
 							}
 							else
 							{
 								// If not, tell the player they don't have that item
-								System.out.println("You do not have that item.");
+								System.out.println("""
+										
+										You do not have that item.
+										
+										""");
 							}
 
 							break;
 
 						default:
 							// Fallback code if no other case matches
-							System.out.println("Unknown action.");
+							System.out.println("""
+									
+									Unknown action.
+									
+									""");
 							break;
 						}
 					}

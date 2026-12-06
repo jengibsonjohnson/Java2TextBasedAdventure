@@ -13,8 +13,9 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	public Axe()
 	{
 		super("AXE","""
+				
 				The axe feels natural in your hands, balanced and familiar. The edge bears fresh marks"
-				from recent use.
+				from recent use.		
 				"""
 				);	
 	}

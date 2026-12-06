@@ -12,6 +12,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	public Firewood()
 	{
 		super("FIREWOOD", """
+				
 				The logs have been split cleanly and stacked with care. Fresh snow dusts the top of 
 				the pile, but not enough to conceal how recently the work was done. Somehow, you know 
 				you were the one who cut them. The certainty is unsettling, as you remember none of it.
@@ -44,12 +45,14 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 				if (h.getFireLit() && !h.getWoodAdded())
 				{
 					resultMessage = """
+							
 							You lay the FIREWOOD into the HEARTH onto the glowing KINDLING. After some
 							cracking and popping, the flames catch and roar to life, filling the kitchen
 							with welcome warmth. A bed of ASHES begins to form.
 							""";
 					h.setWoodAdded(true);
 					h.setAshesCreated(true);
+					player.setHasStartedFire(true);
 						
 					// Create ashes and add them to the room
 					h.createAshes(currentRoom);
@@ -60,6 +63,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 				else if (!h.getFireLit() && !h.getWoodAdded())
 				{
 					resultMessage = """
+							
 							You set the heavy logs in the cold hearth, but they are far too thick to
 							catch on their own. You will need something smaller, like KINDLING, to get
 							a fire started here.
@@ -70,6 +74,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 				else 
 				{
 					resultMessage = """
+							
 							The fire in the HEARTH is already burning strong, you do not need more
 							FIREWOOD now.
 							""";

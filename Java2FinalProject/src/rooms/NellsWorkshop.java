@@ -2,6 +2,9 @@ package rooms;
 import game.*;
 import objects.*;
 import interfaces.*;
+
+import java.util.function.Supplier;
+
 import enums.*;
 
 /**

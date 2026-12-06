@@ -10,6 +10,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 	public Bottle() 
 	{
 		super("BOTTLE", """
+
 				An empty glass bottle stands by itself. Unlike much of the pantry, it appears 
 				recently cleaned.
 				""");

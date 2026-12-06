@@ -24,6 +24,8 @@ public class Player
 	private Inventory inventory;
 	private TreeSet<String> visitedRooms;
 	private TreeMap<String, Integer> roomVisitCount;
+	private Boolean hasReadNellsBook;
+	private Boolean hasStartedFire;
 
 	/**
 	 * Default constructor
@@ -47,6 +49,9 @@ public class Player
 		// Add starting inventory
 		this.inventory = new Inventory();
 		inventory.addItem(new Kindling());
+		
+		this.hasReadNellsBook = false;
+		this.hasStartedFire = false;
 	}
 
 	/**
@@ -163,7 +168,43 @@ public class Player
 	{
 		return inventory.getHasItem(name);
 	}
+	
+	/**
+	 * 
+	 * @return
+	 */
+	public Boolean getHasReadNellsBook()
+	{
+		return hasReadNellsBook;
+	}
+	
+	/**
+	 * 
+	 * @param value
+	 */
+	public void setHasReadNellsBook(Boolean value)
+	{
+		this.hasReadNellsBook = value;
+	}
 
+	/**
+	 * 
+	 * @return
+	 */
+	public Boolean getHasStartedFire()
+	{
+		return hasStartedFire;
+	}
+	
+	/**
+	 * 
+	 * @param value
+	 */
+	public void setHasStartedFire(Boolean value)
+	{
+		this.hasStartedFire = value;
+	}
+	
 	/**
 	 * Search the inventory for an item by name
 	 * @param name		object to search for

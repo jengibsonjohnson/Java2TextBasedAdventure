@@ -13,6 +13,7 @@ public class Kitchen extends Room
 	public Kitchen() 
 	{
 		super("Kitchen", """
+				
 				You enter the kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
 				central TABLE, a cold stone HEARTH, and a vase of FLOWERS visible at a glance. The
 				Common Room is to the WEST and your room is to the SOUTH.
@@ -26,16 +27,19 @@ public class Kitchen extends Room
 				""");
 		
 		InteractableObject table = new InteractableObject("TABLE", """
+				
 				A solid wooden table scarred by years of meals, conversations, and daily work. Despite 
 				the scratches and stains, it remains sturdy and well cared for.
 				""");
 		
 		InteractableObject chairs = new InteractableObject("CHAIRS", """
+				
 				Several simple wooden chairs surround the table. Though plain, they appear comfortable 
 				enough for long meals and friendly gatherings.
 				""");
 		
 		InteractableObject cuttingBoard = new InteractableObject("CUTTING BOARD", """
+				
 				A thick wooden cutting board marked by countless knife cuts. Years of use have left 
 				its surface worn but functional.
 				""");
@@ -62,7 +66,7 @@ public class Kitchen extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("You are in the " + getRoomName() + "\n\n");
+		System.out.println("\nYou are in the " + getRoomName() + ".\n");
 		System.out.println(getExaminationDescription());
 	}
 	

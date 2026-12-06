@@ -55,7 +55,7 @@ public class NellsRoom extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println(getRoomName());
+		System.out.println("\nYou are in " + getRoomName() + ".\n");
 		System.out.println(getExaminationDescription());
 	}
 

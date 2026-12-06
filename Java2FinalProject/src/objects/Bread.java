@@ -17,8 +17,9 @@ public class Bread extends InteractableObject implements Takeable, Droppable, Ed
 	public Bread() 
 	{
 		super("BREAD", """
+				
 				A freshly baked loaf of sliced BREAD with a golden crust. Its warm, inviting aroma 
-				fills the kitchen.
+				fills the kitchen.	
 				""");
 	}
 
@@ -53,6 +54,7 @@ public class Bread extends InteractableObject implements Takeable, Droppable, Ed
 	public String getEatMessage() 
 	{
 		return """
+				
 				You eat a slice of bread. It is plain, hearty, and filling, though it offers no 
 				restorative effects.
 				""";

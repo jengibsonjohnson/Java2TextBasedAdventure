@@ -15,6 +15,7 @@ public class Courtyard extends Room
 	public Courtyard(InteractableObject frontDoor) 
 	{
 		super("Courtyard", """
+				
 				You feel the air change and the temperature drop significantly as you step out into 
 				the courtyard. You feel a early winter storm coming soon. Barely visible snowflakes
 				swirl in the breeze.  
@@ -25,7 +26,7 @@ public class Courtyard extends Room
 				That's right, you remember you were chopping wood before... There isn't much accumulated 
 				snow on these items, so you guess it's been only a handful of hours.
 
-				You don't see any footprints other than your own.
+				You don't see any footprints other than your own.	
 				""");
 
 		InteractableObject axe = new Axe();
@@ -44,7 +45,7 @@ public class Courtyard extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("You are in your house's " + getRoomName() + ". Your FRONT DOOR is to the east.\n");
+		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the east.\n");
 		System.out.println(getExaminationDescription());
 	}
 

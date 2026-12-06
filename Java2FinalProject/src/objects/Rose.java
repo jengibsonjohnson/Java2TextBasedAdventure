@@ -13,6 +13,7 @@ public class Rose extends Ingredient
 	public Rose() 
 	{
 		super("ROSE", """
+				
 				A deep red rose holding onto the last of its color before the cold arrives. A few 
 				outer petals look slightly curled at the edges, but the core is still rich and intact.
 				""");

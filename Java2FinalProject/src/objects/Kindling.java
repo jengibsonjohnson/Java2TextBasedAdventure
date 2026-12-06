@@ -20,7 +20,10 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 */
 	public Kindling() 
 	{
-		super("KINDLING", "You can use this item to start a small fire.");
+		super("KINDLING", """
+				
+				You can use this item to start a small fire.	
+				""");
 	}
 
 	/**
@@ -55,9 +58,10 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 				if (!h.getFireLit() && !h.getWoodAdded())
 				{
 					resultMessage = """
+							
 							After a few tries, you get a spark lit and a small fire starts to glow. Without 
 							more fuel, it will surely burn out in a few minutes. You wonder if there is any
-							FIREWOOD to feed it.
+							FIREWOOD to feed it.		
 							""";
 					h.setFireLit(true);
 					return true;
@@ -66,12 +70,14 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 				else if (!h.getFireLit() && h.getWoodAdded())
 				{
 					resultMessage = """
+							
 							You lay the KINDLING into the HEARTH onto the FIREWOOD. After some cracking
 							and popping, the flames catch and roar to life, filling the kitchen with
-							welcome warmth. A bed of ASHES begins to form.
+							welcome warmth. A bed of ASHES begins to form.			
 							""";
 					h.setFireLit(true);
 					h.setAshesCreated(true);
+					player.setHasStartedFire(true);
 					
 					// Create ashes and add them to the room
 					h.createAshes(currentRoom);
@@ -81,8 +87,9 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 				else
 				{
 					resultMessage = """
+							
 							The fire is already lit in the hearth. Without more fuel, it will surely burn out
-							in a few minutes. You wonder if you can find some FIREWOOD to feed it.
+							in a few minutes. You wonder if you can find some FIREWOOD to feed it.		
 							""";
 					return false;
 				}

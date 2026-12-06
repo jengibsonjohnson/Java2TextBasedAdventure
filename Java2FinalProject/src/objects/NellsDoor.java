@@ -23,6 +23,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	public NellsDoor() 
 	{
 		super("Nell's Door", """
+				
 				The workshop door is locked.
 
 				You press an ear against the wood. For a moment, there's nothing. Then comes the 
@@ -61,13 +62,13 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 			this.isLocked = false;
 
 			// Display successful message to player
-			resultMessage = ("You unlock " + getName() + " with " + key.getName());
+			resultMessage = ("\nYou unlock " + getName() + " with " + key.getName());
 			return true;
 		}
 		else
 		{
 			// Display unsuccessful message to player
-			resultMessage = ("That key does not fit " + getName());
+			resultMessage = ("\nThat key does not fit " + getName());
 			return false;
 		}
 	}
@@ -78,7 +79,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	@Override
 	public String getLockedMessage()
 	{
-		resultMessage = getName() + " is firmly locked. You'll need to find a way to unlock it.";
+		resultMessage = "\n" + getName() + " is firmly locked. You'll need to find a way to unlock it.";
 
 		return resultMessage;
 	}
@@ -161,7 +162,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 					The silence that follows lasts a little too long.
 
-					"Please. I don't want to hurt you. Not again."
+					"Please. I don't want to hurt you. Not again."	
 					""";
 		}
 		else if (notes != null)

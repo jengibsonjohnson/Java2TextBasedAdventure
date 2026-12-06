@@ -13,8 +13,9 @@ public class Lily extends Ingredient
 	public Lily() 
 	{
 		super("LILY", """
+				
 				A pale white lily lingering past its prime as the air turns crisp. Its petals are 
-				cool to the touch and soft on your fingers.
+				cool to the touch and soft on your fingers.			
 				""");
 	}
 

@@ -17,9 +17,10 @@ public class Flowers extends InteractableObject
 	public Flowers() 
 	{
 		super("FLOWERS","""
+				
 				A small, fragrant bouquet of the last surviving blooms before the winter sets in. 
 				Nestled in the greenery, you spot a velvety red ROSE, a cluster of SAGE, a delicate 
-				white LILY, and the slender petals of a cream-colored DAISY.
+				white LILY, and the slender petals of a cream-colored DAISY.		
 				""");
 		this.hasBeenExamined = false;
 	}

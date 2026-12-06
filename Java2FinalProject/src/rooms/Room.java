@@ -1,19 +1,15 @@
 package rooms;
 
-import enums.*;
 import game.*;
-import interfaces.*;
 import objects.*;
-
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
- * Abstract Class for Room
- * Making Room an abstract class with an abstract examine() method requires
- * instances to define its own text upon examination
+ * Abstract Base Class for all Rooms in game
+ * 
+ * Room is declared abstract because every room must provide its own
+ * implementation of examine() and onEnter().
+ * 
  * Comparable defines the natural/default ordering of the Room objects. Unlike Comparator, the sorting rule is built directly into the class
  * by overriding the base compareTo() method. Any collection of Room objects can then be sorted with this ordering without having to create a
  * new class.
@@ -29,8 +25,10 @@ public abstract class Room implements Comparable<Room>
 	
 	/**
 	 * Default constructor for the Room object
+	 * 
 	 * @param name			the name of the room
 	 * @param description	the base description for the room when the Player enters/examines
+	 * @param examine		the detailed description shown when examined
 	 */
 	public Room (String name, String description, String examine)
 	{
@@ -44,8 +42,11 @@ public abstract class Room implements Comparable<Room>
 	/**
 	 * Override of the base compareTo method on Comparable interface. This method defines 
 	 * how the list should be sorted (Room Name). 
-	 * @param other
-	 * @return
+	 * 
+	 * @param other		the Room being compared
+	 * @return			a negative value if this Room comes before the other Room,
+	 *         			zero if they are considered equal,
+	 *         			or a positive value if this Room comes after the other Room
 	 */
 	@Override
 	public int compareTo (Room other)

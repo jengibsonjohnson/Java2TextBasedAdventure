@@ -25,7 +25,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 			\tSteep three petals of red ROSE, pollen of white LILY
 			\tThe mixture will boil violently until tempered with a pinch of ASHES.
 
-			\tMust gather fresh KINDLING before attempting another batch!
+			\tMust gather fresh KINDLING before attempting another batch!	
 			""";
 	private boolean hasBeenRead = false;
 
@@ -41,7 +41,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 				the local witch and alchemist.
 
 				Nell desperately wanted to learn the healing arts since your parents died two years ago. Many
-				times you would come home and find Nell studying these pages.
+				times you would come home and find Nell studying these pages.	
 				""");
 	}
 

@@ -16,8 +16,9 @@ public class FireTools extends InteractableObject
 	public FireTools()
 	{
 		super("FIRE TOOLS","""
+				
 				A wrought-iron stand resting beside the hearth, holding a blackened POKER, a pair of 
-				long TONGS, and a small SHOVEL. The handles are worn smooth from use.
+				long TONGS, and a small SHOVEL. The handles are worn smooth from use.		
 				""");
 	}
 
@@ -42,15 +43,18 @@ public class FireTools extends InteractableObject
 		{
 			// Create the fire tool objects
 			InteractableObject poker = new InteractableObject("POKER","""
+					
 					A long, heavy wrought-iron poker with a hooked tip and a handle.
 					""");
 			
 			InteractableObject tongs = new InteractableObject("TONGS", """
+					
 					A sturdy pair of blackened iron fire tongs, hinged near the grip so you can safely 
 					lift and reposition burning wood without getting too close to the heat.
 					""");
 			
 			InteractableObject shovel = new InteractableObject("SHOVEL", """
+					
 					A small, flat-bladed iron hearth shovel with raised edges, brushed clean and ready 
 					for clearing out the grate after a fire is done.
 					""");
