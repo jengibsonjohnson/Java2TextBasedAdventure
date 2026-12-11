@@ -24,6 +24,8 @@ public class Kitchen extends Room
 				beside a worn CUTTING BOARD and a sharp KNIFE. A VASE of fresh FLOWERS brightens the 
 				space. To one side, a stone HEARTH is unlit and swept clean. The HEARTH supports a 
 				blackened COOKING POT, while a set of FIRE TOOLS hangs within easy reach.
+				
+				The	common room is to the WEST and your room is to the SOUTH.
 				""");
 		
 		InteractableObject table = new InteractableObject("TABLE", """
@@ -44,14 +46,19 @@ public class Kitchen extends Room
 				its surface worn but functional.
 				""");
 		
+		InteractableObject knife = new InteractableObject("KNIFE", """
+				The blade is clean and sharp, its wooden handle worn smooth.
+				""");
+		
 		InteractableObject bread = new Bread();
 		InteractableObject hearth = new Hearth();
 		InteractableObject flowers = new Flowers(this);	
 		CookingPot cookingPot = new CookingPot();	
 		InteractableObject firetools = new FireTools(this);
-		
+				
 		super.addItem(table);
 		super.addItem(chairs);
+		super.addItem(knife);
 		super.addItem(bread);
 		super.addItem(cuttingBoard);
 		super.addItem(hearth);
@@ -68,14 +75,5 @@ public class Kitchen extends Room
 	{
 		System.out.println("\nYou are in the " + getRoomName() + ".\n");
 		System.out.println(getExaminationDescription());
-	}
-	
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
-	@Override
-	public void onEnter(Player player, GameState state)
-	{
-		
 	}
 }

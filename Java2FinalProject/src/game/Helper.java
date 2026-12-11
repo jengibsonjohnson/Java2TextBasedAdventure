@@ -46,6 +46,7 @@ public final class Helper
 				EXAMINE\t\t- Examine an object more closely
 				KNOCK\t\t- Knock on an item
 				GO\t\t- Move to another location
+				MOVE\t\t- Move an object
 				OPEN\t\t- Open an object
 				READ\t\t- Read an object
 				TAKE\t\t- Add an item to your inventory

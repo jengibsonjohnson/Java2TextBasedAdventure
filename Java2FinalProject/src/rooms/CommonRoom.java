@@ -26,7 +26,9 @@ public class CommonRoom extends Room
 				"""
 				The common room is warm and inviting, clearly the heart of the house. Years of use have 
 				smoothed the arms of the sturdy CHAIR and left the BENCH polished in places. A faint 
-				scent of herbs and freshly baked bread drifts in from the kitchen.
+				scent of herbs and freshly baked bread drifts in from the kitchen. Nell's room is to
+				the NORTH of you, the pantry to the SOUTH, a heavy wooden FRONT DOOR to the WEST opens
+				out to a courtyard, and the kitchen lies to the EAST.
 				""");
 
 		InteractableObject chair = new InteractableObject("CHAIR","""
@@ -56,16 +58,6 @@ public class CommonRoom extends Room
 	{
 		System.out.println("\nYou are in your house's " + getRoomName() + ".\n");
 		System.out.println(getExaminationDescription());
-	}
-
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
-	@Override
-	public void onEnter(Player player, GameState state) 
-	{
-		// TODO Auto-generated method stub
-
 	}
 	
 	/**

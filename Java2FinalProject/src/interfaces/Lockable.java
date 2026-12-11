@@ -26,7 +26,7 @@ public interface Lockable
 	/** 
 	 * Method to handle unlocking an object with specific item/key 
 	 */
-	public boolean unlock(InteractableObject key);
+	public Boolean unlock(InteractableObject key);
 
 	/** 
 	 * Message presented to player when attempting to interact with locked object 

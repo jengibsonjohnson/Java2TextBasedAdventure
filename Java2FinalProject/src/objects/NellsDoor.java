@@ -15,7 +15,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	private String knockMessage = null;
 	private Boolean isOpen;
 	private Boolean isLocked;
-	private String keyName = "Nell's Key";
+	private String keyName = "KEY";
 
 	/**
 	 * 
@@ -23,7 +23,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	public NellsDoor() 
 	{
 		super("Nell's Door", """
-				
+
 				The workshop door is locked.
 
 				You press an ear against the wood. For a moment, there's nothing. Then comes the 
@@ -51,7 +51,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	 * Method to handle unlocking an object with specific item/key 
 	 */
 	@Override
-	public boolean unlock(InteractableObject key)
+	public Boolean unlock(InteractableObject key)
 	{
 		resultMessage = null;
 
@@ -79,23 +79,21 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	@Override
 	public String getLockedMessage()
 	{
-		resultMessage = "\n" + getName() + " is firmly locked. You'll need to find a way to unlock it.";
+		resultMessage = "\n" + getName() + " is firmly locked. You'll need to find a way to unlock it.\n";
 
 		return resultMessage;
 	}
 
 	@Override
-	public void open() 
+	public void open(Room currentRoom) 
 	{
 		resultMessage = null;
-
 	}
 
 	@Override
 	public void close() 
 	{
 		resultMessage = null;
-
 	}
 
 	@Override
@@ -125,7 +123,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		if (player.hasItem("TONIC"))
 		{
 			knockMessage = """
-					
+
 					"You finished it? Thank you."
 
 					Relief fills Nell's voice for the first time all day. A thump sounds from inside 
@@ -149,7 +147,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		else if (notes != null && notes.hasBeenRead())
 		{
 			knockMessage = """
-					
+
 					"Have you made the tonic?"
 
 					Before you can answer, she lets out a frustrated sigh.
@@ -168,7 +166,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		else if (notes != null)
 		{
 			knockMessage = """
-					
+
 					Nell's voice comes through the door, tight and unsteady.
 
 					"Llen, did you find my notes yet?"
@@ -183,7 +181,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		else
 		{
 			knockMessage = """
-					
+
 					Nell's voice comes through the door, tight and unsteady.
 
 					"Llen, don't open the door."
@@ -203,5 +201,17 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	public String getKnockMessage() 
 	{
 		return knockMessage;
+	}
+
+	@Override
+	public Boolean getIsOpen() 
+	{
+		return isOpen;
+	}
+
+	@Override
+	public void setIsOpen(Boolean value) 
+	{
+		this.isOpen = value;		
 	}
 }

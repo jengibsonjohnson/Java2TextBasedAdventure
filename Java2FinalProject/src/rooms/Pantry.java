@@ -19,12 +19,13 @@ public class Pantry extends Room
 				to ceiling, crowded with jars, sacks, and storage bins. The air is cool and dry, 
 				carrying the faint scents of flour, herbs, and old wood. Everything appears neatly 
 				organized, though a thin layer of dust has settled on some of the less-used items.
+				The common room is to the NORTH of you.
 				""",
 				"""
 				
 				Among the pantry's contents, an empty BOTTLE and a pair of SPICE JARS stand 
 				out as items worth examining more closely. The remaining dry goods appear 
-				mundane.
+				mundane. The common room is to the NORTH of you.
 				""");
 		
 		SpiceJars spiceJars = new SpiceJars();
@@ -42,12 +43,5 @@ public class Pantry extends Room
 	{
 		System.out.println("You are in your home's " + getRoomName() + "\n");
 		System.out.println(getExaminationDescription());
-	}
-
-	@Override
-	public void onEnter(Player player, GameState state) 
-	{
-		// TODO Auto-generated method stub
-		
 	}
 }

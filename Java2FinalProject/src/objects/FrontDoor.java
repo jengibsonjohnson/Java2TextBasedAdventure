@@ -18,24 +18,24 @@ public class FrontDoor extends InteractableObject implements Openable
 	public FrontDoor()
 	{
 		super("FRONT DOOR", """
-				
+
 				This sturdy front door has clearly weathered many seasons. Its iron hinges are slightly
 				tarnished, but the door itself remains solid and dependable.	
 				""");
 	}
 
 	/**
-	 * Open the object
+	 * Open the door
 	 */
-	public void open()
+	public void open(Room currentRoom)
 	{
 		resultMessage = null;
-		
+
 		if(isOpen == false)
 		{
 			this.isOpen = true;
 			resultMessage = """
-					
+
 					You open the FRONT DOOR with a squeak. To the WEST, you can see the courtyard 
 					beyond.			
 					""";
@@ -43,14 +43,14 @@ public class FrontDoor extends InteractableObject implements Openable
 		else
 		{
 			resultMessage = """
-					
+
 					The FRONT DOOR is already open.			
 					""";
 		}
 	}
 
 	/**
-	 * Close the object
+	 * Close the door
 	 */
 	public void close()
 	{
@@ -58,7 +58,7 @@ public class FrontDoor extends InteractableObject implements Openable
 		{
 			this.isOpen = false;			
 			resultMessage = """
-					
+
 					The FRONT DOOR closes with a sharp squeak of its iron hinges. The draft you felt
 					previously is gone.		
 					""";
@@ -66,31 +66,39 @@ public class FrontDoor extends InteractableObject implements Openable
 		else
 		{
 			resultMessage = """
-					
+
 					The FRONT DOOR is already closed.			
 					""";
 		}
 	}
 
 	/**
-	 * Check whether the object is open or closed
-	 * @return	isOpen flag
+	 * Get the result of the most recent open or close action
+	 * @return 		the result message for the Player
 	 */
-	public Boolean isOpen()
-	{
-		return isOpen;
-	}
-
 	@Override
 	public String openMessage() 
 	{
 		return resultMessage;
 	}
 
+	/**
+	 * Get the isOpen value for the object
+	 * @return 		true if open, false if closed
+	 */
 	@Override
-	public Boolean isLocked() 
+	public Boolean getIsOpen() 
+	{	
+		return isOpen;
+	}
+
+	/**
+	 * Set whether the hatch is currently open
+	 * @param value 	true means the object is open, false means is is closed
+	 */
+	@Override
+	public void setIsOpen(Boolean value) 
 	{
-		// TODO Auto-generated method stub
-		return null;
+		this.isOpen = value;		
 	}	
 }

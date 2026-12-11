@@ -17,12 +17,13 @@ public class LlensRoom extends Room
 				Your bedroom is tidy and unremarkable. A neatly made bed sits against one wall, and
 				a dresser occupies the opposite side of the room. Soft light filters through the 
 				window, illuminating a space that would normally be comforting. It's quite chilly
-				in here and you see frost creeping up the window pane.
+				in here and you see frost creeping up the window pane. The kitchen is to the NORTH.
 				""",
 				"""
 				
 				Your bedroom is modest but comfortable. A neatly made bed sits against one wall, 
 				and a dresser stands opposite it. Everything appears to be in its proper place.	
+				The kitchen is to the NORTH.
 				""");
 	}
 
@@ -34,14 +35,5 @@ public class LlensRoom extends Room
 	{
 		System.out.println("\nYou are in " + getRoomName() + ".\n");
 		System.out.println(getExaminationDescription());
-	}
-
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
-	@Override
-	public void onEnter(Player player, GameState state)
-	{
-
 	}
 }

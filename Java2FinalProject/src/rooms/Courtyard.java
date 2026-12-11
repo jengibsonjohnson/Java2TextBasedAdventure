@@ -21,7 +21,7 @@ public class Courtyard extends Room
 				swirl in the breeze.  
 				""",
 				"""
-				Against a large oak tree, you see a stack of FIREWOOD and an AXE. 
+				Against a large oak tree, you see a stack of FIREWOOD and an axe. 
 
 				That's right, you remember you were chopping wood before... There isn't much accumulated 
 				snow on these items, so you guess it's been only a handful of hours.
@@ -29,7 +29,11 @@ public class Courtyard extends Room
 				You don't see any footprints other than your own.	
 				""");
 
-		InteractableObject axe = new Axe();
+		InteractableObject axe = new InteractableObject("Axe","""
+				
+				The axe feels natural in your hands, balanced and familiar. The edge bears fresh marks 
+				from recent use.
+				""");
 		InteractableObject firewood = new Firewood();
 		InteractableObject kindling = new Kindling();
 		
@@ -47,14 +51,5 @@ public class Courtyard extends Room
 	{
 		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the east.\n");
 		System.out.println(getExaminationDescription());
-	}
-
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
-	@Override
-	public void onEnter(Player player, GameState state)
-	{
-
 	}
 }

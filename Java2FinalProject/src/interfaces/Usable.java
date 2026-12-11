@@ -13,7 +13,7 @@ public interface Usable
 	/** 
 	 * Use the object, return true if successfully used 
 	 */
-	public Boolean useItem(Player player, Room currentRoom, InteractableObject item);
+	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem);
 	
 	/** 
 	 * Message presented to player when attempting to use object 

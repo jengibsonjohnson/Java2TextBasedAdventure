@@ -20,6 +20,6 @@ public interface Takeable
 	 */
 	default public String pickupMessage(InteractableObject item) 
 	{
-		return item.getName() + " was added to your inventory.";
+		return "\n" + item.getName() + " was added to your inventory.\n";
 	}
 }

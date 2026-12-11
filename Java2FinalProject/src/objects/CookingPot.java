@@ -75,7 +75,7 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 			resultMessage = """
 
 					You hesitate. Throwing ingredients together at random seems unwise without knowing
-					the proper recipe.
+					the proper recipe. Maybe there is a BOOK that can tell you the proper method.
 					""";
 			return;
 		}
@@ -104,6 +104,11 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 							As you swirl the mixture around, you see the liquid turn a shimmery blue. 
 							According to Nell's notes, this is the TONIC she was trying to create.
 							""";
+					
+					super.setDescription("""
+							
+							A black iron pot hangs over the hearth. A shimmery blue TONIC swirls within.
+							""");
 
 					if (currentRoom instanceof Kitchen k)
 					{
@@ -125,6 +130,12 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 								The mixture starts to boil violently, gurgling and roiling. According 
 								to Nell's notes, a pinch of ASHES should calm it.
 								""";
+						
+						super.setDescription("""
+								
+								A black iron pot hangs over the hearth. A murky liquid is boiling violently, 
+								releasing an acrid smell that immediately discourages you from drinking it.	
+								""");
 					}
 					else if (hasRose)
 					{
@@ -132,6 +143,12 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 
 								The velvety red petal of the ROSE sink into the mixture with a soft hiss.	
 								""";
+						
+						super.setDescription("""
+								
+								A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
+								releasing an acrid smell that immediately discourages you from drinking it.	
+								""");
 					}
 					else if (hasLily)
 					{
@@ -139,6 +156,12 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 
 								The thin white petals of the LILY sink into the mixture with a soft hiss.
 								""";
+						
+						super.setDescription("""
+								
+								A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
+								releasing an acrid smell that immediately discourages you from drinking it.	
+								""");
 					}
 				}
 			}

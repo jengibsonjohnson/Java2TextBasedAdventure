@@ -27,13 +27,4 @@ public class NellsWorkshop extends Room
 		System.out.println(getRoomName());
 		System.out.println(getExaminationDescription());
 	}
-	
-	/**
-	 * Override method for what happens when a player enters the room
-	 */
-	@Override
-	public void onEnter(Player player, GameState state)
-	{
-		
-	}
 }

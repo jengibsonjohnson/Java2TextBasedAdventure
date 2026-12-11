@@ -6,10 +6,11 @@ import interfaces.*;
 import enums.*;
 
 /**
- * Class for Ashes, created by combining Kindling and Firewood in Hearth
+ * Class for ASHES, created by combining KINDLING and FIREWOOD in HEARTH
  */
 public class Ashes extends Ingredient
 {
+	// Message describing the result of using the ASHES
 	private String resultMessage = null;
 
 	/**
@@ -23,6 +24,9 @@ public class Ashes extends Ingredient
 					""");
 	}
 
+	/**
+	 * Only valid use action is to add the ASHES to the COOKING POT
+	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
@@ -41,18 +45,27 @@ public class Ashes extends Ingredient
 		return false;
 	}
 
+	/**
+	 * Get the result of the most recent use action
+	 */
 	@Override
 	public String useMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}
 
+	/**
+	 * No special behavior when dropped
+	 */
 	@Override
 	public void drop() 
 	{
 		// No special actions
 	}
 
+	/**
+	 * No special behavior when taken
+	 */
 	@Override
 	public void take() 
 	{

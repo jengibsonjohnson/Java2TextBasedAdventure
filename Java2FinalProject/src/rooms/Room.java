@@ -170,9 +170,4 @@ public abstract class Room implements Comparable<Room>
 	 * Abstract method: Every room must define its own description upon examination
 	 */
 	public abstract void examine();
-
-	/**
-     * Abstract method: Every room must define what happens when the player enters
-	 */
-    public abstract void onEnter(Player player, GameState state);
 }

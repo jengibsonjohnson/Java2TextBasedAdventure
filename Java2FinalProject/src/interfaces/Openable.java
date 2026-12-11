@@ -15,7 +15,7 @@ public interface Openable
 	/**
 	 * Open the object
 	 */
-	public void open();
+	public void open(Room currentRoom);
 	
 	/**
 	 * Close the object
@@ -26,6 +26,11 @@ public interface Openable
 	 * Check whether the object is open or closed
 	 * @return	isOpen flag
 	 */
-	public Boolean isLocked();
+	public Boolean getIsOpen();
 	
+	/**
+	 * Get the isOpen value for the object
+	 * @param value 	true means the object is open, false means is is closed
+	 */
+	public void setIsOpen(Boolean value);
 }

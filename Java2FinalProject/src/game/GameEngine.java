@@ -14,7 +14,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.function.Function;
 
 /**
  * Main class which controls the gameplay
@@ -56,8 +58,6 @@ public class GameEngine
 		rooms.add(courtyard);
 		rooms.add(llensRoom);
 
-		//displayAllRooms(rooms);
-
 		// Set up exits
 		commonRoom.setExit("north", nellsRoom);
 		commonRoom.setExit("south", pantry);
@@ -91,11 +91,11 @@ public class GameEngine
 
 		String greeting = gameState.getGreeting(us, currentTime);
 
-		//System.out.println(gameState.toString());
+		//displayMessage(gameState.toString());
 
-		System.out.println(greeting);
+		displayMessage(greeting);
 
-		System.out.println("""
+		displayMessage("""
 
 				You know you are in your house. But you are on the floor.
 
@@ -118,6 +118,18 @@ public class GameEngine
 	}
 
 	/**
+	 * Consumer was implemented here to handle displaying messages to the Player. The Consumer accepts 
+	 * a String and outputs it to the console. This helper method is called game whenever Player feedback needs to display
+	 * @param message
+	 */
+	public static void displayMessage(String message)
+	{
+		Consumer<String> displayConsumer = text -> System.out.println(text);
+
+		displayConsumer.accept(message);
+	}
+
+	/**
 	 * Test method to display all rooms in descending alphabetical order. Uses the Room’s compareTo()
 	 * method from the Comparable interface and allows the list to be sorted in another order (in
 	 * this case, it is reverse-alphabetical
@@ -129,7 +141,7 @@ public class GameEngine
 		Collections.sort(rooms, Collections.reverseOrder());
 
 		// Print the room list
-		rooms.forEach(room -> System.out.println(room.getRoomName()));
+		rooms.forEach(room -> displayMessage(room.getRoomName()));
 	}
 
 	/**
@@ -157,14 +169,17 @@ public class GameEngine
 
 				if(command.length() < 1)
 				{
-					System.out.println("""
-							
+					displayMessage("""
+
 							Please provide a command to continue.
-							
 							""");
 				}
 				else
 				{
+					// 4.2 Use of at least two of the built-in functional interfaces (#2)
+					// This Function converts a String command from the Player into the corresponding Action enum
+					Function<String, Action> commandParser = commandTest -> Action.valueOf(commandTest);
+
 					// Find where the first space is to parse the verb first, no space will be -1
 					int firstSpaceIndex = command.indexOf(" ");
 					String verb;
@@ -186,7 +201,8 @@ public class GameEngine
 					// try to find the verb in the list of acceptable actions in the enumeration
 					try 
 					{
-						Action action = Action.valueOf(verb);
+						// Convert the parsed verb into an Action enum
+						Action action = commandParser.apply(verb);
 
 						switch (action) 
 						{
@@ -206,10 +222,9 @@ public class GameEngine
 
 						case QUIT:
 
-							System.out.println("""
-									
+							displayMessage("""
+
 									You have quit the game.
-									
 									""");
 							log.info("Game Quit");
 							isPlaying = false;
@@ -244,10 +259,9 @@ public class GameEngine
 							} 
 							else 
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You cannot close that item.
-										
 										""");
 							}
 
@@ -279,10 +293,9 @@ public class GameEngine
 							}
 							else 
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You cannot drink that.
-										
 										""");
 							}
 
@@ -307,17 +320,16 @@ public class GameEngine
 								 * 5.1.a Consider logging output to a database/flat file
 								 */
 								d.drop();
-								System.out.println(d.dropMessage(objectToDrop));
+								displayMessage(d.dropMessage(objectToDrop));
 								log.info("Player dropped up " + objectToDrop.getName());
 							}
 
 							else
 							{
 								// if they don't have the item, tell them they cannot drop it
-								System.out.println("""
-										
+								displayMessage("""
+
 										You do not have that item to drop.
-										
 										""");
 							}
 
@@ -344,10 +356,9 @@ public class GameEngine
 							} 
 							else 
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You cannot eat that.
-										
 										""");
 							}	
 
@@ -381,10 +392,9 @@ public class GameEngine
 								} 
 								else 
 								{
-									System.out.println("""
-											
+									displayMessage("""
+
 											You don't see that item here.
-											
 											""");
 								}
 							}
@@ -402,6 +412,27 @@ public class GameEngine
 								{
 									// check if the direction the player chose has an exit
 									Room newRoom = player.getCurrentRoom().getExit(noun);
+									
+									// check if the Player is trying to get to Nell's Room when the door is locked
+									if (player.getCurrentRoom() instanceof NellsRoom && direction == Direction.EAST)
+									{
+										NellsDoor door = (NellsDoor) player.getCurrentRoom().searchInventory("NELL'S DOOR");
+										
+										if (door != null && door.isLocked())
+										{
+											displayMessage(door.getLockedMessage());
+											break;
+										}
+										
+										if (door != null && !door.getIsOpen())
+										{
+											displayMessage("""
+													
+													NELL'S DOOR to her workshop is closed.
+													""");
+											break;
+										}
+									}
 
 									if (newRoom != null)
 									{
@@ -413,17 +444,16 @@ public class GameEngine
 										 */
 										player.setCurrentRoom(newRoom);
 										player.visitRoom(newRoom);
-										System.out.println(newRoom.getDescription());
+										displayMessage(newRoom.getDescription());
 										log.info("Player moved " + direction + " to " + newRoom.getRoomName());
 									}
 
 									else 
 									{
 										// if not, tell the player they cannot go that way
-										System.out.println("""
-												
+										displayMessage("""
+
 												You cannot go that way.
-												
 												""");
 									}
 								}
@@ -431,10 +461,9 @@ public class GameEngine
 							catch (IllegalArgumentException e)
 							{
 								// Catches invalid strings and safely triggers your fallback feedback
-								System.out.println("""
-										
+								displayMessage("""
+
 										Not a valid direction.
-										
 										""");
 							}
 
@@ -447,20 +476,18 @@ public class GameEngine
 							// If the Player just typed knock, prompt for target
 							if (noun.isBlank())
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										Knock on what?
-										
 										""");
 								noun = sc.nextLine().toUpperCase().trim();
 
 								// If the Player does not provide a target
 								if (noun.isBlank())
 								{
-									System.out.println("""
-											
+									displayMessage("""
+
 											Nothing was chosen.
-											
 											""");
 									break;
 								}
@@ -479,27 +506,55 @@ public class GameEngine
 							if (knockTarget instanceof Knockable k)
 							{
 								k.knock(player);
-								System.out.println(k.getKnockMessage());
+								displayMessage(k.getKnockMessage());
 							}
 							else if (knockTarget == null)
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You don't see that here.
-										
 										""");
 							}
 							else
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You cannot knock on that.
-										
 										""");
 							}
 
 							break;
 
+						case MOVE:
+							
+							// Check if the object exists in the player's inventory or their current room
+							InteractableObject objectToMove = null;
+							
+							// Check player's inventory first
+							objectToMove = player.searchInventory(noun);
+
+							// If not found, check the room's inventory
+							if (objectToMove == null) 
+							{
+								objectToMove = player.getCurrentRoom().searchInventory(noun);
+							}
+							
+							// Close if found
+							if (objectToMove != null && objectToMove instanceof Moveable m) 
+							{
+								m.move();
+								displayMessage(m.moveMessage());
+							} 
+							else 
+							{
+								displayMessage("""
+
+										You cannot move that item.
+										""");
+							}
+							
+							break;
+							
 						case OPEN:
 
 							// Check if the object exists in the player's inventory or their current room
@@ -514,18 +569,17 @@ public class GameEngine
 								objectToOpen = player.getCurrentRoom().searchInventory(noun);
 							}
 
-							// Close if found
+							// Open if found
 							if (objectToOpen != null && objectToOpen instanceof Openable o) 
 							{
-								o.open();
-								System.out.println(o.openMessage());
+								o.open(player.getCurrentRoom());
+								displayMessage(o.openMessage());
 							} 
 							else 
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										You cannot open that item.
-										
 										""");
 							}
 
@@ -547,10 +601,9 @@ public class GameEngine
 
 								else
 								{
-									System.out.println("""
-											
+									displayMessage("""
+
 											You cannot read that.
-											
 											""");
 								}
 							}
@@ -558,10 +611,9 @@ public class GameEngine
 							else 
 							{
 								// if no, tell the player they cannot do that
-								System.out.println("""
-										
+								displayMessage("""
+
 										You do not have that item in your inventory.
-										
 										""");
 							}
 
@@ -589,7 +641,7 @@ public class GameEngine
 
 									// Tell the user it was added to their inventory
 									t.take();
-									System.out.println(t.pickupMessage(objectToTake));
+									displayMessage(t.pickupMessage(objectToTake));
 									log.info("Player picked up " + objectToTake.getName());
 
 								}
@@ -601,22 +653,21 @@ public class GameEngine
 									try 
 									{
 										c.canCollect(player, objectToTake);
-										System.out.println(c.collectMessage(objectToTake));
+										displayMessage(c.collectMessage(objectToTake));
 									}
 									catch (GameplayException e)
 									{
 										// 6.3 Use and creation of a custom exception
-										System.out.println(e.getMessage());
+										displayMessage(e.getMessage());
 									}
 								}
 
 								// If cannot be picked up, tell the player they cannot take that
 								else
 								{
-									System.out.println("""
-											
+									displayMessage("""
+
 											You cannot take that.
-											
 											""");
 								}
 							}
@@ -624,10 +675,9 @@ public class GameEngine
 							// If the object does not exist
 							else
 							{
-								System.out.println("""
-										
+								displayMessage("""
+
 										That item does not exist here.
-										
 										""");
 							}
 
@@ -645,16 +695,15 @@ public class GameEngine
 								if (objectToUse instanceof Usable u)
 								{
 									// Prompt user for what they want to use the object on (the target)
-									System.out.println("Use " + objectToUse.getName() + " on what?");
+									displayMessage("\nUse " + objectToUse.getName() + " on what?\n");
 
 									String target = sc.nextLine().toUpperCase().trim();
 
 									if (target.isEmpty())
 									{
-										System.out.println("""
-												
+										displayMessage("""
+
 												Nothing was chosen.
-												
 												""");
 										break;
 									}
@@ -679,11 +728,11 @@ public class GameEngine
 
 										if (message != null && !message.isBlank())
 										{
-											System.out.println(message);											
+											displayMessage(message);											
 										}
 										else
 										{
-											System.out.println("You cannot use " + objectToUse.getName() + " on " + usageTarget.getName() + ".");
+											displayMessage("You cannot use " + objectToUse.getName() + " on " + usageTarget.getName() + ".");
 										}
 
 										if (usageSuccessful)
@@ -696,29 +745,26 @@ public class GameEngine
 									}
 									else
 									{
-										System.out.println("""
-												
+										displayMessage("""
+
 												You don't see that here.
-												
 												""");
 									}
 								}
 								else
 								{
-									System.out.println("""
-											
+									displayMessage("""
+
 											You cannot use that item.
-											
 											""");
 								}
 							}
 							else
 							{
 								// If not, tell the player they don't have that item
-								System.out.println("""
-										
-										You do not have that item.
-										
+								displayMessage("""
+
+										You do not have that item to use.
 										""");
 							}
 
@@ -726,10 +772,9 @@ public class GameEngine
 
 						default:
 							// Fallback code if no other case matches
-							System.out.println("""
-									
+							displayMessage("""
+
 									Unknown action.
-									
 									""");
 							break;
 						}
@@ -737,14 +782,14 @@ public class GameEngine
 
 					catch (IllegalArgumentException e)
 					{
-						System.out.println(verb + " is not a valid action.");
+						displayMessage("\n" + verb + " is not a valid action.");
 					}
 				}
 			}
 		}
 		catch (Exception ex)
 		{
-			System.out.println(ex.toString());
+			displayMessage(ex.toString());
 		}
 		finally 
 		{

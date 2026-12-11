@@ -18,7 +18,7 @@ public interface Edible
 	/** 
 	 * Check the current eaten status of the item 
 	 */
-	public boolean isEaten();
+	public Boolean getIsEaten();
 	
 	/** 
 	 * Message presented to player when eating the item 

@@ -16,11 +16,6 @@ public interface Legible
 	public void read();
 	
 	/** 
-	 * Get the text the object has to read 
-	 */
-	public String getText();
-	
-	/** 
 	 * Checks whether the object has been read 
 	 */
 	public boolean hasBeenRead();

@@ -10,6 +10,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 /**
  * Class for the Player
@@ -28,7 +30,9 @@ public class Player
 	private Boolean hasStartedFire;
 
 	/**
-	 * Default constructor
+	 * Default constructor for the Player object
+	 * Supplier was implemented here to handle generating a random amount of KINDLING the Player
+	 * starts the game with.
 	 * @param startingRoom	the room the Player starts in
 	 */
 	public Player(Room startingRoom)
@@ -43,12 +47,22 @@ public class Player
 		// TreeMap stores room name and visit counts while automatically maintaining the keys in alphabetical order
 		this.roomVisitCount = new TreeMap<>();
 
-
 		visitRoom(currentRoom);
-
-		// Add starting inventory
+		
+		// Create the Player inventory
 		this.inventory = new Inventory();
-		inventory.addItem(new Kindling());
+
+		// Get random amount of KINDLING to add to Player's inventory (Between 1 and 3)
+		Supplier<Integer> randomKindlingCount = () -> (int)(Math.random() * 3) + 1;
+		
+        // Get the amount of KINDLING to add
+		int count = randomKindlingCount.get();
+		
+        // Add the KINDLING to the Player's inventory
+		for (int i = 0; i < count; i++)
+		{
+		    inventory.addItem(new Kindling());
+		}
 		
 		this.hasReadNellsBook = false;
 		this.hasStartedFire = false;
@@ -96,12 +110,12 @@ public class Player
 	 */
 	public void displayVisitedRooms()
 	{
-		System.out.println("====== Discovered Locations =======\n");
+		System.out.println("\n====== Discovered Locations =======\n");
 
 		// Display the rooms visited and the count of how many times the player was in that room
 		visitedRooms.forEach(room -> System.out.println("* " + room + "\t\t (" + roomVisitCount.get(room) + " visits)"));
 
-		System.out.println("\n===================================");
+		System.out.println("\n===================================\n");
 	}
 
 	/**
@@ -121,7 +135,7 @@ public class Player
 	 */
 	public void displayPlayerInventory()
 	{
-		System.out.println("====== Inventory ==================\n");
+		System.out.println("\n====== Inventory ==================\n");
 
 		// Put the player's inventory into a new list
 		List<InteractableObject> sortedInventory = new ArrayList<InteractableObject>(this.getInventory());
@@ -138,7 +152,7 @@ public class Player
 			System.out.println("* " + item.getName());
 		}
 
-		System.out.println("\n===================================");
+		System.out.println("\n===================================\n");
 	}
 
 	/**
@@ -170,8 +184,20 @@ public class Player
 	}
 	
 	/**
-	 * 
-	 * @return
+	 * Predicate used to determine if the Player has read Nell's book. This condition is used by 
+	 * the game to determine if certain actions can occur
+	 * @return		true if the requirement has been met, otherwise false
+	 */
+	public Boolean hasReadNellsBookPredicate()
+	{
+	    Predicate<Player> hasReadBook = player -> player.getHasReadNellsBook();
+
+	    return hasReadBook.test(this);
+	}
+	
+	/**
+	 * Gets if the Player has read Nell's book
+	 * @return		true if the book has been read, otherwise false
 	 */
 	public Boolean getHasReadNellsBook()
 	{
