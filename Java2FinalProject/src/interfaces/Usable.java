@@ -10,13 +10,21 @@ import objects.*;
  */
 public interface Usable 
 {	
-	/** 
-	 * Use the object, return true if successfully used 
+	/**
+	 * Attempts to use an item.
+	 *
+	 * @param player 		the player performing the action
+	 * @param currentRoom 	the player's current room
+	 * @param targetItem 	the target object
+	 * @return 				true if successful
 	 */
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem);
 	
-	/** 
+	/**
 	 * Message presented to player when attempting to use object 
+	 * 
+	 * @param 		playerCurrentRoom
+	 * @return		String message
 	 */
 	public String getUseMessage(Room playerCurrentRoom);
 }

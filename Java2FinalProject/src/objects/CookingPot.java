@@ -34,121 +34,152 @@ public class CookingPot extends InteractableObject
 	 * 2.1 Use of lambda expressions in at least five scenarios (#5)
 	 * @param ingredient
 	 */
-	public void addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
+	public boolean addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
 	{
 		resultMessage = null;
 
-		if(!player.getHasStartedFire())
+		// Check if Player has started fire
+		if (!player.getHasStartedFire())
 		{
 			resultMessage = """
 
-					You hesistate. Without any heat, the ingredients will never combine properly.
+					You hesitate. Without any heat, the ingredients will never combine properly.
 					""";
-			return;
+			
+			return false;
 		}
 
-		if(!player.getHasReadNellsBook())
+		// Check if Player has read Nell's book to get the recipe
+		if (!player.getHasReadNellsBook())
 		{
 			resultMessage = """
 
 					You hesitate. Throwing ingredients together at random seems unwise without knowing
 					the proper recipe. Maybe there is a BOOK that can tell you the proper method.
 					""";
-			return;
+			
+			return false;
 		}
 
+		// If an ingredient wasn't passed in
 		if (ingredient == null)
 		{
-			return;
+			return false;
 		}
 
-		// Check that the ingredient being passed is not null
-		if (ingredient != null)
+		// If the ingredient has already been added
+		if (cookingPotHasIngredient(ingredient.getName()))
 		{
-			// Check if the ingredient being added doesn't match what's already there
-			if (getIngredients().stream().noneMatch(item -> item.getName().equalsIgnoreCase(ingredient.getName())))
+			resultMessage = """
+
+					That ingredient is already in the COOKING POT.
+					""";
+			
+			return false;
+		}
+
+		// Once all checks pass, add the validated ingredient
+		ingredients.add(ingredient);
+
+		// Evaluate mixture state & set feedback message
+		// If all ingredients in recipe have been added, create the Tonic
+		if (hasAllIngredients(this))
+		{
+			this.isBrewed = true;
+			this.isBoiling = false;
+			resultMessage = """
+
+					As you swirl the mixture around, you see the liquid turn a shimmery blue. 
+					According to Nell's notes, this is the TONIC she was trying to create.
+					""";
+
+			if (currentRoom instanceof Kitchen k)
 			{
-				// Add the ingredient hasn't already been added
-				ingredients.add(ingredient);
-
-				// Check if all the ingredients have been added
-				if (hasAllIngredients(this))
-				{
-					this.isBrewed = true;
-					this.isBoiling = false;
-					resultMessage = """
-
-							As you swirl the mixture around, you see the liquid turn a shimmery blue. 
-							According to Nell's notes, this is the TONIC she was trying to create.
-							""";
-					
-					super.setDescription("""
-							
-							A black iron pot hangs over the hearth. A shimmery blue TONIC swirls within.
-							""");
-
-					if (currentRoom instanceof Kitchen k)
-					{
-						Tonic tonic = new Tonic();
-						k.addItem(tonic);
-					}
-
-				}
-				else
-				{
-					boolean hasRose = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("ROSE"));
-					boolean hasLily = this.getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase("LILY"));
-
-					if (hasRose && hasLily)
-					{
-						this.isBoiling = true;
-						resultMessage = """
-
-								The mixture starts to boil violently, gurgling and roiling. According 
-								to Nell's notes, a pinch of ASHES should calm it.
-								""";
-						
-						super.setDescription("""
-								
-								A black iron pot hangs over the hearth. A murky liquid is boiling violently, 
-								releasing an acrid smell that immediately discourages you from drinking it.	
-								""");
-					}
-					else if (hasRose)
-					{
-						resultMessage = """
-
-								The velvety red petal of the ROSE sink into the mixture with a soft hiss.	
-								""";
-						
-						super.setDescription("""
-								
-								A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
-								releasing an acrid smell that immediately discourages you from drinking it.	
-								""");
-					}
-					else if (hasLily)
-					{
-						resultMessage = """
-
-								The thin white petals of the LILY sink into the mixture with a soft hiss.
-								""";
-						
-						super.setDescription("""
-								
-								A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
-								releasing an acrid smell that immediately discourages you from drinking it.	
-								""");
-					}
-				}
+				k.addItem(new Tonic());
 			}
-			else
-			{
-				resultMessage = """
+		}
+		
+		// If the Player has added them in the intended order, check for Lily & Rose
+		else if (cookingPotHasIngredient("ROSE") && cookingPotHasIngredient("LILY"))
+		{
+			// Both flowers are now in the pot
+			this.isBoiling = true;
+			resultMessage = """
 
-						That ingredient is already in the COOKING POT.	
+					The mixture starts to boil violently, gurgling and roiling. According 
+					to Nell's notes, a pinch of ASHES should calm it.
+					""";
+		}
+		else
+		{
+			// Single flower (with or without ashes) or ashes alone: react to what was JUST added
+			String addedName = ingredient.getName().toUpperCase();
+
+			// Update the result message based on what the Player added to the pot
+			switch (addedName)
+			{
+				case "ROSE" -> resultMessage = """
+
+						The velvety red petals of the ROSE sink into the mixture with a soft hiss.
 						""";
+				case "LILY" -> resultMessage = """
+
+						The thin white petals of the LILY sink into the mixture with a soft hiss.
+						""";
+				case "ASHES" -> resultMessage = """
+
+						The pinch of ASHES settles into the pot, clouding the murky liquid.
+						""";
+				default -> resultMessage = """
+
+						You add the %s to the COOKING POT.
+						""".formatted(ingredient.getName());
 			}
+		}
+
+		// Sync the cooking pot's examine description to its current state
+		updateDescription();
+		
+		return true;
+	}
+
+	/**
+	 * Check for whether an ingredient with the same name has already been added
+	 * @param name		the name of the ingredient to check for
+	 * @return			true if matching ingredient is found, otherwise false
+	 */
+	private boolean cookingPotHasIngredient(String name)
+	{
+		return getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
+	}
+
+	/**
+	 * Update the cooking pot's description to match its current brewing or boiling state
+	 */
+	private void updateDescription()
+	{
+		if (this.isBrewed)
+		{
+			super.setDescription("""
+
+					A black iron pot hangs over the hearth. A shimmery blue TONIC swirls within.
+					""");
+		}
+		else if (this.isBoiling)
+		{
+			super.setDescription("""
+
+					A black iron pot hangs over the hearth. A murky liquid is boiling violently, 
+					releasing an acrid smell that immediately discourages you from drinking it.
+					""");
+		}
+		else if (!ingredients.isEmpty())
+		{
+			super.setDescription("""
+
+					A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
+					releasing an acrid smell that immediately discourages you from drinking it.
+					""");
 		}
 	}
 
@@ -199,6 +230,8 @@ public class CookingPot extends InteractableObject
 		}
 
 	}
+	
+	
 
 	/**
 	 * Check that the mixture is brewed/done

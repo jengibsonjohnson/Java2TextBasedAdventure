@@ -7,13 +7,17 @@ import rooms.*;
  */
 public interface Openable 
 {
-	/** 
-	 * Message presented to player when attempting to use object 
+	/**
+	 * Message presented to Player when attempting to use object 
+	 * 
+	 * @return			the message to display to the Player
 	 */
 	public String getOpenMessage();
 	
 	/**
-	 * Open the object
+	 * Method to handle opening an object
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	public void open(Room currentRoom);
 	
@@ -24,12 +28,14 @@ public interface Openable
 	
 	/**
 	 * Check whether the object is open or closed
+	 * 
 	 * @return	isOpen flag
 	 */
 	public Boolean getIsOpen();
 	
 	/**
 	 * Get the isOpen value for the object
+	 * 
 	 * @param value 	true means the object is open, false means is is closed
 	 */
 	public void setIsOpen(Boolean value);

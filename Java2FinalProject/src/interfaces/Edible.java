@@ -17,11 +17,15 @@ public interface Edible
 	
 	/** 
 	 * Check the current eaten status of the item 
+	 * 
+	 * @return		if the object has been eaten
 	 */
 	public Boolean getIsEaten();
 	
 	/** 
 	 * Message presented to player when eating the item 
+	 * 
+	 * @return		the message to present to the Player
 	 */
 	public String getEatMessage();
 }

@@ -15,9 +15,18 @@ public interface Legible
 	 */
 	public void read();
 	
-	/** 
+	/**
 	 * Checks whether the object has been read 
+	 *  
+	 * @return		true if has been read, otherwise false
 	 */
 	public Boolean getHasBeenRead();
+	
+	/**
+	 * Set whether the object has been read
+	 * 
+	 * @param value			true if it has been read, otherwise false
+	 */
+	public void setHasBeenRead(Boolean value);
 	
 }

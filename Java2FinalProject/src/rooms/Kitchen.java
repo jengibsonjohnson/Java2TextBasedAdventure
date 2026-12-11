@@ -21,11 +21,11 @@ public class Kitchen extends Room
 				"""
 				The kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
 				surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
-				beside a worn CUTTING BOARD and a sharp KNIFE. A VASE of fresh FLOWERS brightens the 
+				beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
 				space. To one side, a stone HEARTH is unlit and swept clean. The HEARTH supports a 
 				blackened COOKING POT, while a set of FIRE TOOLS hangs within easy reach.
 				
-				The	common room is to the WEST and your room is to the SOUTH.
+				The Common Room is to the WEST and your room is to the SOUTH.
 				""");
 		
 		InteractableObject table = new InteractableObject("TABLE", """
@@ -47,6 +47,7 @@ public class Kitchen extends Room
 				""");
 		
 		InteractableObject knife = new InteractableObject("KNIFE", """
+				
 				The blade is clean and sharp, its wooden handle worn smooth.
 				""");
 		

@@ -1,0 +1,37 @@
+12-07-2026 19:49:30.016 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 19:49:32.391 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 19:56:25.404 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 19:56:30.457 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 19:56:39.993 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 20:28:04.142 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:28:07.114 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:28:16.552 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 20:29:02.996 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:29:11.385 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:29:20.206 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 20:30:43.959 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:30:47.169 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:32:21.592 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:32:26.539 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:33:22.621 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:33:25.335 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:33:34.567 INFO  [game.GameEngine] - Player moved EAST to Nell's Workshop
+12-07-2026 20:33:57.927 INFO  [game.GameEngine] - Player moved WEST to Nell's Room
+12-07-2026 20:53:42.607 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:53:48.948 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:55:26.544 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:55:32.459 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:57:00.917 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 20:58:09.386 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:58:13.008 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:58:20.954 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 20:59:20.730 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 20:59:24.277 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 20:59:31.972 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 21:02:37.884 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 21:02:41.954 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-07-2026 21:02:50.419 INFO  [game.GameEngine] - Player picked up KEY
+12-07-2026 21:21:27.268 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 21:23:06.671 INFO  [game.GameEngine] - Game Initialized
+12-07-2026 21:24:32.533 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-07-2026 21:28:44.535 INFO  [game.GameEngine] - Game Initialized

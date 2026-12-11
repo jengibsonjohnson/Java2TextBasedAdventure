@@ -29,13 +29,9 @@ public class Courtyard extends Room
 				You don't see any footprints other than your own.	
 				""");
 
-		InteractableObject axe = new InteractableObject("AXE","""
-				
-				The axe feels natural in your hands, balanced and familiar. The edge bears fresh marks 
-				from recent use.
-				""");
-		InteractableObject firewood = new Firewood();
-		InteractableObject kindling = new Kindling();
+		Axe axe = new Axe();
+		Firewood firewood = new Firewood();
+		Kindling kindling = new Kindling();
 		
 		super.addItem(axe);
 		super.addItem(firewood);

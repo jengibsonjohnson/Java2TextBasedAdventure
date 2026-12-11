@@ -9,6 +9,11 @@ public class NellsRug extends InteractableObject implements Moveable
 	private HiddenCompartment hiddenCompartment;
 	private Boolean hasRugBeenMoved;
 
+	/**
+	 * Default constructor for Nell's rug
+	 * 
+	 * @param nellsRoom		NellsRoom object used when new InteractableObjects are added
+	 */
 	public NellsRug(NellsRoom nellsRoom)
 	{
 		super("RUG", """
@@ -20,12 +25,15 @@ public class NellsRug extends InteractableObject implements Moveable
 		
 		// Add the Hidden Compartment to the room
 		hiddenCompartment = new HiddenCompartment();
-		nellsRoom.addItem(hiddenCompartment);	
+		nellsRoom.addItem(hiddenCompartment);
+		
+		// Set the rug as unmoved
 		this.hasRugBeenMoved = false;
 	}
 	
 	/**
 	 * Get whether the Player has already moved the rug aside to reveal the hidden compartment
+	 * 
 	 * @return		true is the rug has been moved, otherwise false
 	 */
 	public Boolean getHasRugBeenMoved()
@@ -35,6 +43,7 @@ public class NellsRug extends InteractableObject implements Moveable
 	
 	/**
 	 * Set whether the Player has moved the rug
+	 * 
 	 * @param value		true is the rug has been moved, otherwise false
 	 */
 	public void setHasRugBeenMoved(Boolean value)
@@ -72,10 +81,11 @@ public class NellsRug extends InteractableObject implements Moveable
 
 	/**
 	 * The message displayed to the Player 
+	 * 
 	 * @return 		the message to display
 	 */
 	@Override
-	public String moveMessage() 
+	public String getMoveMessage() 
 	{
 		return resultMessage;
 	}

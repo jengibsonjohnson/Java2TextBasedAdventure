@@ -11,12 +11,15 @@ import objects.*;
 public interface Takeable 
 {
 	/** 
-	 * Take the object and put in inventory 
+	 * Method to take the object and put in inventory 
 	 */
 	public void take();
 	
-	/** 
+	/**
 	 * Message presented to player when attempting to take object 
+	 * 
+	 * @param item			the item being taken
+	 * @return				the message to display to the Player
 	 */
 	default public String getPickupMessage(InteractableObject item) 
 	{

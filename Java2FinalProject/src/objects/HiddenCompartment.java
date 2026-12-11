@@ -10,7 +10,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 {
 	private String resultMessage;	// Message describing the result of opening or closing the hatch
 	private Boolean isOpen;			// Tracks whether the hatch is open or closed
-	private Boolean isKeyCreated;		// Tracks whether the key has been created so it's only created once
+	private Boolean isKeyCreated;	// Tracks whether the key has been created so it's only created once
 
 	/**
 	 * Default constructor
@@ -29,6 +29,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 	/**
 	 * Get the result of the most recent open or close action
+	 * 
 	 * @return 		the result message for the Player
 	 */
 	@Override
@@ -39,6 +40,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 	/**
 	 * Open the hatch and reveal the hidden compartment
+	 * @param currentRoom 		the Player's current room
 	 */
 	@Override
 	public void open(Room currentRoom) 
@@ -72,6 +74,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	
 	/**
 	 * Get the isOpen value for the object
+	 * 
 	 * @return 		true if open, false if closed
 	 */
 	@Override
@@ -82,6 +85,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 	/**
 	 * Set whether the hatch is currently open
+	 * 
 	 * @param value 	true means the object is open, false means is is closed
 	 */
 	@Override
@@ -92,6 +96,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	
 	/**
 	 * Gets whether the key has been created
+	 * 
 	 * @return
 	 */
 	public Boolean getIsKeyCreated()
@@ -101,6 +106,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 	/**
 	 * Set whether the key has been created
+	 * 
 	 * @param value
 	 */
 	public void setIsKeyCreated(Boolean value)

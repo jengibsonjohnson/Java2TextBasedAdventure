@@ -23,11 +23,13 @@ public class GameEngine
 	 * 1.5 Proper use of the Static keyword
 	 */
 	final static Logger log = LogManager.getLogger();
+	private static Scanner sc = new Scanner(System.in);
 	private static Player player;
 	private static Helper helper;
 	private static GameState gameState = GameState.getInstance();
 	private static Locale us = Locale.of("en", "US");
 	private static ArrayList<Room> rooms = new ArrayList<Room>();
+	private static GameData gameData;
 
 	/**
 	 * Initialize the Game data
@@ -85,8 +87,7 @@ public class GameEngine
 
 		String greeting = gameState.getGreeting(us, currentTime);
 
-		//displayMessage(gameState.toString());
-
+		// Display time-based greeting
 		displayMessage(greeting);
 
 		displayMessage("""
@@ -109,6 +110,20 @@ public class GameEngine
 				""");
 
 		return gameData;
+	}
+	
+	/**
+	 * Reset the game
+	 */
+	public static void resetGame()
+	{
+		// Clear rooms
+		rooms.clear();
+		
+		// Reinitialize Game and Player
+		gameData = initializeGame();
+		player = gameData.getPlayer();
+		helper = gameData.getHelper();
 	}
 
 	/**
@@ -146,8 +161,7 @@ public class GameEngine
 	{
 		try 
 		{
-			Scanner sc = new Scanner(System.in);
-			boolean isPlaying = true;
+			Boolean isPlaying = true;
 
 			// Initialize the game
 			GameData gameData = initializeGame();
@@ -250,6 +264,7 @@ public class GameEngine
 							if (objectToClose != null && objectToClose instanceof Openable o) 
 							{
 								o.close();
+								displayMessage(o.getOpenMessage());
 							} 
 							else 
 							{
@@ -280,9 +295,7 @@ public class GameEngine
 								// If the Player drinks the tonic, start the game over
 								if (drank && itemToDrink instanceof Tonic)
 								{
-									gameData = initializeGame();
-									player = gameData.getPlayer();
-									helper = gameData.getHelper();
+									resetGame();
 								}
 							}
 							else 
@@ -537,7 +550,7 @@ public class GameEngine
 							if (objectToMove != null && objectToMove instanceof Moveable m) 
 							{
 								m.move();
-								displayMessage(m.moveMessage());
+								displayMessage(m.getMoveMessage());
 							} 
 							else 
 							{

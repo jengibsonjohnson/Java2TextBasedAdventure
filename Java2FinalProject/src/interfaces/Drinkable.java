@@ -10,6 +10,12 @@ import rooms.*;
 @FunctionalInterface
 public interface Drinkable
 {
-	// The effect the drink has when the Player consumes it
+	/**
+	 * The effect the drink has when the Player consumes it
+	 * 
+	 * @param player			the current Player
+	 * @param currentRoom		the Player's current room
+	 * @return					if drinking was successful
+	 */
 	public Boolean getDrinkEffect(Player player, Room currentRoom);
 }

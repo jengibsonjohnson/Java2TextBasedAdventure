@@ -12,6 +12,7 @@ public class Ashes extends Ingredient
 {
 	// Message describing the result of using the ASHES
 	private String resultMessage = null;
+	private Boolean wasIngredientAdded;
 
 	/**
 	 * Default constructor
@@ -25,7 +26,12 @@ public class Ashes extends Ingredient
 	}
 
 	/**
-	 * Only valid use action is to add the ASHES to the COOKING POT
+	 * Attempts to use the ashes on a target object.
+	 *
+	 * @param player 		the Player performing the action
+	 * @param currentRoom 	the Player's current room
+	 * @param targetItem 	the object being targeted
+	 * @return 				true if the ashes was successfully added to the cooking pot; otherwise false
 	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
@@ -36,9 +42,9 @@ public class Ashes extends Ingredient
 		{
 			if (targetItem instanceof CookingPot p)
 			{
-				p.addIngredient(this, currentRoom, player);
+				wasIngredientAdded = p.addIngredient(this, currentRoom, player);
 				resultMessage = p.getResultMessage();
-				return true;
+				return wasIngredientAdded;
 			}
 		}
 

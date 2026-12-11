@@ -9,6 +9,8 @@ import enums.*;
  */
 public class NellsRoom extends Room 
 {
+	private Boolean hasBookBeenTaken;
+	
 	// Constructor for superclass name and this room's description
 	public NellsRoom() 
 	{
@@ -29,37 +31,27 @@ public class NellsRoom extends Room
 				The edges are frayed, and a faint layer of dust clings stubbornly to the fabric.
 
 				Shelves overflowing with books line one wall, while strange keepsakes and dried 
-				PLANTS occupy every spare corner. At east end the room, NELL'S DOOR to her workshop 
-				remains firmly shut. The common room is to the SOUTH of you.
+				PLANTS occupy every spare corner. At the EAST end the room, NELL'S DOOR to her 
+				workshop remains firmly shut. The Common Room is to the SOUTH of you.
 				""");
 
 		InteractableObject desk = new InteractableObject("DESK", """
 
-				Nell's desk is covered with notes and sketches. One PAGE contains a list of ingredients
-				with several entries crossed out, while another mentions repeated "failed attempts." 
-				The meaning is unclear.
+				Nell's desk is covered with notes and sketches. There is a PAGE of notes here.
 				""");
+		
 		InteractableObject plants = new InteractableObject("PLANTS", """
 
 				Bundles of dried flowers and herbs hang from hooks near the window. A few species are 
-				familiar, while others are not. You remember your mother gathering plants from the 
-				woods and fields, then grinding and mixing them into poultices for everything from bee 
-				stings to poison ivy. Nell was far more interested in those lessons than you ever were.
+				familiar. You remember your mother gathering plants from the woods and fields, then
+				grinding and mixing them into poultices for everything from bee stings to poison ivy.
+				Nell was far more interested in those lessons than you ever were.
 				""");
+		
+		Page page = new Page();		
 		NellsBook book = new NellsBook(this);
 		NellsDoor nellsDoor = new NellsDoor();
 		NellsRug nellsRug = new NellsRug(this);
-		InteractableObject page = new InteractableObject("PAGE", """
-				
-				One side contains a list of herbs, flowers, and minerals, many of which have been
-				crossed out and replaced with alternatives. A note in the margin reads,
-				'There must be a gentler way.'
-
-				The other side details several failed experiments. Words such as 'clarity,'
-				'recovery,' and 'side effects' appear repeatedly among the messy calculations.
-				Without greater context, little of it makes sense to you.
-				"""
-				);
 
 		super.addItem(desk);
 		super.addItem(plants);
@@ -67,6 +59,8 @@ public class NellsRoom extends Room
 		super.addItem(nellsDoor);
 		super.addItem(nellsRug);
 		super.addItem(page);
+		
+		this.hasBookBeenTaken = false;
 	}
 
 	/**
@@ -75,7 +69,7 @@ public class NellsRoom extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("\nYou are in " + getRoomName() + ".\n");
+		System.out.println("\nYou are in " + getRoomName() + ".");
 		System.out.println(getExaminationDescription());
 	}
 
@@ -91,9 +85,11 @@ public class NellsRoom extends Room
 				and mixtures whose purpose isn't immediately clear. 
 
 				Shelves overflowing with books line one wall, while strange keepsakes and dried 
-				PLANTS occupy every spare corner. At east end the room, NELL'S DOOR to her workshop 
-				remains firmly shut. The common room is to the SOUTH of you.
+				PLANTS occupy every spare corner. At the EAST end the room, NELL'S DOOR to her 
+				workshop remains firmly shut. The Common Room is to the SOUTH of you.
 				""");
+		
+		setHasBookBeenTaken(true);
 	}
 
 	/**
@@ -109,8 +105,28 @@ public class NellsRoom extends Room
 				DESK appears well read, its pages dog-eared and marked by frequent visits.
 
 				Shelves overflowing with books line one wall, while strange keepsakes and dried 
-				PLANTS occupy every spare corner. At east end the room, NELL'S DOOR to her workshop 
-				remains firmly shut. The common room is to the SOUTH of you.
+				PLANTS occupy every spare corner. At the EAST end the room, NELL'S DOOR to her 
+				workshop remains firmly shut. The Common Room is to the SOUTH of you.
 				""");
+		
+		setHasBookBeenTaken(false);
+	}
+	
+	/**
+	 * 
+	 * @return
+	 */
+	public Boolean getHasBookBeenTaken()
+	{
+		return hasBookBeenTaken;
+	}
+	
+	/**
+	 * 
+	 * @param value
+	 */
+	public void setHasBookBeenTaken(Boolean value)
+	{
+		this.hasBookBeenTaken = value;
 	}
 }

@@ -6,6 +6,7 @@ import rooms.*;
 public class Lily extends Ingredient
 {
 	private String resultMessage = null;
+	private Boolean wasIngredientAdded;
 
 	public Lily() 
 	{
@@ -15,7 +16,15 @@ public class Lily extends Ingredient
 				cool to the touch and soft on your fingers.			
 				""");
 	}
-
+	
+	/**
+	 * Attempts to use the lily on a target object.
+	 *
+	 * @param player 		the Player performing the action
+	 * @param currentRoom 	the Player's current room
+	 * @param targetItem 	the object being targeted
+	 * @return 				true if the lily was successfully added to the cooking pot; otherwise false
+	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
@@ -25,9 +34,9 @@ public class Lily extends Ingredient
 		{
 			if (targetItem instanceof CookingPot p)
 			{
-				p.addIngredient(this, currentRoom, player);
+				wasIngredientAdded = p.addIngredient(this, currentRoom, player);
 				resultMessage = p.getResultMessage();
-				return true;
+				return wasIngredientAdded;
 			}
 		}
 		

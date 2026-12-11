@@ -14,7 +14,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	private String resultMessage = null;		// Message describing the result of using the BOOK
 	private NellsRoom nellsRoom;				// Reference to Nell's room for description updates
 	private RecipePage recipePage;				// Recipe page contained within the BOOK
-	private boolean hasBeenRead = false;		// Tracks whether the Player has read the BOOK
+	private Boolean hasBeenRead;				// Tracks whether the Player has read the BOOK
 
 	/**
 	 * Default constructor
@@ -32,10 +32,12 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 				""");
 
 		recipePage = new RecipePage();
+		setHasBeenRead(false);
 	}
 
 	/**
 	 * Overloaded Constructor with the Common Room input to tie the room to the book
+	 * 
 	 * @param commonRoom	Room object
 	 */
 	public NellsBook(NellsRoom nellsRoom) 
@@ -69,11 +71,13 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	public void read()
 	{
 		System.out.println(recipePage.getText());
-		hasBeenRead = true;
+		setHasBeenRead(true);
 	}
 
 	/**
 	 * Checks whether the object has been read 
+	 * 
+	 * @return 		true if has been read, false if not been read
 	 */
 	@Override
 	public Boolean getHasBeenRead()
@@ -81,8 +85,8 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 		return hasBeenRead;
 	}
 
-	/** 
-	 * Use the object 
+	/**
+	 * 
 	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject item)
@@ -134,5 +138,11 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 		{
 			return text;
 		}
+	}
+
+	@Override
+	public void setHasBeenRead(Boolean value) 
+	{
+		this.hasBeenRead = value;
 	}
 }

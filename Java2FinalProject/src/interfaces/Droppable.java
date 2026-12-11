@@ -15,8 +15,11 @@ public interface Droppable
 	 */
 	public void drop();
 	
-	/** 
+	/**
 	 * Message presented to player when attempting to drop object 
+	 * 
+	 * @param item		the object being removed
+	 * @return			the message to display to the Player
 	 */
 	default public String getDropMessage(InteractableObject item)
 	{

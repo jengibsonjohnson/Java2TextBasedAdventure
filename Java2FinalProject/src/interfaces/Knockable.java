@@ -9,13 +9,15 @@ public interface Knockable
 {
 	/**
 	 * The action of knocking
-	 * @param player
+	 * 
+	 * @param player		the current Player
 	 */
 	public void knock(Player player);
 	
 	/**
 	 * Returning the message at the time the Player knocks
-	 * @return
+	 * 
+	 * @return		the message to display to the Player
 	 */
 	public String getKnockMessage();
 }
