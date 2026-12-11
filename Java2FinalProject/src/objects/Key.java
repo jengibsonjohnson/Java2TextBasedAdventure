@@ -43,7 +43,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 
 				door.unlock(this);
 
-				resultMessage = door.openMessage();
+				resultMessage = door.getOpenMessage();
 
 				return true;
 			}
@@ -56,7 +56,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	 * Get the result of the most recent use action
 	 */
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

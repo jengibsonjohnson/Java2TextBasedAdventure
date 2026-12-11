@@ -51,6 +51,30 @@ public abstract class Room implements Comparable<Room>
 	@Override
 	public int compareTo (Room other)
 	{
+		// Place this room before the other room
+		if(other == null)
+		{
+			return -1;
+		}
+		
+		// Tied in order
+		if(other.roomName == null && this.roomName == null)
+		{
+			return 0;
+		}
+		
+		// Place this room after the other room
+		if (other.roomName != null && this.roomName == null)
+		{
+			return 1;
+		}
+		
+		// Place this room before the other room
+		if (other.roomName == null && this.roomName != null)
+		{
+			return -1;
+		}
+		
 		return this.roomName.compareTo(other.roomName);
 	}
 	
@@ -88,7 +112,12 @@ public abstract class Room implements Comparable<Room>
 	 */
     public Room getExit(String direction) 
     {
-        return exits.get(direction.toUpperCase());
+        if (direction == null)
+        {
+        	return null;
+        }
+    	
+    	return exits.get(direction.toUpperCase());
     }
     
     /**

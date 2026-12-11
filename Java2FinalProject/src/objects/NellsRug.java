@@ -7,6 +7,7 @@ public class NellsRug extends InteractableObject implements Moveable
 {
 	private String resultMessage;
 	private HiddenCompartment hiddenCompartment;
+	private Boolean hasRugBeenMoved;
 
 	public NellsRug(NellsRoom nellsRoom)
 	{
@@ -20,20 +21,59 @@ public class NellsRug extends InteractableObject implements Moveable
 		// Add the Hidden Compartment to the room
 		hiddenCompartment = new HiddenCompartment();
 		nellsRoom.addItem(hiddenCompartment);	
+		this.hasRugBeenMoved = false;
+	}
+	
+	/**
+	 * Get whether the Player has already moved the rug aside to reveal the hidden compartment
+	 * @return		true is the rug has been moved, otherwise false
+	 */
+	public Boolean getHasRugBeenMoved()
+	{
+		return hasRugBeenMoved;
+	}
+	
+	/**
+	 * Set whether the Player has moved the rug
+	 * @param value		true is the rug has been moved, otherwise false
+	 */
+	public void setHasRugBeenMoved(Boolean value)
+	{
+		this.hasRugBeenMoved = value;
 	}
 
+	/**
+	 * Sets the message to display to the Player when they attempt to move the rug
+	 */
 	@Override
 	public void move() 
 	{
-		resultMessage = """
+		if(!hasRugBeenMoved)
+		{
+			resultMessage = """
 
-				You pull the RUG aside, revealing a square wooden HATCH concealed beneath it.
-				A small iron ring is set into the center of the panel, nearly invisible beneath
-				years of dust. Whatever lies below was clearly meant to remain hidden.
-				""";
+					You pull the RUG aside, revealing a square wooden HATCH concealed beneath it.
+					A small iron ring is set into the center of the panel, nearly invisible beneath
+					years of dust. Whatever lies below was clearly meant to remain hidden.
+					""";
 
+			setHasRugBeenMoved(true);
+		}
+		else
+		{
+			resultMessage = """
+
+					The RUG has already been moved aside, revealing a square wooden HATCH concealed
+					beneath it. A small iron ring is set into the center of the panel, nearly invisible 
+					beneath years of dust.
+					""";
+		}
 	}
 
+	/**
+	 * The message displayed to the Player 
+	 * @return 		the message to display
+	 */
 	@Override
 	public String moveMessage() 
 	{

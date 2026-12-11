@@ -76,7 +76,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	 * Checks whether the object has been read 
 	 */
 	@Override
-	public boolean hasBeenRead()
+	public Boolean getHasBeenRead()
 	{
 		return hasBeenRead;
 	}
@@ -96,7 +96,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	 * Message presented to player when attempting to use object 
 	 */
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

@@ -49,7 +49,7 @@ public class Ashes extends Ingredient
 	 * Get the result of the most recent use action
 	 */
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

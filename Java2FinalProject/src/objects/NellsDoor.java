@@ -1,7 +1,5 @@
 package objects;
 
-import enums.*;
-import game.*;
 import interfaces.*;
 import rooms.*;
 
@@ -97,13 +95,13 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	}
 
 	@Override
-	public String openMessage() 
+	public String getOpenMessage() 
 	{
 		return resultMessage;
 	}
 
 	@Override
-	public Boolean isLocked() 
+	public Boolean getIsLocked() 
 	{
 		return isLocked;
 	}
@@ -144,7 +142,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 					"I'm ready when you are."
 					""";
 		}
-		else if (notes != null && notes.hasBeenRead())
+		else if (notes != null && notes.getHasBeenRead())
 		{
 			knockMessage = """
 

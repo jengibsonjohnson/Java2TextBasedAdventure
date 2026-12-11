@@ -21,7 +21,7 @@ public interface Lockable
 	/** 
 	 * Check the current locked state of the object 
 	 */
-	public Boolean isLocked();
+	public Boolean getIsLocked();
 
 	/** 
 	 * Method to handle unlocking an object with specific item/key 

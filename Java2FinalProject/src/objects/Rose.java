@@ -38,7 +38,7 @@ public class Rose extends Ingredient
 	}
 
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

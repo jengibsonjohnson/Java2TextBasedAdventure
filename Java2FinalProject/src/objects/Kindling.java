@@ -1,12 +1,7 @@
 package objects;
 
-import game.*;
 import rooms.*;
 import interfaces.*;
-
-import java.util.List;
-
-import enums.*;
 
 /**
  * Class for the Kindling InteractableObject
@@ -128,7 +123,7 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 * Message presented to player when attempting to use object
 	 */
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

@@ -24,7 +24,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 		if (targetItem instanceof Tonic t)
 		{
 			t.collectTonic(player, t, this);
-			resultMessage = t.collectMessage(t);
+			resultMessage = t.getCollectMessage(t);
 			return true;
 		}
 		else
@@ -34,7 +34,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 	}
 
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

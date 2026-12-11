@@ -23,6 +23,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 				The tonic's luminous blue liquid catches your eye immediately. It shimmers gently, 
 				casting a faint glow that seems almost alive.
 				""");
+		
 		this.isCollected = false;
 	}
 
@@ -52,7 +53,6 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 
 		// If they have the bottle, collect the tonic
 		collectTonic(player, tonic, requiredBottle);
-		setIsCollected(true);
 	}
 
 	/**
@@ -87,23 +87,29 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 				
 				You carefully fill the bottle with the shimmering blue tonic.
 				""";
+		
+		setIsCollected(true);
 	}
 
 	/**
 	 * Passing back the message when the Tonic is collected
+	 * @param		the item the Player is trying to collect
+	 * @return 		the message to display to the Player
 	 */
 	@Override
-	public String collectMessage(InteractableObject item) 
+	public String getCollectMessage(InteractableObject item) 
 	{
 		return resultMessage;
 	}
 
 
 	/**
-	 * The drink "effect" of the tonic
+	 * The drink "effect" of the tonic when the player drinks it, effectively restarting the game
+	 * @param player 			current Player
+	 * @param currentRoom		Player's current room
 	 */
 	@Override
-	public Boolean drinkEffect(Player player, Room currentRoom) 
+	public Boolean getDrinkEffect(Player player, Room currentRoom) 
 	{
 		System.out.println("""
 				

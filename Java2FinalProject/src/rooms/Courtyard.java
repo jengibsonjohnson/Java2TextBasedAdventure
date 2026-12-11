@@ -21,7 +21,7 @@ public class Courtyard extends Room
 				swirl in the breeze.  
 				""",
 				"""
-				Against a large oak tree, you see a stack of FIREWOOD and an axe. 
+				Against a large oak tree, you see a stack of FIREWOOD and an AXE. 
 
 				That's right, you remember you were chopping wood before... There isn't much accumulated 
 				snow on these items, so you guess it's been only a handful of hours.
@@ -29,7 +29,7 @@ public class Courtyard extends Room
 				You don't see any footprints other than your own.	
 				""");
 
-		InteractableObject axe = new InteractableObject("Axe","""
+		InteractableObject axe = new InteractableObject("AXE","""
 				
 				The axe feels natural in your hands, balanced and familiar. The edge bears fresh marks 
 				from recent use.

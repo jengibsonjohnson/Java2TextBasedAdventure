@@ -10,6 +10,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 {
 	private String resultMessage;	// Message describing the result of opening or closing the hatch
 	private Boolean isOpen;			// Tracks whether the hatch is open or closed
+	private Boolean isKeyCreated;		// Tracks whether the key has been created so it's only created once
 
 	/**
 	 * Default constructor
@@ -22,6 +23,8 @@ public class HiddenCompartment extends InteractableObject implements Openable
 				""");
 
 		setIsOpen(false);
+		setIsKeyCreated(false);
+
 	}
 
 	/**
@@ -29,7 +32,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	 * @return 		the result message for the Player
 	 */
 	@Override
-	public String openMessage() 
+	public String getOpenMessage() 
 	{
 		return resultMessage;		
 	}
@@ -42,7 +45,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	{
 		resultMessage = null;
 
-		if (isOpen)
+		if (getIsOpen())
 		{
 			resultMessage = "\nThe HATCH is already open.";
 		}
@@ -56,20 +59,53 @@ public class HiddenCompartment extends InteractableObject implements Openable
 					""";	
 
 			setIsOpen(true);
-			
-			Key key = new Key();
-			currentRoom.addItem(key);
-			
+
+			// Create the Key object if it hasn't been created yet
+			if (!getIsKeyCreated())
+			{
+				Key key = new Key();
+				currentRoom.addItem(key);
+				setIsKeyCreated(true);
+			}
 		}
+	}
+	
+	/**
+	 * Get the isOpen value for the object
+	 * @return 		true if open, false if closed
+	 */
+	@Override
+	public Boolean getIsOpen() 
+	{
+		return isOpen;
 	}
 
 	/**
 	 * Set whether the hatch is currently open
 	 * @param value 	true means the object is open, false means is is closed
 	 */
+	@Override
 	public void setIsOpen(Boolean value)
 	{
 		this.isOpen = value;
+	}
+	
+	/**
+	 * Gets whether the key has been created
+	 * @return
+	 */
+	public Boolean getIsKeyCreated()
+	{
+		return isKeyCreated;
+	}
+
+	/**
+	 * Set whether the key has been created
+	 * @param value
+	 */
+	public void setIsKeyCreated(Boolean value)
+	{
+		this.isKeyCreated = value;
 	}
 
 	/**
@@ -94,15 +130,5 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 			setIsOpen(false);
 		}
-	}
-
-	/**
-	 * Get the isOpen value for the object
-	 * @return 		true if open, false if closed
-	 */
-	@Override
-	public Boolean getIsOpen() 
-	{
-		return isOpen;
 	}
 }

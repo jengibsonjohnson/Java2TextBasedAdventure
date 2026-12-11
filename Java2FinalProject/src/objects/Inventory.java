@@ -1,6 +1,5 @@
 package objects;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * Class for the Inventory. Both the Player and Rooms can have an Inventory
@@ -20,7 +19,7 @@ public class Inventory
 	{
 		this.itemList = new ArrayList<InteractableObject>();
 	}
-	
+
 	/**
 	 * Add item to inventory
 	 * @param item		item to add
@@ -38,7 +37,7 @@ public class Inventory
 	{
 		itemList.remove(item);
 	}
-	
+
 	/**
 	 * Get the current inventory for the Player
 	 * @return		inventory List<InteractableObject>
@@ -57,9 +56,21 @@ public class Inventory
 	 */
 	public Boolean getHasItem(String name) 
 	{
-		return itemList.stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
+		if (name == null)
+		{
+			return false;
+		}
+
+		if (searchInventory(name) != null)
+		{
+			return true;
+		}
+		else 
+		{
+			return false;
+		}
 	}
-	
+
 	/**
 	 * Search the inventory by keyword and return the object
 	 * 2.1 Use of lambda expressions in at least five scenarios (#2)
@@ -69,6 +80,13 @@ public class Inventory
 	 */
 	public InteractableObject searchInventory(String name)
 	{
-		return getInventory().stream().filter(i -> i.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+		if (name == null)
+		{
+			return null;
+		}
+
+		return getInventory().stream().filter(i -> i != null 
+				&& i.getName() != null 
+				&& i.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
 	}
 }

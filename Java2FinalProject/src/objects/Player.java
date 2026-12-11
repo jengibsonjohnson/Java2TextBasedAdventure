@@ -28,6 +28,7 @@ public class Player
 	private TreeMap<String, Integer> roomVisitCount;
 	private Boolean hasReadNellsBook;
 	private Boolean hasStartedFire;
+	private Boolean hasCreatedTonic;
 
 	/**
 	 * Default constructor for the Player object
@@ -66,6 +67,7 @@ public class Player
 		
 		this.hasReadNellsBook = false;
 		this.hasStartedFire = false;
+		this.hasCreatedTonic = false;
 	}
 
 	/**
@@ -205,7 +207,7 @@ public class Player
 	}
 	
 	/**
-	 * 
+	 * Set if the Player has read Nell's book
 	 * @param value
 	 */
 	public void setHasReadNellsBook(Boolean value)
@@ -214,8 +216,8 @@ public class Player
 	}
 
 	/**
-	 * 
-	 * @return
+	 * Gets if the Player has started the fire
+	 * @return		true if they have created, otherwise false
 	 */
 	public Boolean getHasStartedFire()
 	{
@@ -223,12 +225,30 @@ public class Player
 	}
 	
 	/**
-	 * 
+	 * Sets if the Player has started the fire (or if it was always burning since the world's been turning)
 	 * @param value
 	 */
 	public void setHasStartedFire(Boolean value)
 	{
 		this.hasStartedFire = value;
+	}
+	
+	/**
+	 * Get if the Player has created the Tonic
+	 * @return 		true if they have created, otherwise false
+	 */
+	public Boolean getHasCreatedTonic()
+	{
+		return hasCreatedTonic;
+	}
+	
+	/**
+	 * Set that the Player has created the Tonic
+	 * @param value
+	 */
+	public void setHasCreatedTonic(Boolean value)
+	{
+		this.hasCreatedTonic = value;
 	}
 	
 	/**

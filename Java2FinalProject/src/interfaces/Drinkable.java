@@ -11,5 +11,5 @@ import rooms.*;
 public interface Drinkable
 {
 	// The effect the drink has when the Player consumes it
-	public Boolean drinkEffect(Player player, Room currentRoom);
+	public Boolean getDrinkEffect(Player player, Room currentRoom);
 }

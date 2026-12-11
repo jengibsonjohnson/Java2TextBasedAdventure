@@ -54,6 +54,8 @@ public class FrontDoor extends InteractableObject implements Openable
 	 */
 	public void close()
 	{
+		resultMessage = null;
+		
 		if(isOpen == true)
 		{
 			this.isOpen = false;			
@@ -77,7 +79,7 @@ public class FrontDoor extends InteractableObject implements Openable
 	 * @return 		the result message for the Player
 	 */
 	@Override
-	public String openMessage() 
+	public String getOpenMessage() 
 	{
 		return resultMessage;
 	}

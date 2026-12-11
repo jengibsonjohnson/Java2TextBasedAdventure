@@ -1,9 +1,6 @@
 package objects;
 
-import game.*;
 import rooms.*;
-import interfaces.*;
-import enums.*;
 
 
 public class Lily extends Ingredient
@@ -38,7 +35,7 @@ public class Lily extends Ingredient
 	}
 
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

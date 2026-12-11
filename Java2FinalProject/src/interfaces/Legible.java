@@ -18,6 +18,6 @@ public interface Legible
 	/** 
 	 * Checks whether the object has been read 
 	 */
-	public boolean hasBeenRead();
+	public Boolean getHasBeenRead();
 	
 }

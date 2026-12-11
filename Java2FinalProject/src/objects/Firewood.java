@@ -91,7 +91,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	}
 
 	@Override
-	public String useMessage(Room playerCurrentRoom) 
+	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}

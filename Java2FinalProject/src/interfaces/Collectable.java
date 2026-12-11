@@ -23,5 +23,5 @@ public interface Collectable
 	/** 
 	 * Message presented to player when attempting to collect object 
 	 */
-	public String collectMessage(InteractableObject item);
+	public String getCollectMessage(InteractableObject item);
 }

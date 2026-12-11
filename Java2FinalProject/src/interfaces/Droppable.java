@@ -18,7 +18,7 @@ public interface Droppable
 	/** 
 	 * Message presented to player when attempting to drop object 
 	 */
-	default public String dropMessage(InteractableObject item)
+	default public String getDropMessage(InteractableObject item)
 	{
 		return item.getName() + " was removed from your inventory.";
 	}

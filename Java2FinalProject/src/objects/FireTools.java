@@ -20,6 +20,8 @@ public class FireTools extends InteractableObject
 				A wrought-iron stand resting beside the hearth, holding a blackened POKER, a pair of 
 				long TONGS, and a small SHOVEL. The handles are worn smooth from use.		
 				""");
+		
+		hasBeenExamined = false;
 	}
 
 	/**

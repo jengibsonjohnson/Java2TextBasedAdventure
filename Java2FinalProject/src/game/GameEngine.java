@@ -1,19 +1,13 @@
 package game;
+
 import enums.*;
 import rooms.*;
 import interfaces.*;
 import objects.*;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
-import java.util.Scanner;
+import java.time.*;
+import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.Function;
@@ -281,7 +275,7 @@ public class GameEngine
 							// Close if found
 							if (itemToDrink != null && itemToDrink instanceof Drinkable d) 
 							{
-								Boolean drank = d.drinkEffect(player, player.getCurrentRoom());
+								Boolean drank = d.getDrinkEffect(player, player.getCurrentRoom());
 
 								// If the Player drinks the tonic, start the game over
 								if (drank && itemToDrink instanceof Tonic)
@@ -320,7 +314,7 @@ public class GameEngine
 								 * 5.1.a Consider logging output to a database/flat file
 								 */
 								d.drop();
-								displayMessage(d.dropMessage(objectToDrop));
+								displayMessage(d.getDropMessage(objectToDrop));
 								log.info("Player dropped up " + objectToDrop.getName());
 							}
 
@@ -418,7 +412,7 @@ public class GameEngine
 									{
 										NellsDoor door = (NellsDoor) player.getCurrentRoom().searchInventory("NELL'S DOOR");
 										
-										if (door != null && door.isLocked())
+										if (door != null && door.getIsLocked())
 										{
 											displayMessage(door.getLockedMessage());
 											break;
@@ -573,7 +567,7 @@ public class GameEngine
 							if (objectToOpen != null && objectToOpen instanceof Openable o) 
 							{
 								o.open(player.getCurrentRoom());
-								displayMessage(o.openMessage());
+								displayMessage(o.getOpenMessage());
 							} 
 							else 
 							{
@@ -641,7 +635,7 @@ public class GameEngine
 
 									// Tell the user it was added to their inventory
 									t.take();
-									displayMessage(t.pickupMessage(objectToTake));
+									displayMessage(t.getPickupMessage(objectToTake));
 									log.info("Player picked up " + objectToTake.getName());
 
 								}
@@ -653,7 +647,7 @@ public class GameEngine
 									try 
 									{
 										c.canCollect(player, objectToTake);
-										displayMessage(c.collectMessage(objectToTake));
+										displayMessage(c.getCollectMessage(objectToTake));
 									}
 									catch (GameplayException e)
 									{
@@ -724,7 +718,7 @@ public class GameEngine
 										/*
 										 * 2.2 Valid example of encapsulation in at least two scenarios (#1)
 										 */
-										String message = u.useMessage(currentRoom);
+										String message = u.getUseMessage(currentRoom);
 
 										if (message != null && !message.isBlank())
 										{

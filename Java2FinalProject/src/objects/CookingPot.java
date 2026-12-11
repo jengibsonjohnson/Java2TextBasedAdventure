@@ -1,15 +1,12 @@
 package objects;
 
-import game.*;
 import rooms.*;
-import interfaces.*;
-import java.util.ArrayList;
-import enums.*;
+import java.util.*;
 
 /**
  * Class for CookingPot, where the Player will create the Tonic of Clarity
  */
-public class CookingPot extends InteractableObject implements Usable, Reusable
+public class CookingPot extends InteractableObject
 {
 	private ArrayList<Ingredient> ingredients;
 	private Boolean isBrewed;
@@ -30,26 +27,6 @@ public class CookingPot extends InteractableObject implements Usable, Reusable
 		ingredients = new ArrayList<>();
 		this.isBoiling = false;
 		this.isBrewed = false;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public Boolean useItem(Player player, Room currentRoom, InteractableObject item) 
-	{
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public String useMessage(Room playerCurrentRoom) 
-	{
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	/**

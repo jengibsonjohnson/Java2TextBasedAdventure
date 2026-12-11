@@ -10,7 +10,7 @@ public interface Openable
 	/** 
 	 * Message presented to player when attempting to use object 
 	 */
-	public String openMessage();
+	public String getOpenMessage();
 	
 	/**
 	 * Open the object
