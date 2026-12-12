@@ -41,7 +41,7 @@ public class Pantry extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("You are in your home's " + getRoomName() + "\n");
+		System.out.println("You are in your home's " + getRoomName() + ".");
 		System.out.println(getExaminationDescription());
 	}
 }

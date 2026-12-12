@@ -45,7 +45,7 @@ public class Courtyard extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the east.\n");
+		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the EAST.\n");
 		System.out.println(getExaminationDescription());
 	}
 }

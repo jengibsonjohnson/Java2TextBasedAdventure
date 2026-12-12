@@ -54,3 +54,42 @@
 12-11-2026 14:57:34.201 INFO  [game.GameEngine] - Game Initialized
 12-11-2026 14:57:36.334 INFO  [game.GameEngine] - Player moved WEST to Courtyard
 12-11-2026 14:57:39.676 INFO  [game.GameEngine] - Player picked up AXE
+12-11-2026 15:11:04.243 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 15:11:09.217 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-11-2026 15:11:11.725 INFO  [game.GameEngine] - Player picked up AXE
+12-11-2026 15:32:03.496 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 15:33:15.201 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-11-2026 15:38:13.207 INFO  [game.GameEngine] - Player moved SOUTH to Common Room
+12-11-2026 15:38:29.119 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-11-2026 15:40:30.377 INFO  [game.GameEngine] - Player picked up AXE
+12-11-2026 15:40:55.118 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-11-2026 15:41:29.469 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-11-2026 15:42:27.045 INFO  [game.GameEngine] - Player picked up SPICE JARS
+12-11-2026 15:43:03.387 INFO  [game.GameEngine] - Player dropped up SPICE JARS
+12-11-2026 15:43:17.538 INFO  [game.GameEngine] - Player dropped up AXE
+12-11-2026 15:43:57.804 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 15:44:28.452 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-11-2026 15:44:35.790 INFO  [game.GameEngine] - Player moved SOUTH to Common Room
+12-11-2026 15:44:39.151 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-11-2026 15:45:08.663 INFO  [game.GameEngine] - Player moved SOUTH to Your Room
+12-11-2026 15:45:56.179 INFO  [game.GameEngine] - Player moved NORTH to Kitchen
+12-11-2026 15:46:33.856 INFO  [game.GameEngine] - Player moved SOUTH to Your Room
+12-11-2026 15:46:40.946 INFO  [game.GameEngine] - Player moved NORTH to Kitchen
+12-11-2026 15:48:32.270 INFO  [game.GameEngine] - Player moved WEST to Common Room
+12-11-2026 15:50:16.814 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-11-2026 20:22:57.015 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:23:35.030 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:25:05.699 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:25:44.817 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:26:17.189 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:26:26.636 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:27:09.039 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:27:16.677 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:27:23.998 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:27:30.922 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:27:40.612 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:28:29.288 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:28:59.619 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:29:16.323 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:29:33.159 INFO  [game.GameEngine] - Game Initialized
+12-11-2026 20:30:04.075 INFO  [game.GameEngine] - Game Initialized

@@ -8,7 +8,11 @@ import objects.*;
  */
 public interface Breakable 
 {
-	public void breakItem(InteractableObject target);
+	public void breakItem();
 	
 	public String breakMessage();
+	
+	public void setIsBroken(Boolean value);
+	
+	public Boolean getIsBroken();
 }

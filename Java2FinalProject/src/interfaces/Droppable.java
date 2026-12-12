@@ -23,6 +23,6 @@ public interface Droppable
 	 */
 	default public String getDropMessage(InteractableObject item)
 	{
-		return item.getName() + " was removed from your inventory.";
+		return "\n" + item.getName() + " was removed from your inventory.\n";
 	}
 }

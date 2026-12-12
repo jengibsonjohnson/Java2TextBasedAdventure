@@ -87,6 +87,8 @@ public class GameEngine
 
 		String greeting = gameState.getGreeting(us, currentTime);
 
+		displayMessage(displayTitlescreen());
+
 		// Display time-based greeting
 		displayMessage(greeting);
 
@@ -111,7 +113,22 @@ public class GameEngine
 
 		return gameData;
 	}
-	
+
+	private static String displayTitlescreen() 
+	{
+		return """
+				\t\t=======================================================                              
+				\t\t\t\t.~^ THE LAST RECIPE ^~.                                
+				\t\t=======================================================
+
+				\t\t\t\tA Text-Based Adventure
+
+				\t\t\t\tby: Jen Gibson-Johnson
+				
+				\t\t=======================================================
+				""";
+	}
+
 	/**
 	 * Reset the game
 	 */
@@ -119,7 +136,7 @@ public class GameEngine
 	{
 		// Clear rooms
 		rooms.clear();
-		
+
 		// Reinitialize Game and Player
 		gameData = initializeGame();
 		player = gameData.getPlayer();
@@ -263,7 +280,7 @@ public class GameEngine
 							// Close if found
 							if (objectToClose != null && objectToClose instanceof Openable o) 
 							{
-								o.close();
+								o.close(player.getCurrentRoom());
 								displayMessage(o.getOpenMessage());
 							} 
 							else 
@@ -419,22 +436,22 @@ public class GameEngine
 								{
 									// check if the direction the player chose has an exit
 									Room newRoom = player.getCurrentRoom().getExit(noun);
-									
+
 									// check if the Player is trying to get to Nell's Room when the door is locked
 									if (player.getCurrentRoom() instanceof NellsRoom && direction == Direction.EAST)
 									{
 										NellsDoor door = (NellsDoor) player.getCurrentRoom().searchInventory("NELL'S DOOR");
-										
+
 										if (door != null && door.getIsLocked())
 										{
 											displayMessage(door.getLockedMessage());
 											break;
 										}
-										
+
 										if (door != null && !door.getIsOpen())
 										{
 											displayMessage("""
-													
+
 													NELL'S DOOR to her workshop is closed.
 													""");
 											break;
@@ -533,10 +550,10 @@ public class GameEngine
 							break;
 
 						case MOVE:
-							
+
 							// Check if the object exists in the player's inventory or their current room
 							InteractableObject objectToMove = null;
-							
+
 							// Check player's inventory first
 							objectToMove = player.searchInventory(noun);
 
@@ -545,7 +562,7 @@ public class GameEngine
 							{
 								objectToMove = player.getCurrentRoom().searchInventory(noun);
 							}
-							
+
 							// Close if found
 							if (objectToMove != null && objectToMove instanceof Moveable m) 
 							{
@@ -559,9 +576,9 @@ public class GameEngine
 										You cannot move that item.
 										""");
 							}
-							
+
 							break;
-							
+
 						case OPEN:
 
 							// Check if the object exists in the player's inventory or their current room
@@ -579,7 +596,7 @@ public class GameEngine
 							// Open if found
 							if (objectToOpen != null && objectToOpen instanceof Openable o) 
 							{
-								o.open(player.getCurrentRoom());
+								o.open(player.getCurrentRoom(), player);
 								displayMessage(o.getOpenMessage());
 							} 
 							else 

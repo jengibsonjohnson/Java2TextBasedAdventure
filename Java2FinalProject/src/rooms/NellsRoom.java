@@ -18,8 +18,8 @@ public class NellsRoom extends Room
 
 				Nell's room is larger than yours but considerably less tidy. Books, notes, and odd 
 				trinkets cover nearly every available surface. Several pages of handwritten notes 
-				have been pinned to the walls, and a sturdy door at the east of the room leads to
-				her workshop.
+				have been pinned to the walls, and a sturdy door at the EAST of the room leads to
+				her workshop. To your SOUTH is back to your Common Room.
 				""",
 				"""
 

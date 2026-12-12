@@ -33,7 +33,7 @@ public class LlensRoom extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("\nYou are in " + getRoomName() + ".\n");
+		System.out.println("\nYou are in " + getRoomName() + ".");
 		System.out.println(getExaminationDescription());
 	}
 }

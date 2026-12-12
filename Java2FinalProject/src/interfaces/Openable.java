@@ -1,5 +1,6 @@
 package interfaces;
 
+import objects.Player;
 import rooms.*;
 
 /**
@@ -19,12 +20,12 @@ public interface Openable
 	 * 
 	 * @param currentRoom		the Player's current room
 	 */
-	public void open(Room currentRoom);
+	public void open(Room currentRoom, Player player);
 	
 	/**
 	 * Close the object
 	 */
-	public void close();
+	public void close(Room currentRoom);
 	
 	/**
 	 * Check whether the object is open or closed

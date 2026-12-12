@@ -43,7 +43,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	 * @param currentRoom 		the Player's current room
 	 */
 	@Override
-	public void open(Room currentRoom) 
+	public void open(Room currentRoom, Player player) 
 	{
 		resultMessage = null;
 
@@ -118,7 +118,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	 * Close the hatch to conceal the compartment
 	 */
 	@Override
-	public void close() 
+	public void close(Room currentRoom) 
 	{
 		resultMessage = null;
 

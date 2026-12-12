@@ -10,3 +10,4 @@ brewable
 collectable
 wildcard
 knockable
+nell

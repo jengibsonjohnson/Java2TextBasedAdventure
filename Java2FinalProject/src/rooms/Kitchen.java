@@ -14,12 +14,12 @@ public class Kitchen extends Room
 	{
 		super("Kitchen", """
 				
-				You enter the kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
+				You enter the Kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
 				central TABLE, a cold stone HEARTH, and a vase of FLOWERS visible at a glance. The
 				Common Room is to the WEST and your room is to the SOUTH.
 				""",
 				"""
-				The kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+				The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
 				surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
 				beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
 				space. To one side, a stone HEARTH is unlit and swept clean. The HEARTH supports a 
@@ -30,8 +30,8 @@ public class Kitchen extends Room
 		
 		InteractableObject table = new InteractableObject("TABLE", """
 				
-				A solid wooden table scarred by years of meals, conversations, and daily work. Despite 
-				the scratches and stains, it remains sturdy and well cared for.
+				A solid wooden table scarred by hundred of meals, conversations, and daily work. 
+				Despite the scratches and stains, it remains sturdy and well cared for.
 				""");
 		
 		InteractableObject chairs = new InteractableObject("CHAIRS", """

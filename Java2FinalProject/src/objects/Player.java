@@ -29,6 +29,8 @@ public class Player
 	private Boolean hasReadNellsBook;
 	private Boolean hasStartedFire;
 	private Boolean hasCreatedTonic;
+	private Boolean hasFoundKey;
+	private Boolean gameOver;
 
 	/**
 	 * Default constructor for the Player object
@@ -68,6 +70,8 @@ public class Player
 		this.hasReadNellsBook = false;
 		this.hasStartedFire = false;
 		this.hasCreatedTonic = false;
+		this.hasFoundKey = false;
+		this.gameOver = false;
 	}
 
 	/**
@@ -249,6 +253,42 @@ public class Player
 	public void setHasCreatedTonic(Boolean value)
 	{
 		this.hasCreatedTonic = value;
+	}
+	
+	/**
+	 * Get if the Player has found the key to Nell's Door
+	 * @return 		true if they have found, otherwise false
+	 */
+	public Boolean getHasFoundKey()
+	{
+		return hasFoundKey;
+	}
+	
+	/**
+	 * Set that the Player has found the key to Nell's Door
+	 * @param value
+	 */
+	public void setHasFoundKey(Boolean value)
+	{
+		this.hasFoundKey = value;
+	}
+	
+	/**
+	 * Get if the Player has ended the game
+	 * @return 		true if they have created, otherwise false
+	 */
+	public Boolean getGameOver()
+	{
+		return gameOver;
+	}
+	
+	/**
+	 * Set that the Player has ended the game
+	 * @param value
+	 */
+	public void setGameOver(Boolean value)
+	{
+		this.gameOver = value;
 	}
 	
 	/**
