@@ -1,18 +1,15 @@
 package rooms;
-
-import enums.*;
-import interfaces.*;
-import game.*;
 import objects.*;
 
 /**
- * Class for the Common Room, a Room a Player can enter and interact with
+ * Class for the Common Room, a Room a Player can enter and interact with. This is a hub to get to other Rooms and 
+ * doesn't contain any InteractableObjects that move the gameplay forward
  */
 public class CommonRoom extends Room 
 {
 	private InteractableObject frontDoor;
 	
-	/*
+	/**
 	 * Constructor for superclass name and this room's description, generates all the objects in the room
 	 */
 	public CommonRoom() 
@@ -62,7 +59,7 @@ public class CommonRoom extends Room
 	
 	/**
 	 * Get the front door object (for use by Courtyard)
-	 * @return
+	 * @return			the front door object
 	 */
 	public InteractableObject getFrontDoor()
 	{

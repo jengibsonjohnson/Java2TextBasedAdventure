@@ -5,7 +5,7 @@ import interfaces.*;
 import rooms.*;
 
 /**
- * Class for the hidden compartment beneath Nell's rug
+ * Class for the hidden compartment beneath Nell's rug. This compartment holds a Key that will open Nell's Door to her workshop
  */
 public class HiddenCompartment extends InteractableObject implements Openable
 {
@@ -50,6 +50,12 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	{
 		resultMessage = null;
 		
+		// Verify we have both the currentRoom and player objects
+		if (currentRoom == null || player == null)
+		{
+			return;
+		}
+		
 		// Check if the key is in the room (true) or not in the room (false)
 		boolean keyFinder = new ItemFinder<> (Key.class).findFirstIn(currentRoom.getInventory()).isPresent();
 		
@@ -90,6 +96,37 @@ public class HiddenCompartment extends InteractableObject implements Openable
 					""";	
 
 			setIsOpen(true);
+		}
+	}
+	
+	/**
+	 * Close the hatch to conceal the compartment
+	 */
+	@Override
+	public void close(Room currentRoom) 
+	{
+		resultMessage = null;
+		
+		// Verify the currentRoom exists before continuing
+		if (currentRoom == null)
+		{
+			return;
+		}
+
+		// If the Hatch is already closed
+		if (!isOpen)
+		{
+			resultMessage = "\nThe HATCH is already closed.";
+		}
+		else
+		{
+			resultMessage = """
+
+					You lower the HATCH back into place. The wooden panel settles neatly into the
+					floorboards, once again concealing the compartment below.
+					""";	
+
+			setIsOpen(false);
 		}
 	}
 	
@@ -153,29 +190,5 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	public void setIsKeyTaken(Boolean value)
 	{
 		this.isKeyTaken = value;
-	}
-
-	/**
-	 * Close the hatch to conceal the compartment
-	 */
-	@Override
-	public void close(Room currentRoom) 
-	{
-		resultMessage = null;
-
-		if (!isOpen)
-		{
-			resultMessage = "\nThe HATCH is already closed.";
-		}
-		else
-		{
-			resultMessage = """
-
-					You lower the HATCH back into place. The wooden panel settles neatly into the
-					floorboards, once again concealing the compartment below.
-					""";	
-
-			setIsOpen(false);
-		}
 	}
 }

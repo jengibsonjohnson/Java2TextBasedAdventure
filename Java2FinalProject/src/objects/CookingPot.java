@@ -41,6 +41,13 @@ public class CookingPot extends InteractableObject
 	public Boolean addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
 	{
 		resultMessage = null;
+		
+		// Check if any of the parameters are null
+		
+		if (ingredient == null || currentRoom == null || player == null)
+		{
+			return false;
+		}
 
 		// Check if Player has started fire
 		if (!player.getHasStartedFire())
@@ -62,12 +69,6 @@ public class CookingPot extends InteractableObject
 					the proper recipe. Maybe there is a BOOK that can tell you the proper method.
 					""";
 
-			return false;
-		}
-
-		// If an ingredient wasn't passed in
-		if (ingredient == null)
-		{
 			return false;
 		}
 

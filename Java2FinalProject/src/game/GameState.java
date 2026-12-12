@@ -2,6 +2,7 @@ package game;
 
 import java.time.LocalTime;
 import java.util.Locale;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
@@ -68,9 +69,11 @@ public class GameState
 			return "";
 		}
 		
+		// Set the locale and current Time
 		currentLocale = locale;
-		LocalTime initializedGameTime = currentTime.get();
+		this.initializedGameTime = currentTime.get();
 		
+		// Determine the correct localized text to use
 		if (!initializedGameTime.isAfter(LocalTime.of(6, 0, 0)))
 		{
 			return getLocalizedText(locale, "EarlyMorning");
@@ -95,7 +98,8 @@ public class GameState
 	
 	/**
      * Loads the resource bundle for the specified locale, looks up the message key,
-     * and returns the resulting text.
+     * and returns the resulting text. Wrapped in try/catch block in case the resource
+     * is missing and return a fallback value
      * 
      * 5.3.a Use of a Resource Bundle
      * 
@@ -105,9 +109,16 @@ public class GameState
 	 */
 	private String getLocalizedText(Locale locale, String key)
 	{
-		ResourceBundle rb = ResourceBundle.getBundle("Game", locale);
+		try 
+		{
+			ResourceBundle rb = ResourceBundle.getBundle("Game", locale);
+			return rb.getString(key);			
+		}
+		catch (MissingResourceException e)
+		{
+			return key;
+		}
 		
-		return rb.getString(key);
 	}
 	
 	/**
@@ -125,15 +136,22 @@ public class GameState
 	}
 	
 	/**
-     * Test helper method that accepts a time and locale to verify text output.
+     * Test helper method that accepts a time and locale to verify text output. Will check that currentTime
+     * is provided and provided feedback if not supplied.
      *
      * @param currentTime the simulated time to test
      * @param locale      the locale to test against the resource bundle
      */
     public void testGreeting(Locale locale, Supplier<LocalTime> currentTime) 
     {
-        System.out.println("Testing time = " + currentTime + " & locale = " + locale);
+        if (currentTime == null)
+        {
+        	System.out.println("No time supplier provided in test");
+        	return;
+        }
+    	
+    	System.out.println("Testing time = " + currentTime + " & locale = " + locale);
         
-        getGreeting(locale, currentTime);
+        // System.out.println(getGreeting(locale, currentTime));
     }
 }

@@ -1,15 +1,13 @@
 package rooms;
-import game.*;
-import objects.*;
-import interfaces.*;
-import enums.*;
 
 /**
- * Class for Llen's (Player's) Room, a Room a Player can enter and interact with
+ * Class for Llen's (Player's) Room, a Room a Player can enter and interact with. There is nothing in this room that can be interacted with.
  */
 public class LlensRoom extends Room
 {
-	// Constructor for superclass name and this room's description
+	/**
+	 * Default Constructor for superclass name and this room's description
+	 */
 	public LlensRoom() 
 	{
 		super("Your Room", """

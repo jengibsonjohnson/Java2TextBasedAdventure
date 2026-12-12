@@ -1,7 +1,4 @@
 package interfaces;
-
-import enums.*;
-import game.*;
 import rooms.*;
 import objects.*;
 
@@ -23,8 +20,8 @@ public interface Usable
 	/**
 	 * Message presented to player when attempting to use object 
 	 * 
-	 * @param 		playerCurrentRoom
-	 * @return		String message
+	 * @param playerCurrentRoom			the player's current room
+	 * @return							the message to display to the user on usage
 	 */
 	public String getUseMessage(Room playerCurrentRoom);
 }

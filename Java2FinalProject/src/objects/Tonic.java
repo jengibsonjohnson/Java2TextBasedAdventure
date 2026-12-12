@@ -1,15 +1,13 @@
 package objects;
-
 import game.*;
 import interfaces.*;
 import rooms.*;
 
 /**
- * Tonic class that is collectable and drinkable by the Player
+ * Tonic class that is collectable and drinkable by the Player or Nell.
  */
 public class Tonic extends InteractableObject implements Collectable, Drinkable
 {
-	// Variables
 	private String resultMessage = null;
 	private Boolean isCollected;
 
@@ -30,11 +28,18 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	/**
 	 * Determine whether the Player can collect the Tonic from the pot after Tonic creation
 	 * 6.3 Use and creation of a custom exception
+	 * 
 	 * @param player	the Player
 	 * @param item		the Tonic object being collected
 	 */
 	public void canCollect(Player player, InteractableObject item) throws GameplayException
 	{
+		// Verify parameters are present before continuing
+		if (player == null || item == null)
+		{
+			return;
+		}
+		
 		resultMessage = null;
 		InteractableObject requiredBottle;
 		InteractableObject tonic = item;
@@ -56,7 +61,8 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	}
 
 	/**
-	 * Get the isCollected value for the Tonic
+	 * Get the isCollected value for the Tonic.
+	 * 
 	 * @return		Boolean for isCollected
 	 */
 	public Boolean getIsCollected()
@@ -66,6 +72,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 
 	/**
 	 * Set the isCollected value for the Tonic
+	 * 
 	 * @param value		the Boolean value for if the Tonic was collected
 	 */
 	public void setIsCollected(Boolean value)
@@ -75,12 +82,19 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 
 	/**
 	 * Method to collect tonic. This method will be shared.
+	 * 
 	 * @param player			the Player
 	 * @param tonic				the Tonic trying to be collected
 	 * @param requiredBottle	the required item to successfully collect the Tonic
 	 */
 	public void collectTonic(Player player, InteractableObject tonic, InteractableObject requiredBottle)
 	{
+		// Verify all parameters are present
+		if (player == null || tonic == null || requiredBottle == null)
+		{
+			return;
+		}
+		
 		player.removeItem(requiredBottle);
 		player.addItem(tonic);
 		resultMessage = """
@@ -93,6 +107,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 
 	/**
 	 * Passing back the message when the Tonic is collected
+	 * 
 	 * @param		the item the Player is trying to collect
 	 * @return 		the message to display to the Player
 	 */
@@ -104,7 +119,8 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 
 
 	/**
-	 * The drink "effect" of the tonic when the player drinks it, effectively restarting the game
+	 * The drink "effect" of the Tonic when the player drinks it, effectively restarting the game
+	 * 
 	 * @param player 			current Player
 	 * @param currentRoom		Player's current room
 	 */

@@ -1,10 +1,10 @@
 package objects;
 
-import game.*;
 import rooms.*;
-import interfaces.*;
-import enums.*;
 
+/**
+ * Class for Flowers. Player can examine these to create new Rose, Lily, Sage, and Daisy objects
+ */
 public class Flowers extends InteractableObject
 {
 	// Variables
@@ -14,7 +14,7 @@ public class Flowers extends InteractableObject
 	/**
 	 * Default constructor
 	 */
-	public Flowers() 
+	private Flowers() 
 	{
 		super("FLOWERS","""
 				
@@ -28,22 +28,36 @@ public class Flowers extends InteractableObject
 	/**
 	 * Constructor with the Kitchen Room input to tie the room to the flowers so 
 	 * new objects can be created in the same room
-	 * @param kitchen
+	 * 
+	 * @param kitchen		the Kitchen Room object to create the flowers in
 	 */
 	public Flowers(Kitchen kitchen)
 	{
 		this();
+		
+		if (kitchen == null)
+		{
+			return;
+		}
+		
 		this.kitchen = kitchen;
 	}
 
 	/**
-	 * Override the base class examine() method
+	 * When the Player examines the flowers, new object are created they can also examine further
 	 */
 	@Override
 	public void examine()
 	{
+		// If the flowers haven't been examined yet, create the new sub-flower objects
 		if(!hasBeenExamined)
 		{
+			// Ensure the kitchen object exists before trying to add objects to it
+			if (kitchen == null)
+			{
+				return;
+			}
+			
 			// Create the new flower objects
 			Daisy daisy = new Daisy();
 			Sage sage = new Sage();
@@ -63,6 +77,7 @@ public class Flowers extends InteractableObject
 		}
 		else
 		{
+			// Show description only
 			System.out.println(getDescription());
 		}
 	}

@@ -1,14 +1,11 @@
 package rooms;
-
-import game.*;
 import objects.*;
 import java.util.*;
 
 /**
  * Abstract Base Class for all Rooms in game
  * 
- * Room is declared abstract because every room must provide its own
- * implementation of examine() and onEnter().
+ * Room is declared abstract because every room must provide its own implementation of examine().
  * 
  * Comparable defines the natural/default ordering of the Room objects. Unlike Comparator, the sorting rule is built directly into the class
  * by overriding the base compareTo() method. Any collection of Room objects can then be sorted with this ordering without having to create a
@@ -80,7 +77,8 @@ public abstract class Room implements Comparable<Room>
 	
 	/**
 	 * Get the room name
-	 * @return	roomName
+	 * 
+	 * @return 			the name of the room
 	 */
 	public String getRoomName()
 	{
@@ -89,7 +87,8 @@ public abstract class Room implements Comparable<Room>
 	
 	/**
 	 * Get the room description
-	 * @return	description
+	 * 
+	 * @return		description of the room
 	 */
 	public String getDescription() 
 	{
@@ -98,7 +97,8 @@ public abstract class Room implements Comparable<Room>
 	
 	/**
 	 * Get the examination description text
-	 * @return
+	 * 
+	 * @return		the examination text
 	 */
 	public String getExaminationDescription()
 	{
@@ -107,8 +107,9 @@ public abstract class Room implements Comparable<Room>
 	
 	/**
 	 * Get if an exit exists for a Room in a given direction
+	 * 
 	 * @param direction		which direction the Player wants to go
-	 * @return				what Room is in that direction, if any
+	 * @return				what Room is in that direction, if any exists
 	 */
     public Room getExit(String direction) 
     {
@@ -122,35 +123,56 @@ public abstract class Room implements Comparable<Room>
     
     /**
      * Set a new description for a room
-     * @param newDescription
+     * 
+     * @param newDescription		the room's new description
      */
     public void setDescription(String newDescription)
     {
+    	// If new description doesn't exist, don't update the description
+    	if (newDescription == null)
+    	{
+    		return;
+    	}
+    	
     	this.roomDescription = newDescription;
     }
     
     /**
      * Set a new examination description for a room
-     * @param newDescription
+     * 
+     * @param newDescription		the room's new examination description
      */
     public void setExaminationDescription (String newDescription)
     {
+    	// If new description doesn't exist, don't update the description
+    	if (newDescription == null)
+    	{
+    		return;
+    	}
+    	
     	this.examinationDescription = newDescription;
     }
 	
     /**
      * Set the exits for a Room
-     * @param direction		which direction
-     * @param neighbor		what Room is in that direction, if any
+     * 
+     * @param direction		which direction the exit is
+     * @param neighbor		what Room is in that direction
      */
 	public void setExit(String direction, Room neighbor) 
 	{
-        exits.put(direction.toUpperCase(), neighbor);
+        if (direction == null || neighbor == null)
+        {
+        	return;
+        }
+		
+		exits.put(direction.toUpperCase(), neighbor);
     }
 
 	/**
-	 * Get the current inventory for the Player
-	 * @return 	the list
+	 * Get the current inventory for the room
+	 * 
+	 * @return 	the list of room's inventory
 	 */
 	public List<InteractableObject> getInventory()
 	{
@@ -159,39 +181,63 @@ public abstract class Room implements Comparable<Room>
 
 	/**
 	 * Add item to room inventory
+	 * 
 	 * @param item		item to add
 	 */
 	public void addItem(InteractableObject item)
 	{
+		if (item == null)
+		{
+			return;
+		}
+		
 		itemList.addItem(item);
 	}
 
 	/**
 	 * Remove item from room inventory
+	 * 
 	 * @param item		item to remove
 	 */
 	public void removeItem(InteractableObject item)
 	{
+		if (item == null)
+		{
+			return;
+		}
+		
 		itemList.removeItem(item);
 	}
 
 	/**
 	 * Check to see if the room has a given object
+	 * 
 	 * @param name		item to search for
 	 * @return			whether that object exists
 	 */
 	public Boolean hasItem(String name) 
 	{
+		if (name == null)
+		{
+			return null;
+		}
+		
 		return itemList.getHasItem(name);
 	}
 	
 	/**
 	 * Search the room inventory/item list
+	 * 
 	 * @param name		item to search for
 	 * @return			the InteractableObject matching that name
 	 */
 	public InteractableObject searchInventory(String name)
 	{
+		if (name == null)
+		{
+			return null;
+		}
+		
 		return itemList.searchInventory(name);
 	}
 	

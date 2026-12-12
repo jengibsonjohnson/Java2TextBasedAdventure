@@ -15,7 +15,7 @@ public interface Drinkable
 	 * 
 	 * @param player			the current Player
 	 * @param currentRoom		the Player's current room
-	 * @return					if drinking was successful
+	 * @return					true if drinking was successful, otherwise false
 	 */
 	public Boolean getDrinkEffect(Player player, Room currentRoom);
 }

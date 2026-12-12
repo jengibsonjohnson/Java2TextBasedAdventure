@@ -1,8 +1,4 @@
 package interfaces;
-
-import enums.*;
-import game.*;
-import rooms.*;
 import objects.*;
 
 /**
@@ -23,6 +19,11 @@ public interface Takeable
 	 */
 	default public String getPickupMessage(InteractableObject item) 
 	{
+		if (item == null || item.getName() == null)
+		{
+			return "\nThe item was added to your inventory.\n";
+		}
+		
 		return "\n" + item.getName() + " was added to your inventory.\n";
 	}
 }

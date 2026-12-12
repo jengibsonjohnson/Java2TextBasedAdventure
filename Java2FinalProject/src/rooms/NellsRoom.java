@@ -1,17 +1,17 @@
 package rooms;
-import game.*;
 import objects.*;
-import interfaces.*;
-import enums.*;
 
 /**
- * Class for Nell's Room, a Room a Player can enter and interact with
+ * Class for Nell's Room, a Room a Player can enter and interact with. This room contains the Key to open Nell's Door to her workshop and
+ * a book which contains a recipe for the Tonic she needs brewed by the Player.
  */
 public class NellsRoom extends Room 
 {
 	private Boolean hasBookBeenTaken;
 	
-	// Constructor for superclass name and this room's description
+	/**
+	 * Default Constructor for superclass name and this room's description, also creates objects the Player can interact with
+	 */
 	public NellsRoom() 
 	{
 		super("Nell's Room", """
@@ -93,7 +93,7 @@ public class NellsRoom extends Room
 	}
 
 	/**
-	 * Add the BOOK from the room description if the Player takes it
+	 * Add the BOOK from the room description if the Player drops it
 	 */
 	public void addBookToRoomDescription()
 	{
@@ -113,8 +113,8 @@ public class NellsRoom extends Room
 	}
 	
 	/**
-	 * 
-	 * @return
+	 * Get the value for whether the book has been taken from the room
+	 * @return		true if the book has been taken, otherwise false
 	 */
 	public Boolean getHasBookBeenTaken()
 	{
@@ -122,11 +122,17 @@ public class NellsRoom extends Room
 	}
 	
 	/**
-	 * 
-	 * @param value
+	 * Sets the value for whether the book has been taken from the room
+	 * @param value		true if the book has been taken, otherwise false
 	 */
 	public void setHasBookBeenTaken(Boolean value)
 	{
+		// Verify value has been passed in
+		if (value == null)
+		{
+			return;
+		}
+		
 		this.hasBookBeenTaken = value;
 	}
 }

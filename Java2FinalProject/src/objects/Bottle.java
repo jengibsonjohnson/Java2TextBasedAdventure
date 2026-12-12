@@ -3,6 +3,9 @@ package objects;
 import interfaces.*;
 import rooms.*;
 
+/**
+ * Class for the Bottle InteractableObject; Player uses this to gather the Tonic created
+ */
 public class Bottle extends InteractableObject implements Takeable, Droppable, Usable
 {
 	String resultMessage = null;
@@ -31,7 +34,13 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
-
+		
+		// Check if any of the parameters are null
+		if (player == null || currentRoom == null || targetItem == null)
+		{
+			return false;
+		}
+		
 		if (targetItem instanceof Tonic t)
 		{
 			t.collectTonic(player, t, this);

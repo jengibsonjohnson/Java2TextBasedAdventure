@@ -6,12 +6,11 @@ import interfaces.*;
 import enums.*;
 
 /**
- * Class for Nell's Alchemy BOKO which is an InteractableObject
+ * Class for Nell's Alchemy Book which is an InteractableObject. This object holds the recipe for the Tonic.
  * 1.3 Use of overloaded methods and/or constructors
  */
-public class NellsBook extends InteractableObject implements Takeable, Droppable, Legible, Usable, Reusable
+public class NellsBook extends InteractableObject implements Takeable, Droppable, Legible, Reusable
 {
-	private String resultMessage = null;		// Message describing the result of using the BOOK
 	private NellsRoom nellsRoom;				// Reference to Nell's room for description updates
 	private RecipePage recipePage;				// Recipe page contained within the BOOK
 	private Boolean hasBeenRead;				// Tracks whether the Player has read the BOOK
@@ -43,6 +42,13 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	public NellsBook(NellsRoom nellsRoom) 
 	{
 		this();
+		
+		// Check if nellsRoom exists before setting the variable
+		if (nellsRoom == null)
+		{
+			return;
+		}
+		
 		this.nellsRoom = nellsRoom;
 	}
 
@@ -52,6 +58,12 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public void take()
 	{
+		// Verifying nellRoom exists before calling method
+		if (nellsRoom == null)
+		{
+			return;
+		}
+		
 		nellsRoom.removeBookFromRoomDescription();
 	}
 
@@ -61,15 +73,27 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	@Override
 	public void drop()
 	{
+		// Verifying nellRoom exists before calling method
+		if (nellsRoom == null)
+		{
+			return;
+		}
+		
 		nellsRoom.addBookToRoomDescription();
 	}
 
 	/**
 	 *  Reads the objects and marks as read 
+	 *  @param player		the current Player
 	 */
 	@Override
 	public void read(Player player)
 	{
+		if (player == null)
+		{
+			return;
+		}
+		
 		System.out.println(recipePage.getText());
 		setHasBeenRead(true);
 		player.setHasReadNellsBook(true);
@@ -85,29 +109,21 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	{
 		return hasBeenRead;
 	}
-
+	
 	/**
+	 * Setting whether the Player has read Nell's book
 	 * 
+	 * @param value			true if has been read, otherwise false
 	 */
 	@Override
-	public Boolean useItem(Player player, Room currentRoom, InteractableObject item)
-	{	
-		resultMessage = null;
-
-		return true;
-	}
-
-	/** 
-	 * Message presented to player when attempting to use object 
-	 */
-	@Override
-	public String getUseMessage(Room playerCurrentRoom) 
+	public void setHasBeenRead(Boolean value) 
 	{
-		return resultMessage;
+		this.hasBeenRead = value;
 	}
 
 	/**
 	 * 1.7 Use of nested classes
+	 * 
 	 * Represents the recipe page contained in Nell's BOOK. This class is nested because the page only exists in
 	 * Nell's BOOK and is not intended to be used elsewhere within the game
 	 */
@@ -139,11 +155,5 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 		{
 			return text;
 		}
-	}
-
-	@Override
-	public void setHasBeenRead(Boolean value) 
-	{
-		this.hasBeenRead = value;
 	}
 }

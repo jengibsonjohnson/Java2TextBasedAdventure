@@ -1,25 +1,23 @@
 package rooms;
-
-import game.*;
 import objects.*;
-import interfaces.*;
-import enums.*;
 
 /**
- * Class for the Pantry, a Room a Player can enter and interact with
+ * Class for the Pantry. This room holds the bottle that can collect the Tonic
  */
 public class Pantry extends Room 
 {
-	// Constructor for superclass name and this room's description
+	/**
+	 * Default Constructor for superclass name and this room's description
+	 */
 	public Pantry() 
 	{
 		super("Pantry", """
 				
 				A narrow pantry occupies this small space. Wooden shelves line the walls from floor 
 				to ceiling, crowded with jars, sacks, and storage bins. The air is cool and dry, 
-				carrying the faint scents of flour, herbs, and old wood. Everything appears neatly 
+				carrying the faint scent of flour, herbs, and old wood. Everything appears neatly 
 				organized, though a thin layer of dust has settled on some of the less-used items.
-				The common room is to the NORTH of you.
+				The Common Room is to the NORTH of you.
 				""",
 				"""
 				

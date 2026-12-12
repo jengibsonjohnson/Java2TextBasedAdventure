@@ -1,12 +1,8 @@
 package interfaces;
-
-import enums.*;
-import game.*;
-import rooms.*;
 import objects.*;
 
 /**
- * Droppable Interface, indicates that an object can be dropped
+ * Droppable Interface, indicates that an object can be dropped from Player's inventory
  */
 public interface Droppable 
 {
@@ -23,6 +19,11 @@ public interface Droppable
 	 */
 	default public String getDropMessage(InteractableObject item)
 	{
+		if (item == null || item.getName() == null)
+		{
+			return "\nThe item was removed from your inventory.\n";
+		}
+		
 		return "\n" + item.getName() + " was removed from your inventory.\n";
 	}
 }

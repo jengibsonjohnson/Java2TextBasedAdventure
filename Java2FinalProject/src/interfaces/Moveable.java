@@ -1,5 +1,8 @@
 package interfaces;
 
+/**
+ * Moveable interface, indicates that an InteractableObject can be moved
+ */
 public interface Moveable 
 {
 	/**
@@ -13,5 +16,4 @@ public interface Moveable
 	 * @return		the message to display to Player
 	 */
 	public String getMoveMessage();
-
 }

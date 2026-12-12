@@ -2,6 +2,9 @@ package game;
 
 import objects.*;
 
+/**
+ * GameData class is responsible for the Player and Helper creation
+ */
 public class GameData 
 {
 	// Variables
@@ -10,8 +13,9 @@ public class GameData
 
 	/** 
 	 * Default constructor to create the base game data
-	 * @param player
-	 * @param helper
+	 * @param player	the created Player object
+	 * @param helper	the created Helper object
+	 * @return			the GameData object
 	 */
 	public GameData (Player player, Helper helper)
 	{
@@ -21,7 +25,8 @@ public class GameData
 	
 	/**
 	 * Get the Player instance
-	 * @return
+	 * 
+	 * @return		the Player object
 	 */
 	public Player getPlayer()
 	{
@@ -30,7 +35,8 @@ public class GameData
 	
 	/**
 	 * Get the Helper instance
-	 * @return
+	 * 
+	 * @return		the Helper instance
 	 */
 	public Helper getHelper()
 	{

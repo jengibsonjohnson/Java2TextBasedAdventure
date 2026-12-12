@@ -1,23 +1,26 @@
 package rooms;
-import game.*;
-import objects.*;
-import interfaces.*;
-
-import java.util.function.Supplier;
-
-import enums.*;
 
 /**
- * Class for Nell's Workshop, a Room a Player can enter and interact with
+ * Class for Nell's Workshop. At this stage of the game, the Player cannot interact with this Room
  */
 public class NellsWorkshop extends Room 
 {
-	// Constructor for superclass name and this room's description
+	/**
+	 * Default Constructor
+	 */
 	public NellsWorkshop() 
 	{
-		super("Nell's Workshop", "Nell's workshop description", "Nell's workshop examination");
+		super("Nell's Workshop", """
+				Workbenches crowd the workshop, covered with jars, tools, and brewing supplies. A 
+				large window lets in pale light while something bubbles quietly nearby.
+				""", 
+				"""
+				Half-finished remedies cover the benches. Jars of test mixtures line the shelves, 
+				and notes filled with observations and corrections are pinned throughout the room. 
+				A cauldron simmers quietly in the corner.
+				""");
 	}
-	
+
 	/**
 	 * Override method for examining this room
 	 */

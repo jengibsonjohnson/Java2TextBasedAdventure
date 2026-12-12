@@ -1,7 +1,7 @@
 package game;
 
 /**
- * Custom exception used for gameplay-related errors or unexpected game state occurs
+ * Custom exception used for gameplay-related errors
  */
 public class GameplayException extends Exception
 {

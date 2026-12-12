@@ -1,23 +1,21 @@
 package rooms;
-import game.*;
 import objects.*;
-import interfaces.*;
-import enums.*;
 
 /**
- * Class for the Courtyard, a Room a Player can enter and interact with
+ * Class for the Courtyard, a Room a Player can enter and interact with. This Room contains the Axe and Firewood. The Firewood is used
+ * to build a fire in the Hearth. The Axe can be used to destroy the Door to Nell's Workshop.
  */
 public class Courtyard extends Room 
 {
-	/*
-	 * Constructor for superclass name and this room's description, generates all the objects in the room
+	/**
+	 * Default Constructor, generates all the objects in the room
 	 */
 	public Courtyard(InteractableObject frontDoor) 
 	{
 		super("Courtyard", """
 				
 				You feel the air change and the temperature drop significantly as you step out into 
-				the Courtyard. You feel a early winter storm coming soon. Barely visible snowflakes
+				the Courtyard. You feel an early winter storm coming soon. Barely visible snowflakes
 				swirl in the breeze.  
 				""",
 				"""

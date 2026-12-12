@@ -4,16 +4,15 @@ import interfaces.*;
 import rooms.*;
 
 /**
- * 
+ * Class for the Key InteractableObject. This Key can be used to open Nell's Door (Workshop)
  */
 public class Key extends InteractableObject implements Takeable, Droppable, Reusable, Usable
 {
-
 	// Message describing the result of using the KEY
 	private String resultMessage;
 
 	/**
-	 * 
+	 * Default Constuctor
 	 */
 	public Key() 
 	{
@@ -28,12 +27,23 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	}
 
 	/**
+	 * Action when the Player attempts to use the item
 	 * 
+	 * @param player			the Player
+	 * @param currentRoom		the Player's current Room
+	 * @param targetItem		the object the player is trying to use the key on
+	 * @return 					true if usage was successful, otherwise false
 	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
+
+		// Check if any of the parameters are null
+		if (targetItem == null || currentRoom == null || player == null)
+		{
+			return false;
+		}
 
 		if (currentRoom instanceof NellsRoom)
 		{
@@ -48,12 +58,15 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
 
 	/**
-	 * Get the result of the most recent use action
+	 * Gets the use message for display
+	 * 
+	 * @param playerCurrentRoom		the Player's current room
+	 * @return						the String to display to the Player
 	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 
@@ -62,7 +75,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	}
 
 	/**
-	 * No special behavior when dropped
+	 * Special action that happens when item is dropped
 	 */
 	@Override
 	public void drop() 
@@ -71,7 +84,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	}
 
 	/**
-	 * No special behavior when picked up
+	 * Special action that happens when the item is picked up
 	 */
 	@Override
 	public void take() 

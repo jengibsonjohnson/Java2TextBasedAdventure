@@ -11,3 +11,4 @@ collectable
 wildcard
 knockable
 nell
+moveable

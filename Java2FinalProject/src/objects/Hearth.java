@@ -26,7 +26,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get flag that the fire was lit
-	 * @return
+	 * @return			true if the fire has been lit, otherwise false
 	 */
 	public Boolean getFireLit()
 	{
@@ -35,7 +35,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get flag that wood was added to fire
-	 * @return
+	 * @return			true if the wood has been added, otherwise false
 	 */
 	public Boolean getWoodAdded()
 	{
@@ -44,7 +44,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get the flag that ashes were created
-	 * @return
+	 * @return			true if the ashes were created, otherwise false
 	 */
 	public Boolean getAshesCreated()
 	{
@@ -53,7 +53,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Set flag that the fire was lit
-	 * @param fireLit
+	 * @param fireLit			true if the fire has been lit, otherwise false
 	 */
 	public void setFireLit(Boolean fireLit)
 	{
@@ -62,7 +62,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Set flag that wood was added to fire
-	 * @param woodAdded
+	 * @param woodAdded			true if wood has been added, otherwise false
 	 */
 	public void setWoodAdded(Boolean woodAdded)
 	{
@@ -71,7 +71,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Set the flag that ashes were created
-	 * @param ashesCreated
+	 * @param ashesCreated		true if ashes created, otherwise false
 	 */
 	public void setAshesCreated(Boolean ashesCreated)
 	{
@@ -80,10 +80,15 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Creates ashes in the room the player is in
-	 * @param room
+	 * @param room		the Room that the Player is in
 	 */
 	public void createAshes(Room room)
 	{
+		if (room == null)
+		{
+			return;
+		}
+		
 		Ashes ashes = new Ashes();
 		room.addItem(ashes);
 	}

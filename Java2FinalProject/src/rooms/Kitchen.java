@@ -1,15 +1,16 @@
 package rooms;
-import game.*;
 import objects.*;
-import interfaces.*;
-import enums.*;
 
 /**
- * Class for the Kitchen, a Room a Player can enter and interact with
+ * Class for the Kitchen, a Room a Player can enter and interact with. This room contains the Hearth where the Player can
+ * build a fire (with Kindling and Firewood) to create Ashes. The room also contains the Cooking Pot where the Player can
+ * create the Tonic.
  */
 public class Kitchen extends Room 
 {
-	// Constructor for superclass name and this room's description
+	/**
+	 * Default Constructor for superclass name and this room's description, creates objects for use by the Player
+	 */
 	public Kitchen() 
 	{
 		super("Kitchen", """
@@ -30,7 +31,7 @@ public class Kitchen extends Room
 		
 		InteractableObject table = new InteractableObject("TABLE", """
 				
-				A solid wooden table scarred by hundred of meals, conversations, and daily work. 
+				A solid wooden table scarred by hundreds of meals, conversations, and daily work. 
 				Despite the scratches and stains, it remains sturdy and well cared for.
 				""");
 		

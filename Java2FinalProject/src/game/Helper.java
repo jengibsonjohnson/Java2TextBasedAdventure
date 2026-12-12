@@ -1,19 +1,12 @@
 package game;
 
-import enums.*;
-import rooms.*;
-import interfaces.*;
-import objects.*;
-
 /*
+ * Class for In-game Helper
+ * 
  * 2.4. Use of the Immutable Object pattern. This implementation is efficient because the object never changes after 
  * instantiation. The helper text is never going to change and requires no methods to update it. There is a tradeoff 
  * if, somehow at some point, I would want to recreate or otherwise update the Helper text (such as new unlocked 
  * abilities for the Player), but for this implementation, it is a safe, reliable way to store the helper text.
- */
-
-/**
- * Class for In-game Helper
  */
 public final class Helper 
 {
@@ -65,6 +58,8 @@ public final class Helper
 
 	/** 
 	 * Get helper text 
+	 * 
+	 * @return 		the help text String
 	 */
 	public String getHelpText()
 	{
@@ -72,7 +67,7 @@ public final class Helper
 	}
 
 	/**
-	 *  Display help text 
+	 *  Display help text on-screen to the Player
 	 */
 	public void displayHelpText()
 	{

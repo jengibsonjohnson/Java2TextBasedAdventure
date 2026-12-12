@@ -5,10 +5,16 @@ import rooms.*;
 import interfaces.*;
 import enums.*;
 
+/**
+ * Class for Firewood. The Player can use this to start a fire in the Kitchen Hearth
+ */
 public class Firewood extends InteractableObject implements Takeable, Droppable, Usable
 {
 	private String resultMessage = "";
 
+	/**
+	 * Default Constructor
+	 */
 	public Firewood()
 	{
 		super("FIREWOOD", """
@@ -19,19 +25,21 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 				""");
 	}
 
+	/**
+	 * Action when the Player attempts to use the item
+	 * 
+	 * @param player			the Player
+	 * @param currentRoom		the Player's current Room
+	 * @param targetItem		the object the player is trying to use the firewood on
+	 * @return 					true if usage was successful, otherwise false
+	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
 
-		// Check if targetItem is null
-		if (targetItem == null)
-		{
-			return false;
-		}
-
-		// Check if currentRoom is null
-		if (currentRoom == null)
+		// Check if any of the parameters are null
+		if (targetItem == null || currentRoom == null || player == null)
 		{
 			return false;
 		}
@@ -100,18 +108,30 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 		return false;
 	}
 
+	/**
+	 * Gets the use message for display
+	 * 
+	 * @param playerCurrentRoom		the Player's current room
+	 * @return						the String to display to the Player
+	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}
 
+	/**
+	 * Special action that happens when item is dropped
+	 */
 	@Override
 	public void drop() 
 	{
 		// No special actions
 	}
 
+	/**
+	 * Special action that happens when the item is picked up
+	 */
 	@Override
 	public void take() 
 	{

@@ -1,6 +1,7 @@
 package game;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.Optional;
 
 import objects.InteractableObject;
@@ -23,7 +24,7 @@ public class ItemFinder<T extends InteractableObject>
 	 */
 	public ItemFinder(Class<T> targetType)
 	{
-		this.targetType = targetType;
+		this.targetType = Objects.requireNonNull(targetType, "The targetType cannot be null.");
 	}
 
 	/**

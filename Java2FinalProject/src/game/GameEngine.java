@@ -69,11 +69,11 @@ public class GameEngine
 		kitchen.setExit("south", llensRoom);
 		llensRoom.setExit("north", kitchen);
 
-		// Create the Player object
-		Player player = new Player(commonRoom);
+		// Set the Player object
+		GameEngine.player = new Player(commonRoom);
 
-		// Create the Game Data instance
-		GameData gameData = new GameData(player, new Helper());
+		// Set the Game Data instance
+		GameEngine.gameData = new GameData(player, new Helper());
 
 		// Log game is initialized
 		log.info("Game Initialized");
@@ -198,12 +198,20 @@ public class GameEngine
 			player = gameData.getPlayer();
 			helper = gameData.getHelper();
 
-			while (isPlaying == true && !Boolean.TRUE.equals(player.getIsGameOver()) && player != null)
+			while (isPlaying && player != null && !Boolean.TRUE.equals(player.getIsGameOver()))
 			{
 				/**
 				 * 8-10.1 Demonstration of reading/writing data from the console
 				 */
-				String command = sc.nextLine().toUpperCase().trim();
+				
+				// Prevent a No Such Element Exception
+				if (!sc.hasNextLine())
+				{
+					break;
+				}
+
+				// Get the input from the Player
+				String command = sc.nextLine().toUpperCase().trim();			
 
 				if(command.length() < 1)
 				{
@@ -241,6 +249,14 @@ public class GameEngine
 					{
 						// Set the Player's current Room
 						Room currentRoom = player.getCurrentRoom();
+						
+						// If the currentRoom is ever null, throw an error and end the game
+						if (currentRoom == null)
+						{
+							log.error("Current room was null");
+							isPlaying = false;
+							break;
+						}
 						
 						// Convert the parsed verb into an Action enumeration
 						Action action = commandParser.apply(verb);
@@ -518,13 +534,21 @@ public class GameEngine
 
 							InteractableObject knockTarget;
 
-							// If the Player just typed knock, prompt for target
+							// If the Player just typed "knock," prompt for target
 							if (noun.isBlank())
 							{
 								displayMessage("""
 
 										Knock on what?
 										""");
+								
+								// Prevent a No Such Element Exception
+								if (!sc.hasNextLine())
+								{
+									break;
+								}
+								
+								// Get the input from the Player
 								noun = sc.nextLine().toUpperCase().trim();
 
 								// If the Player does not provide a target
@@ -538,21 +562,25 @@ public class GameEngine
 								}
 							}
 
-							// First try exactly what the Player typed
+							// First try to see if exactly what the Player typed is a noun
 							knockTarget = currentRoom.searchInventory(noun);
 
-							// If not found and they typed "ON X", remove the ON and try again
+							// If not found but they typed "ON X", remove the ON and try again
 							if (knockTarget == null && noun.startsWith("ON "))
 							{
+								// Trim the provided noun to remove the ON
 								noun = noun.substring(3).trim();
 								knockTarget = currentRoom.searchInventory(noun);
 							}
 
+							// If the target is knockable, then complete the Knock action
 							if (knockTarget instanceof Knockable k)
 							{
 								k.knock(player);
 								displayMessage(k.getKnockMessage());
 							}
+							
+							// If the target was not found
 							else if (knockTarget == null)
 							{
 								displayMessage("""
@@ -560,6 +588,8 @@ public class GameEngine
 										You don't see that here.
 										""");
 							}
+							
+							// If the target was found but it isn't Knockable
 							else
 							{
 								displayMessage("""
@@ -741,8 +771,16 @@ public class GameEngine
 									// Prompt user for what they want to use the object on (the target)
 									displayMessage("\nUse " + objectToUse.getName() + " on what?\n");
 
+									// Prevent a No Such Element Exception
+									if (!sc.hasNextLine())
+									{
+										break;
+									}
+									
+									// Get the input from the Player
 									String target = sc.nextLine().toUpperCase().trim();
 
+									// If not provided, give feedback
 									if (target.isEmpty())
 									{
 										displayMessage("""
@@ -779,6 +817,7 @@ public class GameEngine
 											displayMessage("\nYou cannot use " + objectToUse.getName().toUpperCase() + " on " + usageTarget.getName() + ".\n");
 										}
 
+										// If the Player successfully used the item but it wasn't Reusable, remove from inventory
 										if (Boolean.TRUE.equals(usageSuccessful))
 										{
 											if (!(objectToUse instanceof Reusable))
@@ -787,6 +826,8 @@ public class GameEngine
 											}
 										}
 									}
+									
+									// If the object doesn't exist in the Room or their inventory
 									else
 									{
 										displayMessage("""
@@ -795,6 +836,8 @@ public class GameEngine
 												""");
 									}
 								}
+								
+								// If the object isn't Usable
 								else
 								{
 									displayMessage("""
@@ -805,7 +848,7 @@ public class GameEngine
 							}
 							else
 							{
-								// If not, tell the player they don't have that item
+								// Tell the player they don't have that item
 								displayMessage("""
 
 										You do not have that item to use.
@@ -839,6 +882,7 @@ public class GameEngine
 		catch (Exception ex)
 		{
 			displayMessage(ex.toString());
+			log.error(ex.getMessage());
 		}
 		finally 
 		{

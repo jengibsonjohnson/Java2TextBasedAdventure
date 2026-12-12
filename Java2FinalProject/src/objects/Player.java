@@ -1,9 +1,5 @@
 package objects;
-import game.*;
 import rooms.*;
-import interfaces.*;
-import enums.*;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -22,24 +18,33 @@ public class Player
 	 * Variables
 	 * 3.3 Use of a TreeSet or TreeMap
 	 */
-	private Room currentRoom;
-	private Inventory inventory;
-	private TreeSet<String> visitedRooms;
-	private TreeMap<String, Integer> roomVisitCount;
-	private Boolean hasReadNellsBook;
-	private Boolean hasStartedFire;
-	private Boolean hasCreatedTonic;
-	private Boolean hasFoundKey;
-	private Boolean isGameOver;
+	private Room currentRoom;							// Player's current Room
+	private Inventory inventory;						// Player's inventory
+	private TreeSet<String> visitedRooms;				// List of Player's visited Rooms
+	private TreeMap<String, Integer> roomVisitCount;	// List of Player's visited Rooms count
+	private Boolean hasReadNellsBook;					// Flag for reading Nell's BOOK
+	private Boolean hasStartedFire;						// Flag for starting fire in HEARTH
+	private Boolean hasCreatedTonic;					// Flag for creating TONIC
+	private Boolean hasFoundKey;						// Flag for finding the KE
+	private Boolean isGameOver;							// Flag for if Player has reached end game
 
 	/**
 	 * Default constructor for the Player object
 	 * Supplier was implemented here to handle generating a random amount of KINDLING the Player
 	 * starts the game with.
+	 * 
 	 * @param startingRoom	the room the Player starts in
 	 */
 	public Player(Room startingRoom)
 	{		
+		// Prevent the Player from starting in a NULL room
+		// If room passed in is null, throw exception
+		if (startingRoom == null)
+		{
+			throw new IllegalArgumentException("Starting room cannot be null!");
+		}
+		
+		// Set starting room for Player
 		this.currentRoom = startingRoom;
 
 		// Start Tree Set for player's visited room history
@@ -84,11 +89,18 @@ public class Player
 	}
 
 	/**
-	 * Set the current room/location
+	 * Set the current room/location, the room cannot be null
+	 * 
 	 * @param newRoom	the Room they are going to
 	 */
 	public void setCurrentRoom(Room newRoom)
 	{
+		// If room passed in is null, throw exception
+		if (newRoom == null)
+		{
+			throw new IllegalArgumentException("New room cannot be null!");
+		}
+		
 		this.currentRoom = newRoom;
 	}
 
@@ -96,10 +108,17 @@ public class Player
 	 * Add to the list of Player's visited Rooms. As visitedRoom is a TreeSet, a room will only be added once
 	 * no matter how many times a Player visits that room. The roomVisitCount is a TreeMap, so this will store
 	 * the roomName as the key and the number of visits as the value and will increment when the Player returns.
-	 * @param room
+	 * 
+	 * @param room			the Room the Player has visit
 	 */
 	public void visitRoom(Room room)
 	{
+		// Verify the room has been passed in
+		if (room == null)
+		{
+			return;
+		}
+		
 		String roomName = room.getRoomName();
 
 		// Add the visited room to the TreeSet
@@ -126,6 +145,7 @@ public class Player
 
 	/**
 	 * Get the current inventory for the Player
+	 * 
 	 * @return	the Inventory List
 	 */
 	public List<InteractableObject> getInventory()
@@ -134,7 +154,7 @@ public class Player
 	}
 
 	/**
-	 * Display the inventory
+	 * Display the inventory to the Player
 	 * 2.1 Use of lambda expressions in at least five scenarios (#3)
 	 * 3.4 Use of the Comparator or Comparable interface
 	 * 3.5 Valid example of a foreach statement
@@ -181,8 +201,9 @@ public class Player
 
 	/**
 	 * Check to see if Player has an object
+	 * 
 	 * @param name		object to search for
-	 * @return			bool for if they have that object
+	 * @return			true if they have that object, otherwise false
 	 */
 	public Boolean hasItem(String name) 
 	{
@@ -192,6 +213,7 @@ public class Player
 	/**
 	 * Predicate used to determine if the Player has read Nell's book. This condition is used by 
 	 * the game to determine if certain actions can occur
+	 * 
 	 * @return		true if the requirement has been met, otherwise false
 	 */
 	public Boolean hasReadNellsBookPredicate()
@@ -203,6 +225,7 @@ public class Player
 	
 	/**
 	 * Gets if the Player has read Nell's book
+	 * 
 	 * @return		true if the book has been read, otherwise false
 	 */
 	public Boolean getHasReadNellsBook()
@@ -212,7 +235,8 @@ public class Player
 	
 	/**
 	 * Set if the Player has read Nell's book
-	 * @param value
+	 * 
+	 * @param value		true if the book has been read, otherwise false
 	 */
 	public void setHasReadNellsBook(Boolean value)
 	{
@@ -221,6 +245,7 @@ public class Player
 
 	/**
 	 * Gets if the Player has started the fire
+	 * 
 	 * @return		true if they have created, otherwise false
 	 */
 	public Boolean getHasStartedFire()
@@ -230,7 +255,8 @@ public class Player
 	
 	/**
 	 * Sets if the Player has started the fire (or if it was always burning since the world's been turning)
-	 * @param value
+	 * 
+	 * @param value			true if the Player has started the fire, otherwise false
 	 */
 	public void setHasStartedFire(Boolean value)
 	{
@@ -239,6 +265,7 @@ public class Player
 	
 	/**
 	 * Get if the Player has created the Tonic
+	 * 
 	 * @return 		true if they have created, otherwise false
 	 */
 	public Boolean getHasCreatedTonic()
@@ -248,7 +275,8 @@ public class Player
 	
 	/**
 	 * Set that the Player has created the Tonic
-	 * @param value
+	 * 
+	 * @param value			true if Player has created Tonic, otherwise false
 	 */
 	public void setHasCreatedTonic(Boolean value)
 	{
@@ -257,6 +285,7 @@ public class Player
 	
 	/**
 	 * Get if the Player has found the key to Nell's Door
+	 * 
 	 * @return 		true if they have found, otherwise false
 	 */
 	public Boolean getHasFoundKey()
@@ -266,7 +295,8 @@ public class Player
 	
 	/**
 	 * Set that the Player has found the key to Nell's Door
-	 * @param value
+	 * 
+	 * @param value			true if the Player has found the Key, otherwise false
 	 */
 	public void setHasFoundKey(Boolean value)
 	{
@@ -275,7 +305,8 @@ public class Player
 	
 	/**
 	 * Get if the Player has ended the game
-	 * @return 		true if they have created, otherwise false
+	 * 
+	 * @return 		true if they have, otherwise false
 	 */
 	public Boolean getIsGameOver()
 	{
@@ -284,7 +315,8 @@ public class Player
 	
 	/**
 	 * Set that the Player has ended the game
-	 * @param value
+	 * 
+	 * @param value			true if the Player is in end game, otherwise false
 	 */
 	public void setIsGameOver(Boolean value)
 	{
@@ -293,11 +325,17 @@ public class Player
 	
 	/**
 	 * Search the inventory for an item by name
+	 * 
 	 * @param name		object to search for
-	 * @return			InteractableObject 
+	 * @return			matching InteractableObject (or null)
 	 */
 	public InteractableObject searchInventory(String name)
 	{
+		if (name == null)
+		{
+			return null;
+		}
+		
 		return inventory.searchInventory(name);
 	}
 

@@ -4,7 +4,7 @@ import rooms.*;
 import interfaces.*;
 
 /**
- * Class for the Kindling InteractableObject
+ * Class for the Kindling InteractableObject. This object can be used to start a fire in the Hearth.
  */
 public class Kindling extends InteractableObject implements Takeable, Droppable, Usable
 {
@@ -25,20 +25,19 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 * (Override) Use the item
 	 * 1.4 Use of overridden methods and/or constructors
 	 * 1.9 Proper use of @Override notation
+	 * 
+	 * @param player			the Player
+	 * @param currentRoom		the Player's current Room
+	 * @param targetItem		the object the player is trying to use the kindling on
+	 * @return 					true if usage was successful, otherwise false
 	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem)
 	{
 		resultMessage = null;
 		
-		// Check if target item is null
-		if (targetItem == null)
-		{
-			return false;
-		}
-
-		// Check if currentRoom is null
-		if (currentRoom == null)
+		// Check if any of the parameters are null
+		if (targetItem == null || currentRoom == null || player == null)
 		{
 			return false;
 		}
@@ -115,7 +114,6 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 		}
 	}
 
-
 	/**
 	 * Take the object and put in inventory
 	 */
@@ -135,7 +133,9 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	}
 
 	/**
-	 * Message presented to player when attempting to use object
+	 * Message presented to Player when attempting to use object
+	 * 
+	 * @return		the message to display to the Player
 	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 

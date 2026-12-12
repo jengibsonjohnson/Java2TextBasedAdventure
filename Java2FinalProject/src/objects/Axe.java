@@ -57,6 +57,12 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	{
 		resultMessage = null;
 		
+		// Check if any of the parameters are null
+		if (player == null || currentRoom == null || targetItem == null)
+		{
+			return false;
+		}
+		
 		if (targetItem instanceof Breakable b)
 		{
 			// Break the item, use the object's break message for display

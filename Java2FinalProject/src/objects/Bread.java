@@ -1,13 +1,8 @@
 package objects;
 
-import game.*;
-import rooms.*;
 import interfaces.*;
-
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
-
-import enums.*;
 
 /**
  * Class for Bread InteractableObject 
@@ -34,19 +29,26 @@ public class Bread extends InteractableObject implements Edible
 		Supplier<Integer> randomSlices = () -> (int)(Math.random() * 4) + 3;
 
 		slices = randomSlices.get();
-		isEaten = false;
+		setIsEaten(false);
 	}
 
 	/**
-	 * Consumes on slice of Bread and displays the updated slice count to the Player. Once all
+	 * Consumes one slice of Bread and displays the updated slice count to the Player. Once all
 	 * slices are consumed, the Bread can no longer be eaten
 	 */
 	@Override
 	public void eat() 
 	{
+		if (getIsEaten())
+		{
+			System.out.println(getAllEatenMessage());
+			return;
+		}
+
 		if (slices == 0)
 		{
-			System.out.println("\nThere is no more bread to eat.\n");
+			setIsEaten(true);
+			System.out.println(getAllEatenMessage());
 			return;
 		}
 
@@ -73,6 +75,17 @@ public class Bread extends InteractableObject implements Edible
 	}
 
 	/**
+	 * Indicates all the slices of the bread have been consumed
+	 * 
+	 * @param		true if there are no slices remaining, otherwise false
+	 */
+	@Override
+	public void setIsEaten(Boolean value) 
+	{
+		this.isEaten = value;
+	}
+
+	/**
 	 * Gets the message displayed when the Player eats a slice of bread
 	 * 
 	 * @return 		the message to display
@@ -82,8 +95,22 @@ public class Bread extends InteractableObject implements Edible
 	{
 		return """
 
-				You eat a slice of bread. It is plain, hearty, and filling, though it offers no 
+				You eat a slice of bread. It is plain, hearty, and filling, but it offers no 
 				restorative effects.
+				""";
+	}
+
+	/** 
+	 * Message presented to player when the item is no longer available to eat
+	 * 
+	 * @return		the message to present to the Player
+	 */
+	@Override
+	public String getAllEatenMessage() 
+	{
+		return """
+
+				There is no more bread to eat.
 				""";
 	}
 }

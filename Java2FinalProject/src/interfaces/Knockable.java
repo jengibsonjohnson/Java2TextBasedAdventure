@@ -3,7 +3,7 @@ package interfaces;
 import objects.*;
 
 /**
- * Knockable Interface, indicates that an object can be knocked 
+ * Knockable Interface, indicates that an object can be knocked on
  */
 public interface Knockable 
 {
@@ -15,7 +15,7 @@ public interface Knockable
 	public void knock(Player player);
 	
 	/**
-	 * Returning the message at the time the Player knocks
+	 * The message displayed at the time the Player knocks
 	 * 
 	 * @return		the message to display to the Player
 	 */

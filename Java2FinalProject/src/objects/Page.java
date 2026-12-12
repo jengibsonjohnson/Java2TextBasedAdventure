@@ -5,7 +5,7 @@ import interfaces.Legible;
 import interfaces.Takeable;
 
 /**
- * Class for the Page found in Nell's Room. It can be added to inventory and dropped.
+ * Class for the Page found in Nell's Room. It can be read, added to inventory, and dropped.
  */
 public class Page extends InteractableObject implements Takeable, Droppable, Legible
 {
@@ -57,10 +57,18 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 
 	/**
 	 * Display the page contents to the Player
+	 * 
+	 * @param player 		the current Player
 	 */
 	@Override
 	public void read(Player player) 
 	{
+		// Verify a player has been passed in
+		if (player == null)
+		{
+			return;
+		}
+		
 		System.out.println(text);
 		setHasBeenRead(true);
 	}
@@ -73,7 +81,7 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 	@Override
 	public Boolean getHasBeenRead() 
 	{
-		return null;
+		return hasBeenRead;
 	}
 
 	/**

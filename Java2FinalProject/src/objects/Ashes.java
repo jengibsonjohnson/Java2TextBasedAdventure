@@ -37,6 +37,12 @@ public class Ashes extends Ingredient
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
 	{
 		resultMessage = null;
+		
+		// Check if any of the parameters are null
+		if (player == null || currentRoom == null || targetItem == null)
+		{
+			return false;
+		}
 
 		if (currentRoom instanceof Kitchen k)
 		{

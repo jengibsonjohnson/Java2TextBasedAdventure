@@ -2,10 +2,6 @@
  * 1.2. Polymorphic class structure with use of parent classes and interfaces
  */
 package interfaces;
-
-import enums.*;
-import game.*;
-import rooms.*;
 import objects.*;
 
 /**
@@ -21,7 +17,7 @@ public interface Lockable
 	/** 
 	 * Check the current locked state of the object 
 	 * 
-	 * @return		true if the object is currently locked
+	 * @return		true if the object is currently locked, otherwise false
 	 */
 	public Boolean getIsLocked();
 

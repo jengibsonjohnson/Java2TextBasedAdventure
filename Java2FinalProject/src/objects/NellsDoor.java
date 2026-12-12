@@ -5,11 +5,10 @@ import game.*;
 import rooms.*;
 
 /**
- * Class for Nell's Door, which is an InteractableObject
+ * Class for Nell's Door, which is an InteractableObject. The Player can unlock (via Key) or break down the door with the Axe
  */
 public class NellsDoor extends InteractableObject implements Lockable, Openable, Knockable, Breakable
 {
-	/* Variables */
 	private String resultMessage = null;
 	private String knockMessage = null;
 	private String breakMessage = null;
@@ -19,7 +18,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	private String keyName = "KEY";
 
 	/**
-	 * Default constructor for Nell's Door, default is that is it locked and closed
+	 * Default constructor for Nell's Door, default is that is it locked, closed, and unbroken
 	 */
 	public NellsDoor() 
 	{
@@ -99,8 +98,14 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	@Override
 	public void open(Room currentRoom, Player player) 
 	{
+		// verify we have the current Room and player objects before continuing
+		if (currentRoom == null || player == null)
+		{
+			return;
+		}
+		
 		// Check to see if the door is locked
-		if (getIsLocked())
+		if (Boolean.TRUE.equals(getIsLocked()))
 		{
 			resultMessage = getLockedMessage();
 			return;
@@ -183,7 +188,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	 */
 	public String getGameOverMessage()
 	{
-		if (getIsBroken())
+		if (Boolean.TRUE.equals(getIsBroken()))
 		{
 			resultMessage = """
 
@@ -286,7 +291,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	}
 
 	/**
-	 * Game Action when the Player knocks on Nell's Door
+	 * Game action when the Player knocks on Nell's Door
 	 * 
 	 * @param player		the current Player
 	 */
@@ -294,6 +299,12 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	public void knock(Player player)
 	{
 		knockMessage = null;
+		
+		// Verify we have the player object
+		if (player == null)
+		{
+			return;
+		}
 
 		// Check to see if Player has Nell's book using generic ItemFinder class
 		ItemFinder<NellsBook> bookFinder = new ItemFinder<>(NellsBook.class);
@@ -438,10 +449,18 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 	/**
 	 * Break the item and set the break message for the Player
+	 * 
+	 * @param player		the current Player
 	 */
 	@Override
 	public void breakItem(Player player) 
 	{
+		// Ensure we have a player object before continuing
+		if (player == null)
+		{
+			return;
+		}
+		
 		System.out.print("""
 
 				You repeatedly strike the door with the AXE until the weakened wood gives way. NELL'S 
