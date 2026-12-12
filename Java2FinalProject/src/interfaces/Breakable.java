@@ -8,9 +8,9 @@ import objects.*;
  */
 public interface Breakable 
 {
-	public void breakItem();
+	public void breakItem(Player player);
 	
-	public String breakMessage();
+	public String getBreakMessage();
 	
 	public void setIsBroken(Boolean value);
 	

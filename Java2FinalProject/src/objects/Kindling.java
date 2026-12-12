@@ -59,6 +59,11 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 							FIREWOOD to feed it.		
 							""";
 					h.setFireLit(true);
+					h.setDescription("""
+							
+							A small flame crackles among the KINDLING, casting a faint glow across the 
+							stone HEARTH. You wonder if there is any FIREWOOD to feed it.
+							""");
 					return true;
 				}
 				// If KINDLING hasn't been used but FIREWOOD has been added already
@@ -72,6 +77,11 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 							""";
 					h.setFireLit(true);
 					h.setAshesCreated(true);
+					h.setDescription("""
+							
+							The fire has burned low, leaving a bed of gray ASHES streaked with faint 
+							orange embers that still radiate heat.
+							""");
 					player.setHasStartedFire(true);
 					
 					// Create ashes and add them to the room
@@ -83,9 +93,14 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 				{
 					resultMessage = """
 							
-							The fire is already lit in the hearth. Without more fuel, it will surely burn out
+							The fire is already lit in the HEARTH. Without more fuel, it will surely burn out
 							in a few minutes. You wonder if you can find some FIREWOOD to feed it.		
 							""";
+					h.setDescription("""
+							
+							The HEARTH burns steadily, but its flames will surely go out unless FIREWOOD is
+							added soon.
+							""");
 					return false;
 				}
 			}

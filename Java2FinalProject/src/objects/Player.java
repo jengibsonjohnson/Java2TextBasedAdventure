@@ -30,7 +30,7 @@ public class Player
 	private Boolean hasStartedFire;
 	private Boolean hasCreatedTonic;
 	private Boolean hasFoundKey;
-	private Boolean gameOver;
+	private Boolean isGameOver;
 
 	/**
 	 * Default constructor for the Player object
@@ -71,7 +71,7 @@ public class Player
 		this.hasStartedFire = false;
 		this.hasCreatedTonic = false;
 		this.hasFoundKey = false;
-		this.gameOver = false;
+		this.isGameOver = false;
 	}
 
 	/**
@@ -277,18 +277,18 @@ public class Player
 	 * Get if the Player has ended the game
 	 * @return 		true if they have created, otherwise false
 	 */
-	public Boolean getGameOver()
+	public Boolean getIsGameOver()
 	{
-		return gameOver;
+		return isGameOver;
 	}
 	
 	/**
 	 * Set that the Player has ended the game
 	 * @param value
 	 */
-	public void setGameOver(Boolean value)
+	public void setIsGameOver(Boolean value)
 	{
-		this.gameOver = value;
+		this.isGameOver = value;
 	}
 	
 	/**

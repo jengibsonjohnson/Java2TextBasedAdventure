@@ -3,8 +3,14 @@ package objects;
 import interfaces.Droppable;
 import interfaces.Takeable;
 
+/**
+ * Daisy InteractableObject
+ */
 public class Daisy extends InteractableObject implements Takeable, Droppable
 {
+	/**
+	 * Default constructor
+	 */
 	public Daisy() 
 	{
 		super("DAISY","""
@@ -14,12 +20,18 @@ public class Daisy extends InteractableObject implements Takeable, Droppable
 				""");
 	}
 
+	/**
+	 * Special action when the item is dropped
+	 */
 	@Override
 	public void drop() 
 	{
 		// No special actions
 	}
 
+	/**
+	 * Special action when the item is picked up
+	 */
 	@Override
 	public void take() 
 	{

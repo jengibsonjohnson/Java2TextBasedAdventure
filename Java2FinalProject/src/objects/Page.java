@@ -59,7 +59,7 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 	 * Display the page contents to the Player
 	 */
 	@Override
-	public void read() 
+	public void read(Player player) 
 	{
 		System.out.println(text);
 		setHasBeenRead(true);

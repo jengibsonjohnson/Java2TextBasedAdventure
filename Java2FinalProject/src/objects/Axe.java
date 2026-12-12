@@ -60,8 +60,8 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 		if (targetItem instanceof Breakable b)
 		{
 			// Break the item, use the object's break message for display
-			b.breakItem();
-			resultMessage = b.breakMessage();
+			b.breakItem(player);
+			resultMessage = b.getBreakMessage();
 			
 			// Remove the item from either the Player or the Current Room Inventory
 			player.removeItem(targetItem);
@@ -70,7 +70,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 			return true;
 		}
 		
-		resultMessage = "\nUsing the AXE on " + targetItem.getName() + " has no effect.\n";
+		resultMessage = "\nUsing the AXE on " + targetItem.getName().toUpperCase() + " has no effect.\n";
 		
 		return false;
 	}

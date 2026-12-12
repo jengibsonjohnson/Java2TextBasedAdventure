@@ -32,9 +32,13 @@ public class CookingPot extends InteractableObject
 	/**
 	 * Add an ingredient to the pot
 	 * 2.1 Use of lambda expressions in at least five scenarios (#5)
-	 * @param ingredient
+	 * 
+	 * @param ingredient	the ingredient the Player is trying to add
+	 * @param currentRoom	the Player's current room
+	 * @param player		the current Player
+	 * @return 				true if the ingredient was added, otherwise false
 	 */
-	public boolean addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
+	public Boolean addIngredient(Ingredient ingredient, Room currentRoom, Player player) 
 	{
 		resultMessage = null;
 
@@ -45,7 +49,7 @@ public class CookingPot extends InteractableObject
 
 					You hesitate. Without any heat, the ingredients will never combine properly.
 					""";
-			
+
 			return false;
 		}
 
@@ -57,7 +61,7 @@ public class CookingPot extends InteractableObject
 					You hesitate. Throwing ingredients together at random seems unwise without knowing
 					the proper recipe. Maybe there is a BOOK that can tell you the proper method.
 					""";
-			
+
 			return false;
 		}
 
@@ -74,7 +78,7 @@ public class CookingPot extends InteractableObject
 
 					That ingredient is already in the COOKING POT.
 					""";
-			
+
 			return false;
 		}
 
@@ -98,7 +102,7 @@ public class CookingPot extends InteractableObject
 				k.addItem(new Tonic());
 			}
 		}
-		
+
 		// If the Player has added them in the intended order, check for Lily & Rose
 		else if (cookingPotHasIngredient("ROSE") && cookingPotHasIngredient("LILY"))
 		{
@@ -118,37 +122,38 @@ public class CookingPot extends InteractableObject
 			// Update the result message based on what the Player added to the pot
 			switch (addedName)
 			{
-				case "ROSE" -> resultMessage = """
+			case "ROSE" -> resultMessage = """
 
-						The velvety red petals of the ROSE sink into the mixture with a soft hiss.
-						""";
-				case "LILY" -> resultMessage = """
+					The velvety red petals of the ROSE sink into the mixture with a soft hiss.
+					""";
+			case "LILY" -> resultMessage = """
 
-						The thin white petals of the LILY sink into the mixture with a soft hiss.
-						""";
-				case "ASHES" -> resultMessage = """
+					The thin white petals of the LILY sink into the mixture with a soft hiss.
+					""";
+			case "ASHES" -> resultMessage = """
 
-						The pinch of ASHES settles into the pot, clouding the murky liquid.
-						""";
-				default -> resultMessage = """
+					The pinch of ASHES settles into the pot, clouding the murky liquid.
+					""";
+			default -> resultMessage = """
 
-						You add the %s to the COOKING POT.
-						""".formatted(ingredient.getName());
+					You add the %s to the COOKING POT.
+					""".formatted(ingredient.getName());
 			}
 		}
 
 		// Sync the cooking pot's examine description to its current state
 		updateDescription();
-		
+
 		return true;
 	}
 
 	/**
 	 * Check for whether an ingredient with the same name has already been added
+	 * 
 	 * @param name		the name of the ingredient to check for
 	 * @return			true if matching ingredient is found, otherwise false
 	 */
-	private boolean cookingPotHasIngredient(String name)
+	private Boolean cookingPotHasIngredient(String name)
 	{
 		return getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
 	}
@@ -185,7 +190,8 @@ public class CookingPot extends InteractableObject
 
 	/**
 	 * Get the ingredients already added to the pot
-	 * @return
+	 * 
+	 * @return		the array list of ingredients
 	 */
 	public ArrayList<Ingredient> getIngredients()
 	{
@@ -194,8 +200,9 @@ public class CookingPot extends InteractableObject
 
 	/**
 	 * Check for whether the cooking pot has all the ingredients
-	 * @param pot
-	 * @return
+	 * 
+	 * @param pot	the CookingPot object
+	 * @return		true if the CookingPot has all required ingredients, otherwise false
 	 */
 	public static Boolean hasAllIngredients(CookingPot pot)
 	{
@@ -204,17 +211,17 @@ public class CookingPot extends InteractableObject
 			return false;
 		}
 
-		boolean hasRose = pot.getIngredients().stream()
+		Boolean hasRose = pot.getIngredients().stream()
 				.anyMatch(item -> 
 				item != null &&
 				item.getName() != null &&
 				item.getName().equalsIgnoreCase("ROSE"));
-		boolean hasLily = pot.getIngredients().stream()
+		Boolean hasLily = pot.getIngredients().stream()
 				.anyMatch(item -> 
 				item != null &&
 				item.getName() != null &&	
 				item.getName().equalsIgnoreCase("LILY"));
-		boolean hasAshes = pot.getIngredients().stream()
+		Boolean hasAshes = pot.getIngredients().stream()
 				.anyMatch(item -> 
 				item != null &&
 				item.getName() != null &&	
@@ -230,12 +237,10 @@ public class CookingPot extends InteractableObject
 		}
 
 	}
-	
-	
 
 	/**
 	 * Check that the mixture is brewed/done
-	 * @return
+	 * @return		true if the mixture is brewed (final phase)
 	 */
 	public Boolean getIsBrewed()
 	{
@@ -244,7 +249,8 @@ public class CookingPot extends InteractableObject
 
 	/**
 	 * Check that the mixture is boiling
-	 * @return
+	 * 
+	 * @return		true if the mixture is boiling
 	 */
 	public Boolean getIsBoiling()
 	{
@@ -253,7 +259,8 @@ public class CookingPot extends InteractableObject
 
 	/**
 	 * Get the result message
-	 * @return
+	 * 
+	 * @return		the message to display to the Player
 	 */
 	public String getResultMessage()
 	{

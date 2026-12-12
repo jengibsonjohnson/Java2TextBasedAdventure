@@ -53,6 +53,9 @@ public class Ashes extends Ingredient
 
 	/**
 	 * Get the result of the most recent use action
+	 * 
+	 * @param playerCurrentRoom			the Player's current room
+	 * @return							the result message to display
 	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 

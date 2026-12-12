@@ -15,15 +15,15 @@ public class Kitchen extends Room
 		super("Kitchen", """
 				
 				You enter the Kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
-				central TABLE, a cold stone HEARTH, and a vase of FLOWERS visible at a glance. The
-				Common Room is to the WEST and your room is to the SOUTH.
+				central TABLE, a stone HEARTH, and a vase of FLOWERS visible at a glance. The Common
+				Room is to the WEST and your room is to the SOUTH.
 				""",
 				"""
 				The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
 				surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
 				beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
-				space. To one side, a stone HEARTH is unlit and swept clean. The HEARTH supports a 
-				blackened COOKING POT, while a set of FIRE TOOLS hangs within easy reach.
+				space. To one side, a stone HEARTH supports a blackened COOKING POT, while a set of
+				fire tools hangs within easy reach.
 				
 				The Common Room is to the WEST and your room is to the SOUTH.
 				""");
@@ -55,7 +55,6 @@ public class Kitchen extends Room
 		InteractableObject hearth = new Hearth();
 		InteractableObject flowers = new Flowers(this);	
 		CookingPot cookingPot = new CookingPot();	
-		InteractableObject firetools = new FireTools(this);
 				
 		super.addItem(table);
 		super.addItem(chairs);
@@ -65,7 +64,6 @@ public class Kitchen extends Room
 		super.addItem(hearth);
 		super.addItem(flowers);
 		super.addItem(cookingPot);
-		super.addItem(firetools);
 	}
 	
 	/**

@@ -17,7 +17,7 @@ public class Courtyard extends Room
 		super("Courtyard", """
 				
 				You feel the air change and the temperature drop significantly as you step out into 
-				the courtyard. You feel a early winter storm coming soon. Barely visible snowflakes
+				the Courtyard. You feel a early winter storm coming soon. Barely visible snowflakes
 				swirl in the breeze.  
 				""",
 				"""
@@ -31,12 +31,10 @@ public class Courtyard extends Room
 
 		Axe axe = new Axe();
 		Firewood firewood = new Firewood();
-		Kindling kindling = new Kindling();
 		
 		super.addItem(axe);
 		super.addItem(firewood);
 		super.addItem(frontDoor);
-		super.addItem(kindling);
 	}
 
 	/**

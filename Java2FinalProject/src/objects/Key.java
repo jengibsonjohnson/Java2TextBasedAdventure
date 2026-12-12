@@ -78,5 +78,4 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	{
 		// No special action
 	}
-
 }

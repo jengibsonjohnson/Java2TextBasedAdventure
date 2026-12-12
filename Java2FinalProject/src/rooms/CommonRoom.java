@@ -28,7 +28,7 @@ public class CommonRoom extends Room
 				smoothed the arms of the sturdy CHAIR and left the BENCH polished in places. A faint 
 				scent of herbs and freshly baked bread drifts in from the Kitchen to the EAST of you. 
 				Nell's room is to the NORTH, the pantry to the SOUTH, and a heavy wooden FRONT DOOR to 
-				the WEST opens out to a courtyard.
+				the WEST opens out to a Courtyard.
 				""");
 
 		InteractableObject chair = new InteractableObject("CHAIR","""

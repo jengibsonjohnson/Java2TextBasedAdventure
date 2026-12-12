@@ -13,7 +13,7 @@ public interface Legible
 	/** 
 	 * Reads the objects and marks as read 
 	 */
-	public void read();
+	public void read(Player player);
 	
 	/**
 	 * Checks whether the object has been read 

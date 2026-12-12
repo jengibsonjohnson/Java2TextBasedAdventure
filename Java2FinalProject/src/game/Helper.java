@@ -35,7 +35,7 @@ public final class Helper
 				\tGO NORTH
 				\tTAKE KEY
 				\tREAD LETTER
-				\tOPEN DOOR
+				\tUSE AXE
 				
 				Available commands
 				---------------------
@@ -50,7 +50,7 @@ public final class Helper
 				OPEN\t\t- Open an object
 				READ\t\t- Read an object
 				TAKE\t\t- Add an item to your inventory
-				USE\t\t- Use an item
+				USE\t\t- Use an item (will ask for target)
 
 				Single-word commands
 				---------------------

@@ -68,10 +68,11 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	 *  Reads the objects and marks as read 
 	 */
 	@Override
-	public void read()
+	public void read(Player player)
 	{
 		System.out.println(recipePage.getText());
 		setHasBeenRead(true);
+		player.setHasReadNellsBook(true);
 	}
 
 	/**

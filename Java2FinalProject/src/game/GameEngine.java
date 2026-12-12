@@ -33,6 +33,7 @@ public class GameEngine
 
 	/**
 	 * Initialize the Game data
+	 * 
 	 * @return		gameData
 	 */
 	private static GameData initializeGame()
@@ -114,6 +115,11 @@ public class GameEngine
 		return gameData;
 	}
 
+	/**
+	 * The Title Screen for the game
+	 * 
+	 * @return		the title screen to display
+	 */
 	private static String displayTitlescreen() 
 	{
 		return """
@@ -124,7 +130,7 @@ public class GameEngine
 				\t\t\t\tA Text-Based Adventure
 
 				\t\t\t\tby: Jen Gibson-Johnson
-				
+
 				\t\t=======================================================
 				""";
 	}
@@ -139,13 +145,18 @@ public class GameEngine
 
 		// Reinitialize Game and Player
 		gameData = initializeGame();
-		player = gameData.getPlayer();
-		helper = gameData.getHelper();
+		
+		if (gameData != null)
+		{
+			player = gameData.getPlayer();
+			helper = gameData.getHelper();			
+		}
 	}
 
 	/**
 	 * Consumer was implemented here to handle displaying messages to the Player. The Consumer accepts 
 	 * a String and outputs it to the console. This helper method is called game whenever Player feedback needs to display
+	 * 
 	 * @param message
 	 */
 	public static void displayMessage(String message)
@@ -159,6 +170,7 @@ public class GameEngine
 	 * Test method to display all rooms in descending alphabetical order. Uses the Room’s compareTo()
 	 * method from the Comparable interface and allows the list to be sorted in another order (in
 	 * this case, it is reverse-alphabetical
+	 * 
 	 * @param rooms		List of rooms
 	 */
 	public static void displayAllRooms(List<Room> rooms)
@@ -172,20 +184,21 @@ public class GameEngine
 
 	/**
 	 * Main method which controls the overall gameplay
+	 * 
 	 * @param args
 	 */
 	public static void main(String[] args) 
 	{
 		try 
 		{
-			Boolean isPlaying = true;
+			boolean isPlaying = true;
 
 			// Initialize the game
-			GameData gameData = initializeGame();
+			gameData = initializeGame();
 			player = gameData.getPlayer();
 			helper = gameData.getHelper();
 
-			while (isPlaying == true)
+			while (isPlaying == true && !Boolean.TRUE.equals(player.getIsGameOver()) && player != null)
 			{
 				/**
 				 * 8-10.1 Demonstration of reading/writing data from the console
@@ -226,7 +239,10 @@ public class GameEngine
 					// try to find the verb in the list of acceptable actions in the enumeration
 					try 
 					{
-						// Convert the parsed verb into an Action enum
+						// Set the Player's current Room
+						Room currentRoom = player.getCurrentRoom();
+						
+						// Convert the parsed verb into an Action enumeration
 						Action action = commandParser.apply(verb);
 
 						switch (action) 
@@ -251,7 +267,8 @@ public class GameEngine
 
 									You have quit the game.
 									""");
-							log.info("Game Quit");
+
+							log.info("Player quit game.");
 							isPlaying = false;
 
 							break;
@@ -274,13 +291,13 @@ public class GameEngine
 							// If not found, check the room's inventory
 							if (objectToClose == null) 
 							{
-								objectToClose = player.getCurrentRoom().searchInventory(noun);
+								objectToClose = currentRoom.searchInventory(noun);
 							}
 
 							// Close if found
 							if (objectToClose != null && objectToClose instanceof Openable o) 
 							{
-								o.close(player.getCurrentRoom());
+								o.close(currentRoom);
 								displayMessage(o.getOpenMessage());
 							} 
 							else 
@@ -301,18 +318,21 @@ public class GameEngine
 
 							if (itemToDrink == null)
 							{
-								itemToDrink = player.getCurrentRoom().searchInventory(noun);
+								itemToDrink = currentRoom.searchInventory(noun);
 							}
 
-							// Close if found
+							// Drink if found
 							if (itemToDrink != null && itemToDrink instanceof Drinkable d) 
 							{
-								Boolean drank = d.getDrinkEffect(player, player.getCurrentRoom());
+								Boolean drank = d.getDrinkEffect(player, currentRoom);
 
 								// If the Player drinks the tonic, start the game over
-								if (drank && itemToDrink instanceof Tonic)
+								if (Boolean.TRUE.equals(drank))
 								{
-									resetGame();
+									if (itemToDrink instanceof Tonic)
+									{
+										resetGame();
+									}
 								}
 							}
 							else 
@@ -337,7 +357,7 @@ public class GameEngine
 								player.removeItem(objectToDrop);
 
 								// Add it to room inventory
-								player.getCurrentRoom().addItem(objectToDrop);
+								currentRoom.addItem(objectToDrop);
 
 								/**
 								 * Tell the user it was dropped from their inventory
@@ -345,7 +365,7 @@ public class GameEngine
 								 */
 								d.drop();
 								displayMessage(d.getDropMessage(objectToDrop));
-								log.info("Player dropped up " + objectToDrop.getName());
+								log.info("Player dropped " + objectToDrop.getName());
 							}
 
 							else
@@ -369,7 +389,7 @@ public class GameEngine
 							// If not found, check the room's inventory
 							if (objectToEat == null) 
 							{
-								objectToEat = player.getCurrentRoom().searchInventory(noun);
+								objectToEat = currentRoom.searchInventory(noun);
 							}
 
 							// If found check if edible, otherwise give feedback
@@ -393,7 +413,7 @@ public class GameEngine
 							// Check if the player wants to examine the current room
 							if (noun == null || noun.isEmpty() || noun.equalsIgnoreCase("room"))
 							{
-								player.getCurrentRoom().examine();
+								currentRoom.examine();
 							}
 
 							else 
@@ -406,7 +426,7 @@ public class GameEngine
 								// If not found, check the room's inventory
 								if (objectToExamine == null) 
 								{
-									objectToExamine = player.getCurrentRoom().searchInventory(noun);
+									objectToExamine = currentRoom.searchInventory(noun);
 								}
 
 								// Examine if found, otherwise give feedback
@@ -435,20 +455,21 @@ public class GameEngine
 								if (direction != null)
 								{
 									// check if the direction the player chose has an exit
-									Room newRoom = player.getCurrentRoom().getExit(noun);
+									Room newRoom = currentRoom.getExit(noun);
 
 									// check if the Player is trying to get to Nell's Room when the door is locked
-									if (player.getCurrentRoom() instanceof NellsRoom && direction == Direction.EAST)
+									if (currentRoom instanceof NellsRoom && direction == Direction.EAST)
 									{
-										NellsDoor door = (NellsDoor) player.getCurrentRoom().searchInventory("NELL'S DOOR");
+										ItemFinder<NellsDoor> doorFinder = new ItemFinder<>(NellsDoor.class);
+										NellsDoor door = doorFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
 
-										if (door != null && door.getIsLocked())
+										if (door != null && Boolean.TRUE.equals(door.getIsLocked()))
 										{
 											displayMessage(door.getLockedMessage());
 											break;
 										}
 
-										if (door != null && !door.getIsOpen())
+										if (door != null && !Boolean.TRUE.equals(door.getIsOpen()))
 										{
 											displayMessage("""
 
@@ -518,13 +539,13 @@ public class GameEngine
 							}
 
 							// First try exactly what the Player typed
-							knockTarget = player.getCurrentRoom().searchInventory(noun);
+							knockTarget = currentRoom.searchInventory(noun);
 
 							// If not found and they typed "ON X", remove the ON and try again
 							if (knockTarget == null && noun.startsWith("ON "))
 							{
 								noun = noun.substring(3).trim();
-								knockTarget = player.getCurrentRoom().searchInventory(noun);
+								knockTarget = currentRoom.searchInventory(noun);
 							}
 
 							if (knockTarget instanceof Knockable k)
@@ -560,7 +581,7 @@ public class GameEngine
 							// If not found, check the room's inventory
 							if (objectToMove == null) 
 							{
-								objectToMove = player.getCurrentRoom().searchInventory(noun);
+								objectToMove = currentRoom.searchInventory(noun);
 							}
 
 							// Close if found
@@ -590,13 +611,13 @@ public class GameEngine
 							// If not found, check the room's inventory
 							if (objectToOpen == null) 
 							{
-								objectToOpen = player.getCurrentRoom().searchInventory(noun);
+								objectToOpen = currentRoom.searchInventory(noun);
 							}
 
 							// Open if found
 							if (objectToOpen != null && objectToOpen instanceof Openable o) 
 							{
-								o.open(player.getCurrentRoom(), player);
+								o.open(currentRoom, player);
 								displayMessage(o.getOpenMessage());
 							} 
 							else 
@@ -620,7 +641,7 @@ public class GameEngine
 								if (objectToRead instanceof Legible l)
 								{
 									// if yes, then read the item
-									l.read();
+									l.read(player);
 								}
 
 								else
@@ -649,7 +670,7 @@ public class GameEngine
 							 * Check to see if the object exists in the player's current room
 							 * 2.2 Valid example of encapsulation in at least two scenarios (#2)
 							 */
-							InteractableObject objectToTake = player.getCurrentRoom().searchInventory(noun);
+							InteractableObject objectToTake = currentRoom.searchInventory(noun);
 
 							// If the object exists
 							if (objectToTake != null) 
@@ -661,7 +682,7 @@ public class GameEngine
 									player.addItem(objectToTake);
 
 									// Remove it from room inventory
-									player.getCurrentRoom().removeItem(objectToTake);
+									currentRoom.removeItem(objectToTake);
 
 									// Tell the user it was added to their inventory
 									t.take();
@@ -711,7 +732,6 @@ public class GameEngine
 
 							// Check to see if the object exists in the player's inventory
 							InteractableObject objectToUse = player.searchInventory(noun);
-							Room currentRoom = player.getCurrentRoom();
 
 							// If the object exists
 							if (objectToUse != null)
@@ -737,13 +757,13 @@ public class GameEngine
 
 									if (usageTarget == null)
 									{
-										usageTarget = player.getCurrentRoom().searchInventory(target);
+										usageTarget = currentRoom.searchInventory(target);
 									}
 
 									if (usageTarget != null)
 									{
 										// Use the item on the target
-										Boolean usageSuccessful = u.useItem(player, player.getCurrentRoom(), usageTarget);
+										Boolean usageSuccessful = u.useItem(player, currentRoom, usageTarget);
 
 										/*
 										 * 2.2 Valid example of encapsulation in at least two scenarios (#1)
@@ -756,10 +776,10 @@ public class GameEngine
 										}
 										else
 										{
-											displayMessage("You cannot use " + objectToUse.getName() + " on " + usageTarget.getName() + ".");
+											displayMessage("\nYou cannot use " + objectToUse.getName().toUpperCase() + " on " + usageTarget.getName() + ".\n");
 										}
 
-										if (usageSuccessful)
+										if (Boolean.TRUE.equals(usageSuccessful))
 										{
 											if (!(objectToUse instanceof Reusable))
 											{
@@ -802,11 +822,16 @@ public class GameEngine
 									""");
 							break;
 						}
-					}
 
+						// Log that the Player ended the game
+						if (Boolean.TRUE.equals(player.getIsGameOver()))
+						{
+							log.info("Player reached Game Over.");
+						}
+					}
 					catch (IllegalArgumentException e)
 					{
-						displayMessage("\n" + verb + " is not a valid action.");
+						displayMessage("\n" + verb + " is not a valid action.\n");
 					}
 				}
 			}
@@ -817,9 +842,17 @@ public class GameEngine
 		}
 		finally 
 		{
-			//			log.info("Hello World, Again!");
-			//			log.warn("Application warning");
-			//			log.error("Something wrong happened");
+			// Close the scanner instance
+			if (sc != null)
+			{
+				sc.close();				
+			}
+
+			// Log the game session is over
+			log.info("Game session ended");
+
+			// Display thank you message
+			displayMessage("Thank you for playing!");
 		}
 	}
 }

@@ -19,7 +19,7 @@ public class Hearth extends InteractableObject
 	{
 		super("HEARTH", """
 				
-				The stone hearth is cold and dark. Freshly swept and free of ashes, it looks as though 
+				The stone HEARTH is cold and dark. Freshly swept and free of soot, it looks as though 
 				it hasn't been used recently.	
 				""");
 	}

@@ -1,5 +1,6 @@
 package objects;
 
+import game.ItemFinder;
 import interfaces.*;
 import rooms.*;
 
@@ -11,6 +12,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	private String resultMessage;	// Message describing the result of opening or closing the hatch
 	private Boolean isOpen;			// Tracks whether the hatch is open or closed
 	private Boolean isKeyCreated;	// Tracks whether the key has been created so it's only created once
+	private Boolean isKeyTaken;		// Tracks whether the key has been taken by the Player
 
 	/**
 	 * Default constructor
@@ -24,6 +26,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 		setIsOpen(false);
 		setIsKeyCreated(false);
+		setIsKeyTaken(false);
 
 	}
 
@@ -46,29 +49,47 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	public void open(Room currentRoom, Player player) 
 	{
 		resultMessage = null;
-
-		if (getIsOpen())
+		
+		// Check if the key is in the room (true) or not in the room (false)
+		boolean keyFinder = new ItemFinder<> (Key.class).findFirstIn(currentRoom.getInventory()).isPresent();
+		
+		// If the Player tries to open the hatch when it's already open
+		if (Boolean.TRUE.equals(getIsOpen()))
 		{
-			resultMessage = "\nThe HATCH is already open.";
+			resultMessage = "\nThe HATCH is already open.\n";
 		}
-		else
+		
+		// If the key has been created (but not taken) or the key hasn't been created because the Player hasn't opened the hatch before
+		else if (keyFinder || !Boolean.TRUE.equals(getIsKeyCreated()))
 		{
 			resultMessage = 
 					"""
 
-					You lift the hatch and peer into the compartment below. Tucked inside is a brass
+					You lift the HATCH and peer into the compartment below. Tucked inside is a brass
 					KEY hanging from a thin silver chain.
 					""";	
 
 			setIsOpen(true);
 
 			// Create the Key object if it hasn't been created yet
-			if (!getIsKeyCreated())
+			if (!Boolean.TRUE.equals(getIsKeyCreated()))
 			{
 				Key key = new Key();
 				currentRoom.addItem(key);
 				setIsKeyCreated(true);
 			}
+		}
+		
+		// Otherwise, the key is not in the room and has been taken by the Player
+		else
+		{
+			resultMessage = 
+					"""
+
+					You lift the HATCH and peer into the compartment below. It is empty.
+					""";	
+
+			setIsOpen(true);
 		}
 	}
 	
@@ -112,6 +133,26 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	public void setIsKeyCreated(Boolean value)
 	{
 		this.isKeyCreated = value;
+	}
+	
+	/**
+	 * Gets whether the key has been created
+	 * 
+	 * @return
+	 */
+	public Boolean getIsKeyTaken()
+	{
+		return isKeyTaken;
+	}
+
+	/**
+	 * Set whether the key has been created
+	 * 
+	 * @param value
+	 */
+	public void setIsKeyTaken(Boolean value)
+	{
+		this.isKeyTaken = value;
 	}
 
 	/**

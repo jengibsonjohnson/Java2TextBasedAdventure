@@ -28,6 +28,9 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Open the door
+	 * 
+	 * @param currentRoom		the Player's current Room
+	 * @param player			the Player
 	 */
 	public void open(Room currentRoom, Player player)
 	{
@@ -64,8 +67,11 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 		}
 	}
 
+
 	/**
 	 * Close the door
+	 * 
+	 * @param currentRoom		the Player's current Room
 	 */
 	public void close(Room currentRoom)
 	{
@@ -102,6 +108,7 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Get the result of the most recent open or close action
+	 * 
 	 * @return 		the result message for the Player
 	 */
 	@Override
@@ -112,6 +119,7 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Get the isOpen value for the object
+	 * 
 	 * @return 		true if open, false if closed
 	 */
 	@Override
@@ -122,6 +130,7 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Get the isBroken value for the object
+	 * 
 	 * @return 		true if broken, false if intact
 	 */
 	@Override
@@ -154,13 +163,15 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Break the item and set the break message for the Player
+	 * 
+	 * @param player		the current Player
 	 */
 	@Override
-	public void breakItem() 
+	public void breakItem(Player player) 
 	{
 		breakMessage = """
 
-				You repeatedly strike the door with the axe until the weakened wood gives way. The 
+				You repeatedly strike the door with the AXE until the weakened wood gives way. The 
 				FRONT DOOR tears free of its hinges and crashes to the floor, leaving the doorway open.
 				""";
 
@@ -168,10 +179,10 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 	}
 
 	/**
-	 * Pass the called the break message to display to the Player
+	 * Pass the break message to display to the Player
 	 */
 	@Override
-	public String breakMessage() 
+	public String getBreakMessage() 
 	{
 		return breakMessage;
 	}
