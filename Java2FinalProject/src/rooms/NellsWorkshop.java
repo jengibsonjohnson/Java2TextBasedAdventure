@@ -1,7 +1,8 @@
 package rooms;
 
 /**
- * Class for Nell's Workshop. At this stage of the game, the Player cannot interact with this Room
+ * Class for Nell's Workshop. 
+ * NOTE: In this stage of the game, the Player cannot interact with this Room but in the future, the Player will be able to
  */
 public class NellsWorkshop extends Room 
 {
@@ -11,13 +12,15 @@ public class NellsWorkshop extends Room
 	public NellsWorkshop() 
 	{
 		super("Nell's Workshop", """
-				Workbenches crowd the workshop, covered with jars, tools, and brewing supplies. A 
-				large window lets in pale light while something bubbles quietly nearby.
+				
+				Workbenches crowd the workshop, covered with jars, tools, and brewing supplies.
 				""", 
 				"""
-				Half-finished remedies cover the benches. Jars of test mixtures line the shelves, 
-				and notes filled with observations and corrections are pinned throughout the room. 
-				A cauldron simmers quietly in the corner.
+				
+				Jars of test mixtures line the shelves. Their label hasitly stuck onto their sides with
+				dates and notes in Nell's cramped handwriting. Observations and corrections are pinned 
+				throughout the room. A cauldron simmers quietly in the corner, slowly bubbling with a 
+				sweet-smelling aroma that makes your mouth water.
 				""");
 	}
 

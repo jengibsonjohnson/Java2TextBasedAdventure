@@ -40,7 +40,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	}
 
 	/**
-	 * Lock the object 
+	 * Lock the door 
 	 */
 	@Override
 	public void lock()
@@ -84,7 +84,11 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	@Override
 	public String getLockedMessage()
 	{
-		resultMessage = "\n" + getName().toUpperCase() + " is firmly locked. You'll need to find a way to unlock it.\n";
+		resultMessage = """
+
+				%s is firmly locked. You'll need to find a way to unlock it. If Nell in in her
+				workshop, maybe you can ask to be let in.
+				""".formatted(getName().toUpperCase());
 
 		return resultMessage;
 	}
@@ -122,7 +126,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		// If Player has not provided Tonic, Nell attacks Player and loses game
 		else
 		{
-			resultMessage = getGameOverMessage();
+			resultMessage = getGameOverMessage(player);
 			this.setIsOpen(true);
 			player.setIsGameOver(true);
 		}
@@ -142,13 +146,13 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 				Nell stands at the far side of the room, tense and restless. Broken tools and destroyed 
 				books are strewn about her workshop.
 
-				Nell's eyes lock on to you and for a brief moment, you fear you are too late to help her.
+				Her eyes lock on to you and for a brief moment, you fear you are too late to help her.
 
 				You hold out the TONIC.
 
 				She is across the room quicker than humanly possible and snatches the TONIC from your 
-				hands. With trembling hands, she drinks everything from the BOTTLE. She lets out a 
-				shuttering breath, and so do you, not realizing you had been holding yours since opening 
+				fingers. With trembling hands, she drinks everything from the BOTTLE and lets out a
+				shuttering breath. So do you, not realizing you had been holding yours since opening 
 				the door.
 
 				The tension leaves Nell's body. The wild look in her eyes fades, replaced with awareness 
@@ -158,16 +162,17 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 				Nell lowers herself into her work chair and stretches her neck. Rubbing her temples she 
 				says, "I didn't understand why or what was happening, but I've been fighting this rage 
-				for weeks. I don't know where this curse came from, but it changes me. This brew won't 
-				cure it, but it lets me think, it lets me remember.
+				for weeks. I don't know where this curse came from, but it changes me. Makes me feel...
+				inhuman. This brew won't cure it, but it lets me think clearly."
 
-				She looked at me, apologetic. "I'm sorry for attacking you, Llen, I tried to finish 
+				She looks at me, apologetic. "I'm sorry for attacking you, Llen, I tried to finish 
 				before you came home from chopping wood, but I was too late. I managed to lock myself 
 				away here, but not before hurting you and knocking you unconscious. I truly am sorry 
-				about that. But you figured it out, you knew what had to be done, you saved me." She 
-				giggled, "I guess there is an alchemist in there somewhere, deep down."
+				about that. But you figured it out! You knew what had to be done, you saved me." 
+				
+				She giggles, "I guess there is an alchemist in there somewhere, deep down."
 
-				For the first time since waking with no memory, you feel a sense of peace. Nell's 
+				For the first time since waking from your unconscious you feel a sense of peace. Nell's 
 				affliction may cause more questions than answers, but for right now, she is safe. 
 
 				CONGRATULATIONS, YOU WIN!
@@ -186,8 +191,9 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	 * 
 	 * @return		the Game Over message to display for the Player
 	 */
-	public String getGameOverMessage()
+	public String getGameOverMessage(Player player)
 	{
+		// If the player breaks the door, then he is holding the Axe and will protect himself
 		if (Boolean.TRUE.equals(getIsBroken()))
 		{
 			resultMessage = """
@@ -198,16 +204,22 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 					Then something moves in your peripheral vision.
 
 					Nell emerges from the shadows on all fours, her movements jerky and unnatural. Her 
-					eyes are wild and unrecognizing, fixed on you with predatory intent. Whatever illness 
-					has consumed her has left little of the woman you knew behind. This is both your sister 
-					and not your sister.
+					eyes are wild and unrecognizing, fixed on you with the look of a predator surveying its 
+					prey. Whatever illness has consumed her has left little of the woman you knew behind. 
+					This is both your sister and not your sister.
 
-					Before you can react, she lunges, aiming for your throat.
+					She lunges at you, aiming at your throat.
+					
+					Before you can think of alternatives, your self-preservation instinct takes over. You
+					swing the AXE in a wide arc and bring it down heavily towards the feral face coming
+					towards you. The AXE find its home in the middle of Nell's chest with a squelchy 
+					thunk.
+					
+					Nell staggers backwards clutching at the weapon to remove it, but your years of chopping
+					wood have sunk the AXE deeply, and her bloodied hands do not have the strength to remove
+					it. She drops to her knees, whispers something you cannot hear, and falls over.
 
-					Pain explodes through your chest as you are thrown to the floor. The last thing you see 
-					is Nell's feral face looming over you as darkness closes in.
-
-					YOU HAVE DIED.	
+					NELL HAS DIED.	
 					.
 					.
 					.
@@ -215,6 +227,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 					.
 					""";
 		}
+		// Else the Player has used the key to open the door and Nell will attack him
 		else 
 		{
 			resultMessage = """
@@ -227,9 +240,9 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 					Then something moves in your peripheral vision.
 
 					Nell emerges from the shadows on all fours, her movements jerky and unnatural. Her 
-					eyes are wild and unrecognizing, fixed on you with predatory intent. Whatever illness 
-					has consumed her has left little of the woman you knew behind. This is both your sister 
-					and not your sister.
+					eyes are wild and unrecognizing, fixed on you with the look of a predator surveying its 
+					prey. Whatever illness has consumed her has left little of the woman you knew behind. 
+					This is both your sister and not your sister.
 
 					Before you can react, she lunges, aiming for your throat.
 
@@ -352,7 +365,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		// If the Player decides to pull a Kool-Aid Man and bust through the door instead
 		else if (Boolean.TRUE.equals(isBroken))
 		{
-			knockMessage = getGameOverMessage();
+			knockMessage = getGameOverMessage(player);
 			this.setIsOpen(true);
 			player.setIsGameOver(true);
 		}
@@ -366,14 +379,10 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 					Before you can answer, she lets out a frustrated sigh.
 
-					"Then don't open this door."
+					"Then don't open this door. I'm serious, Llen. Finish the TONIC first."
 
 					Something scrapes across the floor inside the workshop. You think she may be
-					barricading the door, but you can't be sure.
-
-					"I'm serious, Llen. Finish the TONIC first."
-
-					The silence that follows lasts a little too long. You hear a faint sniffle.
+					barricading the door, but you can't be sure. You hear a faint sniffle.
 
 					"Please. I don't want to hurt you. Not again."	
 					""";
@@ -390,9 +399,8 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 					Something bumps against the far side of the door.
 
-					"Read them. Everything you need is in there."
-
-					"And whatever you do, don't open this door."
+					"Read them. Everything you need is in there. And whatever you do, don't open 
+					this door."
 					""";
 		}
 		else
@@ -471,7 +479,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 		setIsBroken(true);
 		setIsLocked(false);
 
-		breakMessage = getGameOverMessage();
+		breakMessage = getGameOverMessage(player);
 		this.setIsOpen(true);
 		player.setIsGameOver(true);
 	}

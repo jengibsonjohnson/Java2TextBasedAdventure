@@ -11,6 +11,7 @@ public class CookingPot extends InteractableObject
 	private ArrayList<Ingredient> ingredients;
 	private Boolean isBrewed;
 	private Boolean isBoiling;
+	private Boolean isCollected;
 	private String resultMessage = null;
 
 	/**
@@ -20,13 +21,14 @@ public class CookingPot extends InteractableObject
 	{
 		super("COOKING POT","""
 
-				A black iron pot hangs over the hearth. A murky liquid fills the bottom, releasing an 
+				A black iron pot hangs over the HEARTH. A murky liquid fills the bottom, releasing an 
 				acrid smell that immediately discourages you from drinking it.		
 				""");
 
 		ingredients = new ArrayList<>();
-		this.isBoiling = false;
-		this.isBrewed = false;
+		setIsBoiling(false);
+		setIsBrewed(false);
+		setIsCollected(false);
 	}
 
 	/**
@@ -53,7 +55,8 @@ public class CookingPot extends InteractableObject
 		{
 			resultMessage = """
 
-					You hesitate. Without any heat, the ingredients will never combine properly.
+					You hesitate. Without any heat, ingredients will never combine properly. Maybe you
+					have some KINDLING in your inventory.
 					""";
 
 			return false;
@@ -89,12 +92,12 @@ public class CookingPot extends InteractableObject
 		// If all ingredients in recipe have been added, create the Tonic
 		if (hasAllIngredients(this))
 		{
-			this.isBrewed = true;
-			this.isBoiling = false;
+			setIsBrewed(true);
+			setIsBoiling(false);
 			resultMessage = """
 
 					As you swirl the mixture around, you see the liquid turn a shimmery blue. 
-					According to Nell's notes, this is the TONIC she was trying to create.
+					According to Nell's BOOK, this is the TONIC she was trying to create.
 					""";
 
 			if (currentRoom instanceof Kitchen k)
@@ -107,11 +110,11 @@ public class CookingPot extends InteractableObject
 		else if (cookingPotHasIngredient("ROSE") && cookingPotHasIngredient("LILY"))
 		{
 			// Both flowers are now in the pot
-			this.isBoiling = true;
+			setIsBoiling(true);
 			resultMessage = """
 
 					The mixture starts to boil violently, gurgling and roiling. According 
-					to Nell's notes, a pinch of ASHES should calm it.
+					to Nell's BOOK, a pinch of ASHES should calm it.
 					""";
 		}
 		else
@@ -132,7 +135,7 @@ public class CookingPot extends InteractableObject
 					""";
 			case "ASHES" -> resultMessage = """
 
-					The pinch of ASHES settles into the pot, clouding the murky liquid.
+					The pinch of ASHES settles into the COOKING POT, clouding the murky liquid.
 					""";
 			default -> resultMessage = """
 
@@ -169,18 +172,27 @@ public class CookingPot extends InteractableObject
 	 */
 	private void updateDescription()
 	{
-		if (this.isBrewed)
+		if (Boolean.TRUE.equals(getIsCollected()))
 		{
 			super.setDescription("""
 
-					A black iron pot hangs over the hearth. A shimmery blue TONIC swirls within.
+					A black iron pot hangs over the HEARTH. The remnants of the shimmery blue TONIC
+					cling to the sides of the vessel, but not enough to collect.
 					""");
 		}
-		else if (this.isBoiling)
+		
+		if (Boolean.TRUE.equals(getIsBrewed()))
 		{
 			super.setDescription("""
 
-					A black iron pot hangs over the hearth. A murky liquid is boiling violently, 
+					A black iron pot hangs over the HEARTH. A shimmery blue TONIC swirls within.
+					""");
+		}
+		else if (Boolean.TRUE.equals(getIsBoiling()))
+		{
+			super.setDescription("""
+
+					A black iron pot hangs over the HEARTH. A murky liquid is boiling violently, 
 					releasing an acrid smell that immediately discourages you from drinking it.
 					""");
 		}
@@ -188,7 +200,7 @@ public class CookingPot extends InteractableObject
 		{
 			super.setDescription("""
 
-					A black iron pot hangs over the hearth. A murky liquid shimmers at the bottom, 
+					A black iron pot hangs over the HEARTH. A murky liquid shimmers at the bottom, 
 					releasing an acrid smell that immediately discourages you from drinking it.
 					""");
 		}
@@ -246,23 +258,64 @@ public class CookingPot extends InteractableObject
 
 	/**
 	 * Check that the mixture is brewed/done
-	 * @return		true if the mixture is brewed (final phase)
+	 * 
+	 * @return		true if the mixture is brewed, otherwise false
 	 */
 	public Boolean getIsBrewed()
 	{
 		return isBrewed;
 	}
+	
+	/**
+	 * Sets the status of the mixture to that it is brewed
+	 * 
+	 * @param value		true if the mixture is brewed, otherwise false
+	 */
+	public void setIsBrewed(Boolean value)
+	{
+		this.isBrewed = value;
+	}
 
 	/**
 	 * Check that the mixture is boiling
 	 * 
-	 * @return		true if the mixture is boiling
+	 * @return		true if the mixture is boiling, otherwise false
 	 */
 	public Boolean getIsBoiling()
 	{
 		return isBoiling;
 	}
+	
+	/**
+	 * Sets the status of the mixture to that it is boiling
+	 * 
+	 * @param value		true if the mixture is boiling, otherwise false
+	 */
+	public void setIsBoiling(Boolean value)
+	{
+		this.isBoiling = value;
+	}
+	
+	/**
+	 * Check that the mixture is collected
+	 * 
+	 * @return		true if has been collected, otherwise false
+	 */
+	public Boolean getIsCollected()
+	{
+		return isCollected;
+	}
 
+	/**
+	 * Sets the status of the mixture when the Player collects it
+	 * 
+	 * @param value		true if has been collected, otherwise false
+	 */
+	public void setIsCollected(Boolean value)
+	{
+		this.isCollected = value;
+	}
+	
 	/**
 	 * Get the result message
 	 * 

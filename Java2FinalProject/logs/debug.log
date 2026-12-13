@@ -1,84 +1,66 @@
-12-12-2026 11:30:16.486 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 11:30:20.406 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
-12-12-2026 11:30:38.079 INFO  [game.GameEngine] - Player picked up KEY
-12-12-2026 11:51:47.338 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 11:51:53.651 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
-12-12-2026 11:52:09.711 INFO  [game.GameEngine] - Player picked up KEY
-12-12-2026 11:52:26.138 INFO  [game.GameEngine] - Player dropped KEY
-12-12-2026 11:53:18.378 INFO  [game.GameEngine] - Player picked up KEY
-12-12-2026 11:54:33.672 INFO  [game.GameEngine] - Player moved SOUTH to Common Room
-12-12-2026 11:54:36.672 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 12:00:36.304 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 12:00:39.516 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 12:00:43.163 INFO  [game.GameEngine] - Player picked up FIREWOOD
-12-12-2026 12:00:45.325 INFO  [game.GameEngine] - Player moved EAST to Common Room
-12-12-2026 12:00:47.896 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 12:02:51.246 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 12:02:58.423 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 12:03:01.708 INFO  [game.GameEngine] - Player picked up FIREWOOD
-12-12-2026 12:03:04.214 INFO  [game.GameEngine] - Player moved EAST to Common Room
-12-12-2026 12:03:06.724 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 12:11:07.986 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 12:11:11.181 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 12:11:15.095 INFO  [game.GameEngine] - Player picked up FIREWOOD
-12-12-2026 12:11:17.756 INFO  [game.GameEngine] - Player moved EAST to Common Room
-12-12-2026 12:11:20.103 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 16:32:02.920 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:21:10.839 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:21:50.922 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 19:22:49.603 INFO  [game.GameEngine] - Player picked up BOTTLE
-12-12-2026 19:23:17.934 INFO  [game.GameEngine] - Player picked up SPICE JARS
-12-12-2026 19:31:05.146 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:31:10.720 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 19:31:15.611 INFO  [game.GameEngine] - Player picked up BOTTLE
-12-12-2026 19:35:15.398 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:35:18.385 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 19:35:25.816 INFO  [game.GameEngine] - Player picked up SPICE JARS
-12-12-2026 19:41:16.649 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:41:20.047 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 19:41:25.133 INFO  [game.GameEngine] - Player picked up BOTTLE
-12-12-2026 19:41:36.223 INFO  [game.GameEngine] - Player picked up SPICE JARS
-12-12-2026 19:41:47.340 INFO  [game.GameEngine] - Player dropped SPICE JARS
-12-12-2026 19:42:02.707 INFO  [game.GameEngine] - Player picked up SPICE JARS
-12-12-2026 19:48:06.192 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 19:48:11.404 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 19:48:17.611 INFO  [game.GameEngine] - Player picked up BOTTLE
-12-12-2026 19:48:30.477 INFO  [game.GameEngine] - Player picked up SPICE JARS
-12-12-2026 19:48:36.407 INFO  [game.GameEngine] - Player dropped BOTTLE
-12-12-2026 19:48:43.408 INFO  [game.GameEngine] - Player picked up BOTTLE
-12-12-2026 19:48:50.628 INFO  [game.GameEngine] - Player dropped SPICE JARS
-12-12-2026 19:48:54.000 INFO  [game.GameEngine] - Player dropped BOTTLE
-12-12-2026 21:00:56.512 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:00:59.142 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 21:01:01.042 ERROR [game.GameEngine] - Cannot invoke "java.lang.Boolean.booleanValue()" because "this.hasTakenAxe" is null
-12-12-2026 21:01:01.042 INFO  [game.GameEngine] - Game session ended
-12-12-2026 21:01:43.426 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:01:46.213 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 21:02:09.922 INFO  [game.GameEngine] - Player picked up AXE
-12-12-2026 21:02:23.832 INFO  [game.GameEngine] - Player picked up FIREWOOD
-12-12-2026 21:03:05.266 INFO  [game.GameEngine] - Player dropped FIREWOOD
-12-12-2026 21:03:13.423 INFO  [game.GameEngine] - Player dropped AXE
-12-12-2026 21:03:23.488 INFO  [game.GameEngine] - Player picked up AXE
-12-12-2026 21:03:25.611 INFO  [game.GameEngine] - Player moved EAST to Common Room
-12-12-2026 21:03:30.472 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
-12-12-2026 21:03:42.077 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:03:45.538 INFO  [game.GameEngine] - Player moved WEST to Courtyard
-12-12-2026 21:04:05.070 INFO  [game.GameEngine] - Player picked up AXE
-12-12-2026 21:53:14.368 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:53:21.431 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 21:53:34.747 INFO  [game.GameEngine] - Player picked up LILY
-12-12-2026 21:54:03.418 INFO  [game.GameEngine] - Player dropped LILY
-12-12-2026 21:55:21.192 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:55:24.855 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 21:55:37.391 INFO  [game.GameEngine] - Player picked up LILY
-12-12-2026 21:56:53.698 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:57:00.409 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 21:57:05.695 INFO  [game.GameEngine] - Player picked up LILY
-12-12-2026 21:57:34.646 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:57:37.353 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 21:57:43.246 INFO  [game.GameEngine] - Player picked up LILY
-12-12-2026 21:57:52.582 INFO  [game.GameEngine] - Player dropped LILY
-12-12-2026 21:58:15.072 INFO  [game.GameEngine] - Game Initialized
-12-12-2026 21:58:18.191 INFO  [game.GameEngine] - Player moved EAST to Kitchen
-12-12-2026 21:58:25.103 INFO  [game.GameEngine] - Player picked up DAISY
-12-12-2026 21:58:32.475 INFO  [game.GameEngine] - Player dropped DAISY
+12-13-2026 09:17:40.340 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 09:21:03.353 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 09:22:21.769 INFO  [game.GameEngine] - Player picked up ROSE
+12-13-2026 09:22:25.845 INFO  [game.GameEngine] - Player picked up SAGE
+12-13-2026 09:22:29.162 INFO  [game.GameEngine] - Player picked up LILY
+12-13-2026 09:22:32.282 INFO  [game.GameEngine] - Player picked up DAISY
+12-13-2026 09:27:52.864 INFO  [game.GameEngine] - Player moved SOUTH to Your Room
+12-13-2026 09:29:12.119 INFO  [game.GameEngine] - Player moved NORTH to Kitchen
+12-13-2026 09:29:17.813 INFO  [game.GameEngine] - Player moved WEST to Common Room
+12-13-2026 09:29:36.389 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-13-2026 09:30:32.170 INFO  [game.GameEngine] - Player picked up FIREWOOD
+12-13-2026 09:30:37.099 INFO  [game.GameEngine] - Player picked up AXE
+12-13-2026 09:31:02.610 INFO  [game.GameEngine] - Player dropped AXE
+12-13-2026 09:31:38.991 INFO  [game.GameEngine] - Player picked up AXE
+12-13-2026 09:32:46.838 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-13-2026 09:33:10.035 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 09:34:04.625 INFO  [game.GameEngine] - Game session ended
+12-13-2026 09:35:28.704 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 09:36:39.097 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 09:38:39.455 INFO  [game.GameEngine] - Player picked up KEY
+12-13-2026 09:39:10.817 INFO  [game.GameEngine] - Player reached Game Over.
+12-13-2026 09:39:10.817 INFO  [game.GameEngine] - Game session ended
+12-13-2026 09:40:23.201 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 09:40:29.152 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 09:43:51.608 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 10:43:46.738 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 10:43:53.393 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-13-2026 10:43:58.698 INFO  [game.GameEngine] - Player picked up BOTTLE
+12-13-2026 10:44:16.279 INFO  [game.GameEngine] - Player dropped BOTTLE
+12-13-2026 11:30:29.166 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 11:30:32.541 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 11:30:44.474 INFO  [game.GameEngine] - Player picked up PAGE
+12-13-2026 12:27:36.747 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 12:27:44.026 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-13-2026 12:27:47.184 INFO  [game.GameEngine] - Player picked up AXE
+12-13-2026 12:27:52.315 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-13-2026 12:27:55.446 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 12:28:02.009 INFO  [game.GameEngine] - Player reached Game Over.
+12-13-2026 12:28:02.009 INFO  [game.GameEngine] - Game session ended
+12-13-2026 12:29:38.225 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 12:29:42.956 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 12:29:46.119 INFO  [game.GameEngine] - Player picked up BOOK
+12-13-2026 12:30:00.554 INFO  [game.GameEngine] - Player moved SOUTH to Common Room
+12-13-2026 12:30:04.801 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-13-2026 12:30:13.036 INFO  [game.GameEngine] - Player picked up FIREWOOD
+12-13-2026 12:30:27.369 INFO  [game.GameEngine] - Player picked up AXE
+12-13-2026 12:30:48.671 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-13-2026 12:30:51.491 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 12:31:13.230 INFO  [game.GameEngine] - Player picked up ASHES
+12-13-2026 12:31:27.870 INFO  [game.GameEngine] - Player picked up ROSE
+12-13-2026 12:31:30.315 INFO  [game.GameEngine] - Player picked up LILY
+12-13-2026 12:32:44.236 INFO  [game.GameEngine] - Player moved WEST to Common Room
+12-13-2026 12:32:47.072 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-13-2026 12:32:55.042 INFO  [game.GameEngine] - Player picked up BOTTLE
+12-13-2026 12:32:58.712 INFO  [game.GameEngine] - Player moved NORTH to Common Room
+12-13-2026 12:33:02.548 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 12:49:07.419 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 12:49:11.193 INFO  [game.GameEngine] - Player moved WEST to Courtyard
+12-13-2026 12:49:14.784 INFO  [game.GameEngine] - Player picked up FIREWOOD
+12-13-2026 12:49:17.156 INFO  [game.GameEngine] - Player moved EAST to Common Room
+12-13-2026 12:49:20.667 INFO  [game.GameEngine] - Player moved SOUTH to Pantry
+12-13-2026 12:49:23.257 INFO  [game.GameEngine] - Player picked up BOTTLE
+12-13-2026 12:49:25.792 INFO  [game.GameEngine] - Player moved NORTH to Common Room
+12-13-2026 12:49:28.760 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 12:49:34.582 INFO  [game.GameEngine] - Player picked up LILY
+12-13-2026 12:49:37.026 INFO  [game.GameEngine] - Player picked up ROSE

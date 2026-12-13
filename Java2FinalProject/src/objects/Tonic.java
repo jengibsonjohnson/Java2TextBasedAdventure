@@ -18,8 +18,8 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	{
 		super("TONIC", """
 				
-				The tonic's luminous blue liquid catches your eye immediately. It shimmers gently, 
-				casting a faint glow that seems almost alive.
+				The TONIC's luminous blue liquid shimmers gently, casting a faint glow that seems 
+				almost alive. You need to collect it somehow.
 				""");
 		
 		this.isCollected = false;
@@ -32,10 +32,10 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	 * @param player	the Player
 	 * @param item		the Tonic object being collected
 	 */
-	public void canCollect(Player player, InteractableObject item) throws GameplayException
+	public void canCollect(Player player, InteractableObject item, Room currentRoom) throws GameplayException
 	{
 		// Verify parameters are present before continuing
-		if (player == null || item == null)
+		if (player == null || item == null || currentRoom == null)
 		{
 			return;
 		}
@@ -52,12 +52,28 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		{
 			throw new GameplayException("""
 					
-					You have nothing suitable to store the tonic in.
+					You have nothing suitable to store the TONIC in.
 					""");
 		}
 
 		// If they have the bottle, collect the tonic
-		collectTonic(player, tonic, requiredBottle);
+		collectTonic(player, tonic, requiredBottle, currentRoom);
+		
+		// Update the item description once its been collected
+		this.setDescription("""
+				
+				The TONIC's luminous blue liquid shimmers gently, casting a faint glow that seems 
+				almost alive.
+				""");
+		
+		// Set the Cooking Pot flag that the Tonic has been collected so that the description can reflect it's been collected
+		ItemFinder<CookingPot> potFinder = new ItemFinder<>(CookingPot.class);
+		CookingPot pot = potFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
+		
+		if (pot instanceof CookingPot p)
+		{
+			p.setIsCollected(true);
+		}
 	}
 
 	/**
@@ -87,10 +103,10 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	 * @param tonic				the Tonic trying to be collected
 	 * @param requiredBottle	the required item to successfully collect the Tonic
 	 */
-	public void collectTonic(Player player, InteractableObject tonic, InteractableObject requiredBottle)
+	public void collectTonic(Player player, InteractableObject tonic, InteractableObject requiredBottle, Room currentRoom)
 	{
 		// Verify all parameters are present
-		if (player == null || tonic == null || requiredBottle == null)
+		if (player == null || tonic == null || requiredBottle == null || currentRoom == null)
 		{
 			return;
 		}
@@ -99,7 +115,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		player.addItem(tonic);
 		resultMessage = """
 				
-				You carefully fill the bottle with the shimmering blue tonic.
+				You carefully fill the bottle with the shimmering blue TONIC.
 				""";
 		
 		setIsCollected(true);
@@ -129,13 +145,18 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 	{
 		System.out.println("""
 				
-				You drink the tonic.
+				You drink the TONIC.
 
-				The world fades away.
+				The world fades away...
 
 				...
 
-				You open your eyes.	Somehow, this feels familiar.	
+				You open your eyes.	
+				
+				This feels familiar.
+				
+				...
+				
 				""");
 
 		return true;

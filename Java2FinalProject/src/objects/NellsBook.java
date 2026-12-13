@@ -1,9 +1,7 @@
 package objects;
 
-import game.*;
 import rooms.*;
 import interfaces.*;
-import enums.*;
 
 /**
  * Class for Nell's Alchemy Book which is an InteractableObject. This object holds the recipe for the Tonic.
@@ -54,9 +52,11 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 
 	/**
 	 * Take the object and put in inventory
+	 *  
+	 *  @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void take()
+	public void take(Room currentRoom)
 	{
 		// Verifying nellRoom exists before calling method
 		if (nellsRoom == null)
@@ -69,9 +69,11 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 
 	/**
 	 *  Drop the object and remove from inventory 
+	 *  
+	 *  @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void drop()
+	public void drop(Room currentRoom)
 	{
 		// Verifying nellRoom exists before calling method
 		if (nellsRoom == null)
@@ -84,6 +86,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 
 	/**
 	 *  Reads the objects and marks as read 
+	 *  
 	 *  @param player		the current Player
 	 */
 	@Override
@@ -100,7 +103,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	}
 
 	/**
-	 * Checks whether the object has been read 
+	 * Checks whether the book has been read 
 	 * 
 	 * @return 		true if has been read, false if not been read
 	 */
@@ -136,20 +139,21 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 
 				The BOOK falls open to a recipe towards the middle. The pages crackle from being dampened 
 				and dried several times. You remember that Nell got this BOOK from Old Martha Whittle, 
-				the local witch and alchemist.
+				the local alchemist and suspected witch.
 
 				You see Nell's hasty script in the margin for a TONIC of clarity:
 
 				\tText calls for nightshade, but a gentler herb works better!
-				\tSteep three petals of red ROSE, pollen of white LILY
+				\tSteep three petals of red ROSE, the pollen of white LILY
 				\tThe mixture will boil violently until tempered with a pinch of ASHES.
 
-				\tMust gather fresh KINDLING before attempting another batch!	
+				\tMust gather fresh FIREWOOD before attempting another batch!	
 				""";
 
 		/**
 		 * Get the recipe page text
-		 * @return		the recipe contents
+		 * 
+		 * @return		the recipe contents text
 		 */
 		public String getText()
 		{

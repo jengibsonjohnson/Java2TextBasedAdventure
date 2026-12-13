@@ -21,7 +21,7 @@ public class Bread extends InteractableObject implements Edible
 		super("BREAD", """
 
 				A freshly baked loaf of sliced BREAD with a golden crust. Its warm, inviting aroma 
-				fills the kitchen.	
+				lingers in the kitchen.	
 				""");
 
 		// Generate a random number of slices of bread between 3 and 6
@@ -38,12 +38,14 @@ public class Bread extends InteractableObject implements Edible
 	@Override
 	public void eat() 
 	{
+		// If all the bread has been eaten
 		if (Boolean.TRUE.equals(getIsEaten()))
 		{
 			System.out.println(getAllEatenMessage());
 			return;
 		}
 
+		// If the number of slices is zero, set that all the bread is eaten
 		if (slices == 0)
 		{
 			setIsEaten(true);
@@ -94,7 +96,7 @@ public class Bread extends InteractableObject implements Edible
 	{
 		return """
 
-				You eat a slice of bread. It is plain, hearty, and filling, but it offers no 
+				You eat a slice of BREAD. It is plain, hearty, and filling, but it offers no 
 				restorative effects.
 				""";
 	}
@@ -109,7 +111,7 @@ public class Bread extends InteractableObject implements Edible
 	{
 		return """
 
-				There is no more bread to eat.
+				There is no more BREAD to eat.
 				""";
 	}
 }

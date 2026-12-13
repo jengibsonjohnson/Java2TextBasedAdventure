@@ -12,6 +12,9 @@ public class Kitchen extends Room
 	private Boolean hasTakenLily;
 	private Boolean hasTakenSage;
 	private Boolean hasTakenDaisy;
+	private Boolean hasTakenCuttingBoard;
+	private Boolean hasTakenKnife;
+	private Boolean hasEatenAllBread;
 	/**
 	 * Default Constructor for superclass name and this room's description, creates objects for use by the Player
 	 */
@@ -19,9 +22,8 @@ public class Kitchen extends Room
 	{
 		super("Kitchen", """
 
-				You enter the Kitchen. The air smells faintly of fresh bread and woodsmoke, with a 
-				central TABLE, a stone HEARTH, and a vase of FLOWERS visible at a glance. The Common
-				Room is to the WEST and your room is to the SOUTH.
+				You enter the Kitchen. The air smells faintly of fresh bread and woodsmoke. The 
+				Common Room is to the WEST and your room is to the SOUTH.
 				""",
 				"""
 				The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
@@ -45,20 +47,11 @@ public class Kitchen extends Room
 				enough for long meals and friendly gatherings.
 				""");
 
-		InteractableObject cuttingBoard = new InteractableObject("CUTTING BOARD", """
-
-				A thick wooden cutting board marked by countless knife cuts. Years of use have left 
-				its surface worn but functional.
-				""");
-
-		InteractableObject knife = new InteractableObject("KNIFE", """
-
-				The blade is clean and sharp, its wooden handle worn smooth.
-				""");
-
-		InteractableObject bread = new Bread();
-		InteractableObject hearth = new Hearth();
-		InteractableObject flowers = new Flowers(this);	
+		CuttingBoard cuttingBoard = new CuttingBoard();
+		Knife knife = new Knife();
+		Bread bread = new Bread();
+		Hearth hearth = new Hearth();
+		Flowers flowers = new Flowers(this);	
 		CookingPot cookingPot = new CookingPot();	
 
 		super.addItem(table);
@@ -74,6 +67,9 @@ public class Kitchen extends Room
 		hasTakenLily = false;
 		hasTakenSage = false;
 		hasTakenDaisy = false;
+		hasTakenCuttingBoard = false;
+		hasTakenKnife = false;
+		hasEatenAllBread = false;
 	}
 
 	/**
@@ -83,6 +79,18 @@ public class Kitchen extends Room
 	public void examine()
 	{
 		System.out.println("\nYou are in the " + getRoomName() + ".\n");
+		
+		this.setDescription("""
+				
+				The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+				surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
+				beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
+				space. To one side, a stone HEARTH supports a blackened COOKING POT, while a set of
+				fire tools hangs within easy reach.
+
+				The Common Room is to the WEST and your room is to the SOUTH.
+				""");
+		
 		System.out.println(getExaminationDescription());
 	}
 

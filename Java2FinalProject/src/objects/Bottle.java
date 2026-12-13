@@ -1,5 +1,6 @@
 package objects;
 
+import game.ItemFinder;
 import interfaces.*;
 import rooms.Pantry;
 import rooms.Room;
@@ -44,8 +45,18 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 		
 		if (targetItem instanceof Tonic t)
 		{
-			t.collectTonic(player, t, this);
+			t.collectTonic(player, t, this, currentRoom);
 			resultMessage = t.getCollectMessage(t);
+			
+			// Set the Cooking Pot flag that the Tonic has been collected so that the description can reflect it's been collected
+			ItemFinder<CookingPot> potFinder = new ItemFinder<>(CookingPot.class);
+			CookingPot pot = potFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
+			
+			if (pot instanceof CookingPot p)
+			{
+				p.setIsCollected(true);
+			}
+			
 			return true;
 		}
 		else
@@ -92,6 +103,11 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 		if (currentRoom instanceof Pantry p)
 		{
 			p.setHasTakenBottle(true);
+			
+			this.setDescription("""
+					
+					An empty glass bottle.
+					""");
 		}
 	}
 

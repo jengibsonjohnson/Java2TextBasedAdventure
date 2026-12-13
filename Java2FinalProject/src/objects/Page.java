@@ -1,8 +1,11 @@
 package objects;
 
+import game.ItemFinder;
 import interfaces.Droppable;
 import interfaces.Legible;
 import interfaces.Takeable;
+import rooms.NellsRoom;
+import rooms.Room;
 
 /**
  * Class for the Page found in Nell's Room. It can be read, added to inventory, and dropped.
@@ -27,7 +30,7 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 	public Page()
 	{
 		super("PAGE", """
-				
+
 				The PAGE contains a list of ingredients with several entries crossed out, while another 
 				section mentions repeated "failed attempts." The meaning is unclear. Maybe if you read
 				it more closely it would make more sense.
@@ -41,18 +44,41 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 	 * Special actions on dropping the page
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special drop actions
+		// If the Player has dropped the Page in Nell's room, update the Desk description to reflect that
+		if (currentRoom instanceof NellsRoom n)
+		{
+			// Find the Desk InteractableObject in the room
+			ItemFinder<Desk> deskFinder = new ItemFinder<>(Desk.class);
+			Desk desk = deskFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
+
+			desk.setDescription("""
+
+					Nell's DESK is covered with notes and sketches. There is a PAGE of notes here.
+					""");
+		}
 	}
 
 	/**
 	 * Special actions on taking the page
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special take actions
+		// If the Player has taken the Page from Nell's room, update the Desk description to reflect that
+		if (currentRoom instanceof NellsRoom n)
+		{
+			// Find the Desk InteractableObject in the room
+			ItemFinder<Desk> deskFinder = new ItemFinder<>(Desk.class);
+			Desk desk = deskFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
+
+			desk.setDescription("""
+
+					Nell's DESK is covered with notes and sketches. There isn't anything that catches
+					your eye for closer inspection.
+					""");
+		}
 	}
 
 	/**
@@ -68,11 +94,11 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 		{
 			return;
 		}
-		
+
 		System.out.println(text);
 		setHasBeenRead(true);
 	}
-	
+
 	/**
 	 * Get whether the page has been read by the Player
 	 * 

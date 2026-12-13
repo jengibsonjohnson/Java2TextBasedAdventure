@@ -16,17 +16,17 @@ public class Pantry extends Room
 	{
 		super("Pantry", """
 
-				A narrow pantry occupies this small space. Wooden shelves line the walls from floor 
-				to ceiling, crowded with jars, sacks, and storage bins. The air is cool and dry, 
-				carrying the faint scent of flour, herbs, and old wood. Everything appears neatly 
-				organized, though a thin layer of dust has settled on some of the less-used items.
-				The Common Room is to the NORTH of you.
+				A narrow Pantry occupies this small space.
 				""",
 				"""
 
-				Among the pantry's contents, an empty BOTTLE and a pair of SPICE JARS stand 
-				out as items worth examining more closely. The remaining dry goods appear 
-				mundane. The Common Room is to the NORTH of you.
+				Wooden shelves line the walls from floor to ceiling. The air is cool and dry and
+				carries the scent of herbs, flour, and grain. Everything is neatly organized.
+
+				Among the Pantry contents, an empty BOTTLE and a pair of SPICE JARS stand out
+				as items worth examining. The remaining dry goods appear mundane.
+
+				The Common Room is to the NORTH of you.
 				""");
 
 		SpiceJars spiceJars = new SpiceJars();
@@ -46,7 +46,7 @@ public class Pantry extends Room
 	public void examine()
 	{
 		System.out.println("\nYou are in your home's " + getRoomName() + ".");
-		
+
 		if (hasTakenBottle && hasTakenSpiceJars)
 		{
 			this.setExaminationDescription("""

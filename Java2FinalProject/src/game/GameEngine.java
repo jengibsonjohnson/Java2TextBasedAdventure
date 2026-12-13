@@ -102,12 +102,12 @@ public class GameEngine
 
 				Then the pain arrives. A throbbing ache in your shoulder and a burning heat on your 
 				cheek. Every muscle protests as you force yourself upright. You touch your shoulder 
-				and pull away your hand with a hiss. The injuries are fresh, but what happened?
+				and pull away your hand with a hiss. Your injuries are fresh, but what happened?
 
 				As you stand up, fighting the dizzyness, you search your memory. The last thing you 
 				recall is an argument with your twin sister, Nell. 
 
-				Raised voices. Anger. Fright. Then, nothing but darkness.
+				Raised voices. Anger. Fright. Then... nothing but darkness.
 
 				Nell is nowhere to be seen.
 				""");
@@ -727,7 +727,7 @@ public class GameEngine
 								{
 									try 
 									{
-										c.canCollect(player, objectToTake);
+										c.canCollect(player, objectToTake, currentRoom);
 										displayMessage(c.getCollectMessage(objectToTake));
 									}
 									catch (GameplayException e)

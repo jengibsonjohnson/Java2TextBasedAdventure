@@ -18,7 +18,8 @@ public class Hearth extends InteractableObject
 		super("HEARTH", """
 				
 				The stone HEARTH is cold and dark. Freshly swept and free of soot, it looks as though 
-				it hasn't been used recently.	
+				it hasn't been used recently. It's chilly in here, maybe a fire would be a good idea.
+				Maybe you have something in your inventory that can start help start a fire.
 				""");
 	}
 

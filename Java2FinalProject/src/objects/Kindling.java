@@ -118,7 +118,7 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 * Take the object and put in inventory
 	 */
 	@Override
-	public void take()
+	public void take(Room currentRoom)
 	{
 		// No special actions
 	}
@@ -127,7 +127,7 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	 * Drop the object and remove from inventory
 	 */
 	@Override	
-	public void drop()
+	public void drop(Room currentRoom)
 	{
 		// No special actions
 	}

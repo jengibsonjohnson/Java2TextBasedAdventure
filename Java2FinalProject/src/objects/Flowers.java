@@ -20,7 +20,7 @@ public class Flowers extends InteractableObject
 	{
 		super("FLOWERS","""
 
-				A small, fragrant bouquet of the last surviving blooms before the winter sets in. 
+				A small, fragrant bouquet of the last surviving FLOWERS before the winter sets in. 
 				Nestled in the greenery, you spot a velvety red ROSE, a cluster of SAGE, a delicate 
 				white LILY, and the slender petals of a cream-colored DAISY.		
 				""");
@@ -113,7 +113,7 @@ public class Flowers extends InteractableObject
 			{
 			    description = """
 			            
-			            A small, fragrant bouquet of the last surviving blooms before the winter sets in.
+			            A small, fragrant bouquet of the last surviving FLOWERS before the winter sets in.
 			            There are no other flowers that you can name in the vase.
 			            """;
 			}
@@ -134,7 +134,7 @@ public class Flowers extends InteractableObject
 
 			    description = """
 			            
-			            A small, fragrant bouquet of blooms before the winter sets in. Nestled in the greenery,
+			            A small, fragrant bouquet of FLOWERS before the winter sets in. Nestled in the greenery,
 			            you spot %s.
 			            """.formatted(flowerText);
 			}

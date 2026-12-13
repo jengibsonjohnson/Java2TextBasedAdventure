@@ -47,12 +47,12 @@ public class Courtyard extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the EAST.\n");
+		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the EAST.");
 
 		if (hasTakenAxe && hasTakenFirewood)
 		{
 			this.setExaminationDescription("""
-
+					
 					You survey the large oak tree and see wood shavings and twig debris. 
 
 					That's right, you remember you were chopping wood before... There isn't much accumulated 
@@ -65,6 +65,7 @@ public class Courtyard extends Room
 		else if (hasTakenAxe)
 		{
 			this.setExaminationDescription("""
+					
 					Against a large oak tree, you see a stack of FIREWOOD. 
 
 					That's right, you remember you were chopping wood before... There isn't much accumulated 
@@ -77,6 +78,7 @@ public class Courtyard extends Room
 		else if (hasTakenFirewood)
 		{
 			this.setExaminationDescription("""
+					
 					Against a large oak tree, you see an AXE. 
 
 					That's right, you remember you were chopping wood before... There isn't much accumulated 
@@ -89,6 +91,7 @@ public class Courtyard extends Room
 		else 
 		{
 			this.setExaminationDescription("""
+					
 					Against a large oak tree, you see a stack of FIREWOOD and an AXE. 
 
 					That's right, you remember you were chopping wood before... There isn't much accumulated 
@@ -101,21 +104,38 @@ public class Courtyard extends Room
 		System.out.println(getExaminationDescription());
 	}
 
+	/**
+	 * Get if the Player has taken the Axe
+	 * @return		true if is taken, otherwise false
+	 */
 	public Boolean getHasTakenAxe()
 	{
 		return hasTakenAxe;
 	}
 
+	/**
+	 * Get if the Player has taken the Firewood
+	 * @return		true if is taken, otherwise false
+	 */
 	public Boolean getHasTakenFirewood()
 	{
 		return hasTakenFirewood;
 	}
 
+	/**
+	 * Set that the Player has taken the Axe
+	 * @param value			true if is taken, otherwise false
+	 */
 	public void setHasTakenAxe(Boolean value)
 	{
 		this.hasTakenAxe = value;
 	}
 
+	/**
+	 * Set that the Player has taken the Firewood
+	 * 
+	 * @param value			true if is taken, otherwise false
+	 */
 	public void setHasTakenFirewood(Boolean value)
 	{
 		this.hasTakenFirewood = value;
