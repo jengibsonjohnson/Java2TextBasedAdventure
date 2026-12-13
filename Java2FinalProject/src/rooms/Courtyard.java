@@ -7,13 +7,16 @@ import objects.*;
  */
 public class Courtyard extends Room 
 {
+	private Boolean hasTakenAxe;
+	private Boolean hasTakenFirewood;
+
 	/**
 	 * Default Constructor, generates all the objects in the room
 	 */
 	public Courtyard(InteractableObject frontDoor) 
 	{
 		super("Courtyard", """
-				
+
 				You feel the air change and the temperature drop significantly as you step out into 
 				the Courtyard. You feel an early winter storm coming soon. Barely visible snowflakes
 				swirl in the breeze.  
@@ -29,10 +32,13 @@ public class Courtyard extends Room
 
 		Axe axe = new Axe();
 		Firewood firewood = new Firewood();
-		
+
 		super.addItem(axe);
 		super.addItem(firewood);
 		super.addItem(frontDoor);
+		
+		setHasTakenAxe(false);
+		setHasTakenFirewood(false);
 	}
 
 	/**
@@ -42,6 +48,77 @@ public class Courtyard extends Room
 	public void examine()
 	{
 		System.out.println("\nYou are in your house's " + getRoomName() + ". Your FRONT DOOR is to the EAST.\n");
+
+		if (hasTakenAxe && hasTakenFirewood)
+		{
+			this.setExaminationDescription("""
+
+					You survey the large oak tree and see wood shavings and twig debris. 
+
+					That's right, you remember you were chopping wood before... There isn't much accumulated 
+					snow here, so you guess it's been only a handful of hours.
+
+					You don't see any footprints other than your own.				
+					""");
+		}
+
+		else if (hasTakenAxe)
+		{
+			this.setExaminationDescription("""
+					Against a large oak tree, you see a stack of FIREWOOD. 
+
+					That's right, you remember you were chopping wood before... There isn't much accumulated 
+					snow on them, so you guess it's been only a handful of hours.
+
+					You don't see any footprints other than your own.				
+					""");
+		}
+
+		else if (hasTakenFirewood)
+		{
+			this.setExaminationDescription("""
+					Against a large oak tree, you see an AXE. 
+
+					That's right, you remember you were chopping wood before... There isn't much accumulated 
+					snow on it, so you guess it's been only a handful of hours.
+
+					You don't see any footprints other than your own.				
+					""");
+		}
+
+		else 
+		{
+			this.setExaminationDescription("""
+					Against a large oak tree, you see a stack of FIREWOOD and an AXE. 
+
+					That's right, you remember you were chopping wood before... There isn't much accumulated 
+					snow on these items, so you guess it's been only a handful of hours.
+
+					You don't see any footprints other than your own.				
+					""");
+		}
+
 		System.out.println(getExaminationDescription());
 	}
+
+	public Boolean getHasTakenAxe()
+	{
+		return hasTakenAxe;
+	}
+
+	public Boolean getHasTakenFirewood()
+	{
+		return hasTakenFirewood;
+	}
+
+	public void setHasTakenAxe(Boolean value)
+	{
+		this.hasTakenAxe = value;
+	}
+
+	public void setHasTakenFirewood(Boolean value)
+	{
+		this.hasTakenFirewood = value;
+	}
+
 }

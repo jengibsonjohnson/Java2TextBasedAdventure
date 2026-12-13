@@ -73,7 +73,7 @@ public class Ashes extends Ingredient
 	 * No special behavior when dropped
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
 		// No special actions
 	}
@@ -82,7 +82,7 @@ public class Ashes extends Ingredient
 	 * No special behavior when taken
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
 		// No special actions
 	}

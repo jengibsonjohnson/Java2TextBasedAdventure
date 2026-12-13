@@ -1,14 +1,15 @@
 package objects;
 
 import interfaces.*;
-import rooms.*;
+import rooms.Pantry;
+import rooms.Room;
 
 /**
  * Class for the Bottle InteractableObject; Player uses this to gather the Tonic created
  */
 public class Bottle extends InteractableObject implements Takeable, Droppable, Usable
 {
-	String resultMessage = null;
+	private String resultMessage = null;
 
 	/**
 	 * Default constructor
@@ -66,21 +67,32 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 	}
 
 	/**
-	 * Special action that happens when item is dropped
+	 * Drops the item from player's inventory. This is for if the Player has dropped the bottle in the 
+	 * Pantry after picking them up and so the description will still reflect that the bottle exist in the room
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special action
+		if (currentRoom instanceof Pantry p)
+		{
+			p.setHasTakenBottle(false);
+		}
 	}
 
 	/**
-	 * Special action that happens when the item is picked up
+	 * When Bottle is taken from the Pantry, flag it on the Pantry room object
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special action
+		if (currentRoom instanceof Pantry p)
+		{
+			p.setHasTakenBottle(true);
+		}
 	}
 
 }

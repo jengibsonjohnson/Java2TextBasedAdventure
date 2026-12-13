@@ -2,12 +2,17 @@ package objects;
 
 import rooms.*;
 
-
+/**
+ * Class for Lily InteractableObject. This is an ingredient in the Tonic.
+ */
 public class Lily extends Ingredient
 {
 	private String resultMessage = null;
 	private Boolean wasIngredientAdded;
 
+	/**
+	 * Default constructor
+	 */
 	public Lily() 
 	{
 		super("LILY", """
@@ -43,21 +48,42 @@ public class Lily extends Ingredient
 		return false;
 	}
 
+	/**
+	 * Gets the usage message to display to the Player
+	 * 
+	 * @return			the message to display
+	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 
 	{
 		return resultMessage;
 	}
 
+	/**
+	 * Drop the object from the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
+	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenLily(false);
+		}
 	}
 	
+	/**
+	 * Add the object to the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
+	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenLily(true);
+		}
 	}
 }

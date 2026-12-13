@@ -1,11 +1,10 @@
 package objects;
-
 import interfaces.*;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 /**
- * Class for Bread InteractableObject 
+ * Class for Bread InteractableObject. This item can be eaten.
  */
 public class Bread extends InteractableObject implements Edible
 {
@@ -39,7 +38,7 @@ public class Bread extends InteractableObject implements Edible
 	@Override
 	public void eat() 
 	{
-		if (getIsEaten())
+		if (Boolean.TRUE.equals(getIsEaten()))
 		{
 			System.out.println(getAllEatenMessage());
 			return;
@@ -58,13 +57,13 @@ public class Bread extends InteractableObject implements Edible
 
 		slices = eatSlice.apply(slices);
 
+		// Display eat message and how many slices remain
 		System.out.println(getEatMessage());
-
 		System.out.println("Slices remaining: " + slices + "\n");
 	}
 
 	/**
-	 * Indicated whether all the slices of the bread have been consumed
+	 * Indicates whether all the slices of the bread have been consumed
 	 * 
 	 * @return		true if there are no slices remaining, otherwise false
 	 */

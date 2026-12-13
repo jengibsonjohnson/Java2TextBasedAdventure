@@ -12,7 +12,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	private String resultMessage;
 
 	/**
-	 * Default Constuctor
+	 * Default Constructor
 	 */
 	public Key() 
 	{
@@ -78,7 +78,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	 * Special action that happens when item is dropped
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
 		// No special action
 	}
@@ -87,7 +87,7 @@ public class Key extends InteractableObject implements Takeable, Droppable, Reus
 	 * Special action that happens when the item is picked up
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
 		// No special action
 	}

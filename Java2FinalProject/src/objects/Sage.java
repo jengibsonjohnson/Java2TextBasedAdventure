@@ -2,7 +2,12 @@ package objects;
 
 import interfaces.Droppable;
 import interfaces.Takeable;
+import rooms.Kitchen;
+import rooms.Room;
 
+/**
+ * Class for Sage, an InteractableObject. This item has no usable properties for the Player.
+ */
 public class Sage extends InteractableObject implements Takeable, Droppable
 {
 	public Sage() {
@@ -13,15 +18,31 @@ public class Sage extends InteractableObject implements Takeable, Droppable
 				""");
 	}
 
+	/**
+	 * Drop the object from the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
+	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenSage(false);
+		}
 	}
-
+	
+	/**
+	 * Add the object to the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
+	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenSage(true);
+		}
 	}
 }

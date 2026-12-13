@@ -1,5 +1,7 @@
 package objects;
 
+import java.util.ArrayList;
+
 import rooms.*;
 
 /**
@@ -17,7 +19,7 @@ public class Flowers extends InteractableObject
 	private Flowers() 
 	{
 		super("FLOWERS","""
-				
+
 				A small, fragrant bouquet of the last surviving blooms before the winter sets in. 
 				Nestled in the greenery, you spot a velvety red ROSE, a cluster of SAGE, a delicate 
 				white LILY, and the slender petals of a cream-colored DAISY.		
@@ -34,12 +36,12 @@ public class Flowers extends InteractableObject
 	public Flowers(Kitchen kitchen)
 	{
 		this();
-		
+
 		if (kitchen == null)
 		{
 			return;
 		}
-		
+
 		this.kitchen = kitchen;
 	}
 
@@ -49,15 +51,15 @@ public class Flowers extends InteractableObject
 	@Override
 	public void examine()
 	{
+		// Ensure the kitchen object exists before trying to add objects to it
+		if (kitchen == null)
+		{
+			return;
+		}
+
 		// If the flowers haven't been examined yet, create the new sub-flower objects
 		if(!hasBeenExamined)
 		{
-			// Ensure the kitchen object exists before trying to add objects to it
-			if (kitchen == null)
-			{
-				return;
-			}
-			
 			// Create the new flower objects
 			Daisy daisy = new Daisy();
 			Sage sage = new Sage();
@@ -77,7 +79,70 @@ public class Flowers extends InteractableObject
 		}
 		else
 		{
-			// Show description only
+			// Build an array list for the flowers still in the vase
+			ArrayList<String> flowersRemaining = new ArrayList<>();
+
+			// If the rose hasn't been taken
+			if (!kitchen.getHasTakenRose())
+			{
+			    flowersRemaining.add("a velvety red ROSE");
+			}
+
+			// If the sage hasn't been taken
+			if (!kitchen.getHasTakenSage())
+			{
+			    flowersRemaining.add("a cluster of SAGE");
+			}
+
+			// If the lily hasn't been taken
+			if (!kitchen.getHasTakenLily())
+			{
+			    flowersRemaining.add("a delicate white LILY");
+			}
+
+			// If the daisy hasn't been taken
+			if (!kitchen.getHasTakenDaisy())
+			{
+			    flowersRemaining.add("a cream-colored DAISY");
+			}
+
+			String description;
+
+			// If all flowers have been taken, use default description
+			if (flowersRemaining.isEmpty())
+			{
+			    description = """
+			            
+			            A small, fragrant bouquet of the last surviving blooms before the winter sets in.
+			            There are no other flowers that you can name in the vase.
+			            """;
+			}
+			else
+			{
+				// Build the description from what is left in the vase
+			    String flowerText = String.join(", ", flowersRemaining);
+
+			    int lastComma = flowerText.lastIndexOf(",");
+
+			    if (flowersRemaining.size() > 1)
+			    {
+			        flowerText =
+			            flowerText.substring(0, lastComma)
+			            + " and"
+			            + flowerText.substring(lastComma + 1);
+			    }
+
+			    description = """
+			            
+			            A small, fragrant bouquet of blooms before the winter sets in. Nestled in the greenery,
+			            you spot %s.
+			            """.formatted(flowerText);
+			}
+
+			// Set the new description
+			setDescription(description);
+			
+			// Display to the Player
 			System.out.println(getDescription());
 		}
 	}

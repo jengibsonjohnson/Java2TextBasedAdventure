@@ -1,5 +1,6 @@
 package interfaces;
 import objects.*;
+import rooms.Room;
 
 /**
  * Droppable Interface, indicates that an object can be dropped from Player's inventory
@@ -9,7 +10,7 @@ public interface Droppable
 	/**
 	 * Drop the object and remove from inventory 
 	 */
-	public void drop();
+	public void drop(Room currentRoom);
 	
 	/**
 	 * Message presented to player when attempting to drop object 

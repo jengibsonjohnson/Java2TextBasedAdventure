@@ -1,10 +1,8 @@
 package objects;
-
-import interfaces.*;
 import rooms.*;
 
 /**
- * Class for Hearth InteractableObejct
+ * Class for Hearth InteractableObject. This object can be interacted with to make a fire and the Tonic for Nell
  */
 public class Hearth extends InteractableObject
 {
@@ -26,6 +24,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get flag that the fire was lit
+	 * 
 	 * @return			true if the fire has been lit, otherwise false
 	 */
 	public Boolean getFireLit()
@@ -35,6 +34,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get flag that wood was added to fire
+	 * 
 	 * @return			true if the wood has been added, otherwise false
 	 */
 	public Boolean getWoodAdded()
@@ -44,6 +44,7 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Get the flag that ashes were created
+	 * 
 	 * @return			true if the ashes were created, otherwise false
 	 */
 	public Boolean getAshesCreated()
@@ -53,28 +54,49 @@ public class Hearth extends InteractableObject
 
 	/**
 	 * Set flag that the fire was lit
+	 * 
 	 * @param fireLit			true if the fire has been lit, otherwise false
 	 */
 	public void setFireLit(Boolean fireLit)
 	{
+		// Verify a value is passed into the method
+		if (fireLit == null)
+		{
+			return;
+		}
+		
 		this.fireLit = fireLit;
 	}
 
 	/**
 	 * Set flag that wood was added to fire
+	 * 
 	 * @param woodAdded			true if wood has been added, otherwise false
 	 */
 	public void setWoodAdded(Boolean woodAdded)
 	{
+		// Verify a value is passed into the method
+		if (woodAdded == null)
+		{
+			return;
+		}
+		
 		this.woodAdded = woodAdded;
 	}
 
 	/**
 	 * Set the flag that ashes were created
+	 * 
 	 * @param ashesCreated		true if ashes created, otherwise false
 	 */
 	public void setAshesCreated(Boolean ashesCreated)
 	{
+		// Verify a value is passed into the method
+		if (ashesCreated == null)
+		{
+			return;
+		}
+		
 		this.ashesCreated = ashesCreated;
 	}
 

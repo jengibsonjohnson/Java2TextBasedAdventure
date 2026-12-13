@@ -43,8 +43,7 @@ public class CookingPot extends InteractableObject
 		resultMessage = null;
 		
 		// Check if any of the parameters are null
-		
-		if (ingredient == null || currentRoom == null || player == null)
+		if (ingredient == null || ingredient.getName() == null || currentRoom == null || player == null)
 		{
 			return false;
 		}
@@ -156,6 +155,12 @@ public class CookingPot extends InteractableObject
 	 */
 	private Boolean cookingPotHasIngredient(String name)
 	{
+		// If no name passed into method, return false
+		if (name == null)
+		{
+			return false;
+		}
+		
 		return getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
 	}
 

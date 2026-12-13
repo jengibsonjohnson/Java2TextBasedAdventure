@@ -5,10 +5,11 @@ import interfaces.Droppable;
 import interfaces.Reusable;
 import interfaces.Takeable;
 import interfaces.Usable;
+import rooms.Courtyard;
 import rooms.Room;
 
 /**
- * Class for the Axe which can be used on Breakable objects
+ * Class for the Axe which can be used on Breakable objects. It can be taken, dropped, and reused.
  */
 public class Axe extends InteractableObject implements Takeable, Droppable, Usable, Reusable
 {
@@ -27,21 +28,33 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	}
 
 	/**
-	 * Special actions on dropping the axe
+	 * Special actions on dropping the Axe from Player inventory. This is so the description can
+	 * be modified if needed.
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special drop actions
+		if (currentRoom instanceof Courtyard c)
+		{
+			c.setHasTakenAxe(false);
+		}
 	}
 
 	/**
-	 * Special actions on taking the axe
+	 * Special actions on taking the axe. If the Player picks up the Axe, update the flag on 
+	 * the Courtyard object. This is so the description can be modified if needed.
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special take actions
+		if (currentRoom instanceof Courtyard c)
+		{
+			c.setHasTakenAxe(true);
+		}
 	}
 
 	/**
@@ -50,7 +63,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 	 * @param player		the current Player
 	 * @param currentRoom	the current Room
 	 * @param targetItem	what item the Player is trying to use the Axe on
-	 * @return 				true if Axes was used to destroy item, otherwise false
+	 * @return 				true if Axe was used to destroy item, otherwise false
 	 */
 	@Override
 	public Boolean useItem(Player player, Room currentRoom, InteractableObject targetItem) 
@@ -58,7 +71,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 		resultMessage = null;
 		
 		// Check if any of the parameters are null
-		if (player == null || currentRoom == null || targetItem == null)
+		if (player == null || currentRoom == null || targetItem == null || targetItem.getName() == null)
 		{
 			return false;
 		}

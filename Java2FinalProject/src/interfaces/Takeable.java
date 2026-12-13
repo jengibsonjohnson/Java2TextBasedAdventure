@@ -1,5 +1,6 @@
 package interfaces;
 import objects.*;
+import rooms.Room;
 
 /**
  * Takeable Interface, indicates that an object can be added to the Player inventory 
@@ -9,7 +10,7 @@ public interface Takeable
 	/** 
 	 * Method to take the object and put in inventory 
 	 */
-	public void take();
+	public void take(Room currentRoom);
 	
 	/**
 	 * Message presented to player when attempting to take object 

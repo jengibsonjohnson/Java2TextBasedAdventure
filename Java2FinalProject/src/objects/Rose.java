@@ -66,21 +66,31 @@ public class Rose extends Ingredient
 	}
 
 	/**
-	 * Special action that happens when item is dropped
+	 * Drop the object from the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special action
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenRose(false);
+		}
 	}
-
+	
 	/**
-	 * Special action that happens when the item is picked up
+	 * Add the object to the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special action
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenRose(true);
+		}
 	}
 
 }

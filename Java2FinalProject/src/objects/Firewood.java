@@ -121,20 +121,32 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 	}
 
 	/**
-	 * Special action that happens when item is dropped
+	 * Special actions on dropping the Firewood from Player inventory. This is so the description 
+	 * can be modified if needed.
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Courtyard c)
+		{
+			c.setHasTakenFirewood(false);
+		}
 	}
 
 	/**
-	 * Special action that happens when the item is picked up
+	 * Special actions on taking the firewood. If the Player picks up the Firewood, update the
+	 * flag on the Courtyard object. This is so the description can be modified if needed.
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Courtyard c)
+		{
+			c.setHasTakenFirewood(true);
+		}
 	}
 }

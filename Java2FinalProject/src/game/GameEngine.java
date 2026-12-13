@@ -379,7 +379,7 @@ public class GameEngine
 								 * Tell the user it was dropped from their inventory
 								 * 5.1.a Consider logging output to a database/flat file
 								 */
-								d.drop();
+								d.drop(currentRoom);
 								displayMessage(d.getDropMessage(objectToDrop));
 								log.info("Player dropped " + objectToDrop.getName());
 							}
@@ -715,7 +715,7 @@ public class GameEngine
 									currentRoom.removeItem(objectToTake);
 
 									// Tell the user it was added to their inventory
-									t.take();
+									t.take(currentRoom);
 									displayMessage(t.getPickupMessage(objectToTake));
 									log.info("Player picked up " + objectToTake.getName());
 

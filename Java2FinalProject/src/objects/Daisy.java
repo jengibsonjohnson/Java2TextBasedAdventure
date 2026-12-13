@@ -2,9 +2,11 @@ package objects;
 
 import interfaces.Droppable;
 import interfaces.Takeable;
+import rooms.Kitchen;
+import rooms.Room;
 
 /**
- * Daisy InteractableObject
+ * Class for Daisy, an InteractableObject. This item has no usable properties for the Player.
  */
 public class Daisy extends InteractableObject implements Takeable, Droppable
 {
@@ -21,20 +23,30 @@ public class Daisy extends InteractableObject implements Takeable, Droppable
 	}
 
 	/**
-	 * Special action when the item is dropped
+	 * Drop the object from the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void drop() 
+	public void drop(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenDaisy(false);
+		}
 	}
-
+	
 	/**
-	 * Special action when the item is picked up
+	 * Add the object to the Player inventory
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
-	public void take() 
+	public void take(Room currentRoom) 
 	{
-		// No special actions
+		if (currentRoom instanceof Kitchen k)
+		{
+			k.setHasTakenDaisy(true);
+		}
 	}
 }
