@@ -6,6 +6,10 @@ import interfaces.*;
 import objects.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.*;
 import java.util.*;
 import java.util.function.Consumer;
@@ -30,6 +34,8 @@ public class GameEngine
 	private static Locale us = Locale.of("en", "US");
 	private static ArrayList<Room> rooms = new ArrayList<Room>();
 	private static GameData gameData;
+	private static Notebook notebook;
+	private static int gameSessionId;
 
 	/**
 	 * Initialize the Game data
@@ -46,6 +52,12 @@ public class GameEngine
 		Pantry pantry = new Pantry();		
 		Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());		
 		LlensRoom llensRoom = new LlensRoom();
+		
+		notebook = new Notebook();
+		gameSessionId = notebook.generateGameSessionId();
+		log.info("Game Initialized");
+		
+		notebook.AddNewNote("test note here");
 
 		rooms.add(commonRoom);
 		rooms.add(kitchen);
@@ -145,7 +157,7 @@ public class GameEngine
 
 		// Reinitialize Game and Player
 		gameData = initializeGame();
-		
+
 		if (gameData != null)
 		{
 			player = gameData.getPlayer();
@@ -203,7 +215,7 @@ public class GameEngine
 				/**
 				 * 8-10.1 Demonstration of reading/writing data from the console
 				 */
-				
+
 				// Prevent a No Such Element Exception
 				if (!sc.hasNextLine())
 				{
@@ -249,7 +261,11 @@ public class GameEngine
 					{
 						// Set the Player's current Room
 						Room currentRoom = player.getCurrentRoom();
-						
+
+						// 6.5 Use of assertions
+						// Assertions verify that the Player always has a valid room assigned to them
+						assert currentRoom != null : "Current room for Player should never be null";
+
 						// If the currentRoom is ever null, throw an error and end the game
 						if (currentRoom == null)
 						{
@@ -257,12 +273,18 @@ public class GameEngine
 							isPlaying = false;
 							break;
 						}
-						
+
 						// Convert the parsed verb into an Action enumeration
 						Action action = commandParser.apply(verb);
 
 						switch (action) 
 						{
+						case CREDITS:
+
+							displayCredits();
+
+							break;
+
 						case HELP:
 
 							// Show the game's help text
@@ -276,6 +298,10 @@ public class GameEngine
 							player.displayPlayerInventory();
 
 							break;
+							
+						case NOTEBOOK:
+							
+							// Display the notebook menu
 
 						case QUIT:
 
@@ -411,7 +437,7 @@ public class GameEngine
 							// If found check if edible, otherwise give feedback
 							if (objectToEat != null && objectToEat instanceof Edible e) 
 							{
-								e.eat();
+								e.eat(currentRoom);
 
 							} 
 							else 
@@ -424,16 +450,29 @@ public class GameEngine
 
 							break;
 
+						// Handle Examine/Look the same
 						case EXAMINE:
+						case LOOK:
 
 							// Check if the player wants to examine the current room
-							if (noun == null || noun.isEmpty() || noun.equalsIgnoreCase("room"))
+							// Handles just typing "LOOK" or "EXAMINE," "EXAMINE ROOM," "LOOK AT ROOM," and "LOOK AROUND"
+							if (noun == null 
+								|| noun.isEmpty() 
+								|| noun.equalsIgnoreCase("room") 
+								|| noun.equalsIgnoreCase("around") 
+								|| noun.equalsIgnoreCase("at room"))
 							{
 								currentRoom.examine();
 							}
 
 							else 
 							{
+								// If Player says to "Look AT something" drop the AT from the noun
+								if (noun.startsWith("AT "))
+								{
+									noun = noun.substring(3).trim();
+								}
+
 								InteractableObject objectToExamine = null;
 
 								// Check player's inventory first
@@ -519,7 +558,8 @@ public class GameEngine
 									}
 								}
 							}
-							catch (IllegalArgumentException e)
+							// 6.2 Use of catch, multi-catch, and finally clauses (this is mult-catch)
+							catch (IllegalArgumentException | NullPointerException e)
 							{
 								// Catches invalid strings and safely triggers your fallback feedback
 								displayMessage("""
@@ -541,13 +581,13 @@ public class GameEngine
 
 										Knock on what?
 										""");
-								
+
 								// Prevent a No Such Element Exception
 								if (!sc.hasNextLine())
 								{
 									break;
 								}
-								
+
 								// Get the input from the Player
 								noun = sc.nextLine().toUpperCase().trim();
 
@@ -579,7 +619,7 @@ public class GameEngine
 								k.knock(player);
 								displayMessage(k.getKnockMessage());
 							}
-							
+
 							// If the target was not found
 							else if (knockTarget == null)
 							{
@@ -588,7 +628,7 @@ public class GameEngine
 										You don't see that here.
 										""");
 							}
-							
+
 							// If the target was found but it isn't Knockable
 							else
 							{
@@ -776,7 +816,7 @@ public class GameEngine
 									{
 										break;
 									}
-									
+
 									// Get the input from the Player
 									String target = sc.nextLine().toUpperCase().trim();
 
@@ -826,7 +866,7 @@ public class GameEngine
 											}
 										}
 									}
-									
+
 									// If the object doesn't exist in the Room or their inventory
 									else
 									{
@@ -836,7 +876,7 @@ public class GameEngine
 												""");
 									}
 								}
-								
+
 								// If the object isn't Usable
 								else
 								{
@@ -879,11 +919,13 @@ public class GameEngine
 				}
 			}
 		}
+		//6.2 Use of catch, multi-catch, and finally clauses (this is catch)
 		catch (Exception ex)
 		{
 			displayMessage(ex.toString());
 			log.error(ex.getMessage());
 		}
+		//6.2 Use of catch, multi-catch, and finally clauses (this is finally)
 		finally 
 		{
 			// Close the scanner instance
@@ -896,7 +938,30 @@ public class GameEngine
 			log.info("Game session ended");
 
 			// Display thank you message
-			displayMessage("Thank you for playing!");
+			displayMessage("Thanks for playing!");
 		}
+	}
+
+	/**
+	 * Display the credits for the game
+	 * 
+	 * 6.4 Proper disposal of resources (try-with resources block)
+	 * 8-10.2 Demonstration of the FileReader and FileWriter classes
+	 */
+	public static void displayCredits()
+	{
+		try (FileReader fileReader = new FileReader("credits.txt");
+				Scanner creditScanner = new Scanner(fileReader))
+		{
+			while (creditScanner.hasNextLine())
+			{
+				displayMessage(creditScanner.nextLine());
+			}
+		}
+		catch (IOException e)
+		{
+			displayMessage("Credits file not found!");
+
+		} 
 	}
 }

@@ -1,5 +1,7 @@
 package interfaces;
 
+import rooms.Room;
+
 /**
  * Edible Interface, indicates that an object can be eaten
  */
@@ -8,7 +10,7 @@ public interface Edible
 	/**
 	 * Eat the item 
 	 */
-	public void eat();
+	public void eat(Room currentRoom);
 	
 	/** 
 	 * Check the current eaten status of the item 

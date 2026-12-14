@@ -64,3 +64,61 @@
 12-13-2026 12:49:28.760 INFO  [game.GameEngine] - Player moved EAST to Kitchen
 12-13-2026 12:49:34.582 INFO  [game.GameEngine] - Player picked up LILY
 12-13-2026 12:49:37.026 INFO  [game.GameEngine] - Player picked up ROSE
+12-13-2026 14:31:11.478 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:31:17.214 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:32:38.554 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:32:50.550 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:41:10.021 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:41:13.727 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:44:06.053 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:44:09.224 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:44:58.059 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:45:03.358 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:46:06.303 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:46:09.812 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:46:55.168 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:46:59.363 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:47:20.184 INFO  [game.GameEngine] - Player picked up KNIFE
+12-13-2026 14:47:35.413 INFO  [game.GameEngine] - Player picked up CUTTING BOARD
+12-13-2026 14:48:25.101 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:48:27.968 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 14:48:31.950 INFO  [game.GameEngine] - Player picked up KNIFE
+12-13-2026 14:48:50.131 INFO  [game.GameEngine] - Player picked up CUTTING BOARD
+12-13-2026 14:49:19.725 INFO  [game.GameEngine] - Player dropped KNIFE
+12-13-2026 14:49:32.446 INFO  [game.GameEngine] - Player dropped CUTTING BOARD
+12-13-2026 14:49:36.540 INFO  [game.GameEngine] - Player picked up KNIFE
+12-13-2026 14:49:53.173 INFO  [game.GameEngine] - Player moved WEST to Common Room
+12-13-2026 14:49:56.402 INFO  [game.GameEngine] - Player moved NORTH to Nell's Room
+12-13-2026 14:50:05.624 INFO  [game.GameEngine] - Player picked up KEY
+12-13-2026 14:50:26.978 INFO  [game.GameEngine] - Player reached Game Over.
+12-13-2026 14:50:26.979 INFO  [game.GameEngine] - Game session ended
+12-13-2026 14:52:13.677 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 14:52:27.292 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:28:59.389 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:29:46.271 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:30:20.625 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:30:52.535 INFO  [game.GameEngine] - Player quit game.
+12-13-2026 15:30:52.536 INFO  [game.GameEngine] - Game session ended
+12-13-2026 15:45:38.333 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:45:48.109 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:46:33.763 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:49:00.669 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:51:55.838 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:53:07.089 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:54:54.297 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:55:22.037 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 15:55:28.643 INFO  [game.GameEngine] - Player moved EAST to Kitchen
+12-13-2026 16:59:18.347 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:02:43.091 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:02:57.598 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:03:14.290 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:40:46.979 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:41:20.295 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:50:23.198 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:50:23.200 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:57:55.952 ERROR [game.GameEngine] - Cannot invoke "game.Notebook.AddNewNote(String)" because "game.GameEngine.notebook" is null
+12-13-2026 17:57:55.954 INFO  [game.GameEngine] - Game session ended
+12-13-2026 17:58:36.653 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:58:36.658 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:59:04.377 INFO  [game.GameEngine] - Game Initialized
+12-13-2026 17:59:04.384 INFO  [game.GameEngine] - Game Initialized

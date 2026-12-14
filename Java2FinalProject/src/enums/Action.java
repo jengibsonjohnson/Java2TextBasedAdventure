@@ -16,6 +16,7 @@ public enum Action
 	DROP,
 	EAT,
 	EXAMINE,
+	LOOK,
 	GO,
 	KNOCK,
 	MOVE,
@@ -28,5 +29,7 @@ public enum Action
 	HELP,
 	INVENTORY,
 	QUIT,
-	ROOMS
+	NOTEBOOK,
+	ROOMS,
+	CREDITS
 }

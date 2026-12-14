@@ -78,19 +78,116 @@ public class Kitchen extends Room
 	@Override
 	public void examine()
 	{
-		System.out.println("\nYou are in the " + getRoomName() + ".\n");
-		
-		this.setDescription("""
-				
-				The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
-				surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
-				beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
-				space. To one side, a stone HEARTH supports a blackened COOKING POT, while a set of
-				fire tools hangs within easy reach.
+		System.out.println("\nYou are in the " + getRoomName() + ".");
 
-				The Common Room is to the WEST and your room is to the SOUTH.
-				""");
+		if (!hasTakenCuttingBoard && !hasTakenKnife && !hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
+					beside a worn CUTTING BOARD and a sharp KNIFE. A vase of fresh FLOWERS brightens the 
+					space. To one side, a stone HEARTH supports a blackened COOKING POT, while a set of
+					fire tools hangs within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
 		
+		if (!hasTakenCuttingBoard && hasTakenKnife && !hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
+					beside a worn CUTTING BOARD. A vase of fresh FLOWERS brightens the space. To one side, 
+					a stone HEARTH supports a blackened COOKING POT, while a set of fire tools hangs within 
+					easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+		
+		if (!hasTakenCuttingBoard && hasTakenKnife && hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A worn CUTTING BOARD rests 
+					on the TABLE. A vase of fresh FLOWERS brightens the space. To one side, a stone HEARTH 
+					supports a blackened COOKING POT, while a set of fire tools hangs within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+		
+		if (hasTakenCuttingBoard && !hasTakenKnife && hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A sharp KNIFE rests on 
+					the TABLE. A vase of fresh FLOWERS brightens the space. To one side, a stone HEARTH 
+					supports a blackened COOKING POT, while a set of fire tools hangs within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+
+		if (hasTakenCuttingBoard && !hasTakenKnife && !hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
+					beside a sharp KNIFE. A vase of fresh FLOWERS brightens the space. To one side, a
+					stone HEARTH supports a blackened COOKING POT, while a set of fire tools hangs within
+					easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+		
+		if (hasTakenCuttingBoard && hasTakenKnife && !hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A loaf of BREAD rests 
+					on the TABLE. A vase of fresh FLOWERS brightens the space. To one side, a stone HEARTH
+					supports a blackened COOKING POT, while a set of fire tools hangs within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+		
+		if (!hasTakenCuttingBoard && !hasTakenKnife && hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A worn CUTTING BOARD and 
+					a sharp KNIFE rest on the table. A vase of fresh FLOWERS brightens the space. To one 
+					side, a stone HEARTH supports a blackened COOKING POT, while a set of fire tools hangs 
+					within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+		
+		if (hasTakenCuttingBoard && hasTakenKnife && hasEatenAllBread)
+		{
+			this.setExaminationDescription("""
+
+					The Kitchen holds the faint scent of fresh bread and burning firewood. A sturdy TABLE 
+					surrounded by several CHAIRS occupies the center of the room. A vase of fresh FLOWERS 
+					brightens the space. To one side, a stone HEARTH supports a blackened COOKING POT, 
+					while a set of fire tools hangs within easy reach.
+
+					The Common Room is to the WEST and your room is to the SOUTH.
+					""");
+		}
+
 		System.out.println(getExaminationDescription());
 	}
 
@@ -169,4 +266,66 @@ public class Kitchen extends Room
 	{
 		this.hasTakenDaisy = value;
 	}
+	
+	/**
+	 * Get if the Player has taken the Cutting Board object 
+	 * 
+	 * @return 			true if has taken, otherwise false
+	 */
+	public Boolean getHasTakenCuttingBoard()
+	{
+		return hasTakenCuttingBoard;
+	}
+	
+	/**
+	 * Get if the Player has taken the Knife object 
+	 * 
+	 * @return 			true if has taken, otherwise false
+	 */
+	public Boolean getHasTakenKnife()
+	{
+		return hasTakenKnife;
+	}
+	
+	/**
+	 * Get if the Player has eaten all the Bread object 
+	 * 
+	 * @return 			true if has taken, otherwise false
+	 */
+	public Boolean getHasEatenAllBread()
+	{
+		return hasEatenAllBread;
+	}
+	
+	/**
+	 * Set if the Player has taken the Cutting Board object 
+	 * 
+	 * @param value			true if has taken, otherwise false
+	 */
+	public void setHasTakenCuttingBoard(Boolean value)
+	{
+		this.hasTakenCuttingBoard = value;
+	}
+	
+	/**
+	 * Set if the Player has taken the Knife object 
+	 * 
+	 * @param value			true if has taken, otherwise false
+	 */
+	public void setHasTakenKnife(Boolean value)
+	{
+		this.hasTakenKnife = value;
+	}
+	
+	/**
+	 * Set if the Player has eaten all the Bread object 
+	 * 
+	 * @param value			true if has taken, otherwise false
+	 */
+	public void setHasEatenAllBread(Boolean value)
+	{
+		this.hasEatenAllBread = value;
+	}
+	
+	
 }

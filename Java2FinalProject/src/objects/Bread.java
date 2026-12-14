@@ -1,5 +1,8 @@
 package objects;
 import interfaces.*;
+import rooms.Kitchen;
+import rooms.Room;
+
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
@@ -36,20 +39,12 @@ public class Bread extends InteractableObject implements Edible
 	 * slices are consumed, the Bread can no longer be eaten
 	 */
 	@Override
-	public void eat() 
+	public void eat(Room currentRoom) 
 	{
 		// If all the bread has been eaten
 		if (Boolean.TRUE.equals(getIsEaten()))
-		{
-			System.out.println(getAllEatenMessage());
-			return;
-		}
-
-		// If the number of slices is zero, set that all the bread is eaten
-		if (slices == 0)
-		{
-			setIsEaten(true);
-			System.out.println(getAllEatenMessage());
+		{		
+			System.out.println("\n" + getAllEatenMessage());
 			return;
 		}
 
@@ -58,6 +53,22 @@ public class Bread extends InteractableObject implements Edible
 		UnaryOperator<Integer> eatSlice = count -> count - 1;
 
 		slices = eatSlice.apply(slices);
+		
+		if (slices == 0)
+		{
+			setIsEaten(true);
+			
+			System.out.println(getEatMessage());
+			System.out.println(getAllEatenMessage());
+			
+			// Update the room object to reflect that all bread has been eaten
+			if (currentRoom instanceof Kitchen k)
+			{
+				k.setHasEatenAllBread(true);
+			}
+			
+			return;
+		}
 
 		// Display eat message and how many slices remain
 		System.out.println(getEatMessage());
@@ -110,7 +121,6 @@ public class Bread extends InteractableObject implements Edible
 	public String getAllEatenMessage() 
 	{
 		return """
-
 				There is no more BREAD to eat.
 				""";
 	}

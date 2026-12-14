@@ -30,13 +30,13 @@ public final class Helper
 				\tREAD LETTER
 				\tUSE AXE
 				
-				Available commands
+				Available Commands
 				---------------------
 				CLOSE\t\t- Close an object
 				DRINK\t\t- Drink a liquid
 				DROP\t\t- Drop an item from inventory
 				EAT\t\t- Eat a food item
-				EXAMINE\t\t- Examine an object more closely
+				EXAMINE/LOOK\t- Examine an object more closely
 				KNOCK\t\t- Knock on an item
 				GO\t\t- Move to another location
 				MOVE\t\t- Move an object
@@ -45,12 +45,14 @@ public final class Helper
 				TAKE\t\t- Add an item to your inventory
 				USE\t\t- Use an item (will ask for target)
 
-				Single-word commands
+				Single-word Commands
 				---------------------
 				HELP\t\t- Display this help menu
 				INVENTORY\t- View your current inventory
-				QUIT\t\t- Exit the game
+				NOTEBOOK\t- View your in-game notebook
 				ROOMS\t\t- View your visited Rooms
+				CREDITS\t\t- Display game credits
+				QUIT\t\t- Exit the game				
 				
 				===================================
 				""";
