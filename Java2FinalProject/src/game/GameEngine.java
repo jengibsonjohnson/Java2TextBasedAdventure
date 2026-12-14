@@ -350,7 +350,7 @@ public class GameEngine
 
 									break;
 
-									// See All Notes
+								// See All Notes
 								case 2:
 
 									ArrayList<String> notes = notebook.seeAllNotesForSession();
@@ -378,7 +378,7 @@ public class GameEngine
 
 									break;
 
-									// Delete A Note
+								// Delete A Note
 								case 3:
 
 									String notebookDeleteNote;
@@ -408,7 +408,7 @@ public class GameEngine
 
 									break;
 
-									// Edit A Note
+								// Edit A Note
 								case 4:
 
 									String notebookEditNote;
@@ -457,13 +457,28 @@ public class GameEngine
 
 									break;
 
-									// Exit
+								// Export
 								case 5:
+									
+									notebook.exportNotesToFile();
+									
+									break;
+									
+								// Delete Export
+								case 6:
+									
+									notebook.deleteExportFile();
+									
+									break;
+									
+								// Exit
+								case 7:
 									notebookOpen = false;
+									System.out.println("");
 									break;
 
 								default:
-									if (notebookActionParsed > 5)
+									if (notebookActionParsed > 7)
 									{
 										displayMessage("\nNot a valid selection.");
 									}

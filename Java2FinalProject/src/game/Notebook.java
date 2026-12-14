@@ -1,5 +1,9 @@
 package game;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -259,10 +263,66 @@ public class Notebook
 				- 2 -----> See All Notes
 				- 3 -----> Delete A Note
 				- 4 -----> Edit A Note
-				- 5 -----> Exit
+				- 5 -----> Export Notes for Session
+				- 6 -----> Delete Exported Notes for Session
+				- 7 -----> Exit
 
 				=======================================
 				""");
+	}
 
+	/**
+	 * Create an export of all notes in the database, will update existing file if one already exists
+	 *
+	 * 9.1 Manipulation of an existing file on local machine (read in values, write to values)
+	 * 9.2 Creation and deletion of a file stored locally
+	 */
+	public void exportNotesToFile()
+	{
+		ArrayList<String> exportNotes = seeAllNotesForSession();
+
+		try (BufferedWriter writer = new BufferedWriter(new FileWriter("NotebookExport.txt")))
+
+		{
+			writer.write("=== THE LAST RECIPE NOTEBOOK ===");
+			writer.newLine();
+
+			for (String note : exportNotes)
+			{
+				writer.write(note);
+				writer.newLine();
+			}
+
+			System.out.println("\nNotes exported successfully.");
+
+		}
+		catch (IOException e)
+		{
+			System.out.println("\nError exporting notes.");
+			e.printStackTrace();
+		}	
+	}
+
+	/**
+	 * Delete the stored export of all notes created by the exportNotesToFile() method
+	 * 
+	 * 9.2 Creation and deletion of a file stored locally
+	 */
+	public void deleteExportFile()
+	{
+		// Find the export file in the directory
+		File exportFile = new File("NotebookExport.txt");
+
+		// Delete the file if it exists
+		if (exportFile.delete())
+		{
+			System.out.println("\nExport file deleted.");
+		}
+		else
+		{
+			// Inform Player if no file was found to delete
+			System.out.println("\nExport file not found.");
+		}
 	}
 }
+
