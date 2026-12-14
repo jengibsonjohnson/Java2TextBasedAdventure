@@ -5,9 +5,21 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
+/**
+ * Class for the Notebook. This is where the Player can add a note, edit a note, delete a note or edit a note for their game session.
+ * The Notebook was implemented using SQLite and JDBC. Database resources are managed through try-with-catch resources blocks and all
+ * SQL statements are executed with Prepared Statement objects
+ * 
+ * 10.1 Implementation of a database with basic CRUD operations (Create, Read, Update, Delete)
+ * 10.2 Proper opening and closure of a Database resource
+ * 10.3 Inclusion of prepared statements if user input is used on SQL statements
+
+ */
 public class Notebook 
 {
+	// Identifier for this game session
 	private int gameSessionId;
 
 	/**
@@ -22,12 +34,13 @@ public class Notebook
 		// Identify the Insert string statement
 		String sql = "INSERT INTO GameSession (CreatedOn) VALUES (CURRENT_TIMESTAMP)";
 
+		// Connect to the database
 		try (Connection connection = DriverManager.getConnection(GameNotebookDatabase.jdbcUrl);
 				PreparedStatement pstmt = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS))
 		{
 			pstmt.executeUpdate();
 
-			// Get the generated PetId from the insert and pass back to Dog
+			// Get the generated gameSessionId from the insert and pass back to caller
 			try (ResultSet key = pstmt.getGeneratedKeys())
 			{
 				if (key.next()) 
@@ -42,7 +55,7 @@ public class Notebook
 		catch (SQLException e) 
 		{
 			// Notify the user of an error
-			System.out.println("There was an issue adding the Notes record to the database.");
+			System.out.println("\nThere was an issue adding the Notes record to the database.");
 			e.printStackTrace();
 		}
 
@@ -71,6 +84,7 @@ public class Notebook
 
 	/**
 	 * Adds a New Note to the Notebook
+	 * 
 	 * @param noteText		the note text
 	 * @return				true if successful, otherwise false
 	 */
@@ -90,11 +104,165 @@ public class Notebook
 		catch (SQLException e) 
 		{
 			// Notify the user of an error
-			System.out.println("There was an issue adding the Notes record to the database.");
+			System.out.println("\nThere was an issue adding the Notes record to the database.");
 			e.printStackTrace();
 			return false;
 		}
 
 		return true;
+	}
+
+	/**
+	 * Method to allow the Player to see all their game session notes
+	 * 
+	 * @return 			Array List of All Notes for the game session
+	 */
+	public ArrayList<String> seeAllNotesForSession()
+	{
+		ArrayList<String> notesList = new ArrayList<>();
+
+		String sql = """
+				SELECT 
+				Id,
+				Notes,
+				CreatedOn,
+				ModifiedOn
+				FROM GameNotebook
+				WHERE GameSessionId = ?
+				""";
+
+		// Run the SQL Query
+		try (Connection connection = DriverManager.getConnection(GameNotebookDatabase.jdbcUrl);
+				PreparedStatement pstmt = connection.prepareStatement(sql))
+		{
+			pstmt.setInt(1, this.gameSessionId);
+
+			try (ResultSet result = pstmt.executeQuery()) 
+			{
+				// Read the resultSet
+				while (result.next())
+				{
+					int id = result.getInt("Id");
+					String note = result.getString("Notes");
+					String dateAdded = result.getString("CreatedOn");
+					String dateModified = result.getString("ModifiedOn");
+
+					notesList.add("#" + id + ": " + note + " (Created: " + dateAdded + ")" + " (Modified: " + dateModified + ")");
+				}
+			}
+		}
+		// This exception will catch either try blocks failing
+		catch (SQLException e) 
+		{
+			System.out.println("\nCan't connect to database!");
+			e.printStackTrace();
+		}
+
+		return notesList;
+	}
+
+	/**
+	 * Deletes a note from the game session, if it exists
+	 * 
+	 * @param id			the ID of the Note to delete
+	 */
+	public void deleteNoteFromSession(int id)
+	{
+		String sql = """
+				DELETE FROM GameNotebook
+				WHERE GameSessionId = ? AND Id = ?
+				""";
+
+		// Run the SQL Query
+		try (Connection connection = DriverManager.getConnection(GameNotebookDatabase.jdbcUrl);
+				PreparedStatement pstmt = connection.prepareStatement(sql))
+		{
+			pstmt.setInt(1, this.gameSessionId);
+			pstmt.setInt(2, id);
+
+			int rowsAffected = pstmt.executeUpdate();
+
+			// Determine what to show to the Player based on result of the delete query
+			if (rowsAffected > 0)
+			{
+				System.out.println("\nNote deleted.");
+			}
+			else
+			{
+				System.out.println("\nNo matching note found.");
+			}
+
+		}
+
+		// This exception will catch either try blocks failing
+		catch (SQLException e) 
+		{
+			System.out.println("Can't connect to database!");
+			e.printStackTrace();
+		}
+
+	}
+
+	/**
+	 * Updates Note text for the existing session, if that note exists
+	 * @param updateText
+	 */
+	public void updateExistingNoteInSession(String updateText, int idToUpdate)
+	{
+		String sql = """
+				UPDATE GameNotebook
+				SET Notes = ?,
+				ModifiedOn = CURRENT_TIMESTAMP
+				WHERE GameSessionId = ? AND Id = ?
+				""";
+
+		// Run the SQL Query
+		try (Connection connection = DriverManager.getConnection(GameNotebookDatabase.jdbcUrl);
+				PreparedStatement pstmt = connection.prepareStatement(sql))
+		{
+			pstmt.setString(1, updateText);
+			pstmt.setInt(2, this.gameSessionId);
+			pstmt.setInt(3, idToUpdate);
+
+			int rowsAffected = pstmt.executeUpdate();
+
+			// Determine what to show to the Player based on result of the delete query
+			if (rowsAffected > 0)
+			{
+				System.out.println("\nNote updated.");
+			}
+			else
+			{
+				System.out.println("\nNo matching note found.");
+			}
+		}
+		// This exception will catch either try blocks failing
+		catch (SQLException e) 
+		{
+			System.out.println("Can't connect to database!");
+			e.printStackTrace();
+		}
+	}
+
+	/** 
+	 * Displays the Notebook Menu
+	 */
+	public void displayMenu() 
+	{
+		System.out.println("""
+
+				====== Notebook Menu ==================
+
+				What would you like to do?
+
+				- 1 -----> Add New Note
+				- 2 -----> See All Notes
+				- 3 -----> Delete A Note
+				- 4 -----> Edit A Note
+				- 5 -----> Exit
+
+				=======================================
+				""");
+
 	}
 }

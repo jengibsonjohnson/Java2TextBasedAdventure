@@ -52,12 +52,10 @@ public class GameEngine
 		Pantry pantry = new Pantry();		
 		Courtyard courtyard = new Courtyard(commonRoom.getFrontDoor());		
 		LlensRoom llensRoom = new LlensRoom();
-		
+
 		notebook = new Notebook();
 		gameSessionId = notebook.generateGameSessionId();
 		log.info("Game Initialized");
-		
-		notebook.AddNewNote("test note here");
 
 		rooms.add(commonRoom);
 		rooms.add(kitchen);
@@ -298,10 +296,182 @@ public class GameEngine
 							player.displayPlayerInventory();
 
 							break;
-							
+
 						case NOTEBOOK:
-							
-							// Display the notebook menu
+
+							// Keep the notebook open while Player is using
+							boolean notebookOpen = true;
+
+							while (notebookOpen) 
+							{
+								String notebookAction;
+								int notebookActionParsed = -1;
+
+								// Display the notebook menu
+								//notebook.AddNewNote("test note here");
+								notebook.displayMenu();
+
+								// Prevent a No Such Element Exception
+								if (!sc.hasNextLine())
+								{
+									break;
+								}
+
+								// Get the input from the Player
+								notebookAction = sc.nextLine().toUpperCase().trim();
+
+								// Cast the value as an integer
+								try 
+								{
+									notebookActionParsed = Integer.parseInt(notebookAction);
+								}
+								catch (NumberFormatException nf)
+								{
+									displayMessage("\nNot a valid selection.");
+									//log.error(nf.getMessage());
+								}
+
+								switch (notebookActionParsed)
+								{
+
+								// Add a New Note
+								case 1:
+
+									String notebookAddNote;
+
+									System.out.println("""
+
+											What note would you like to add?
+											""");
+
+									notebookAddNote = sc.nextLine().trim();
+
+									notebook.AddNewNote(notebookAddNote);
+
+									break;
+
+									// See All Notes
+								case 2:
+
+									ArrayList<String> notes = notebook.seeAllNotesForSession();
+
+									if (notes.isEmpty())
+									{
+										displayMessage("""
+
+												No notes have been recorded.
+												""");
+									}
+									else
+									{
+										displayMessage("""
+
+												================================================
+												YOUR NOTEBOOK NOTES
+												================================================""");
+
+										for (String note : notes)
+										{
+											displayMessage(note);
+										}
+									}
+
+									break;
+
+									// Delete A Note
+								case 3:
+
+									String notebookDeleteNote;
+									int notebookDeleteNoteParsed = -1;
+
+									System.out.println("""
+
+											What note would you like to delete?
+											""");
+
+									notebookDeleteNote = sc.nextLine().trim();
+
+									try
+									{
+										notebookDeleteNoteParsed = Integer.parseInt(notebookDeleteNote);
+									}
+									catch (NumberFormatException nf)
+									{
+										displayMessage("\nNot a valid selection.");
+										//log.error(nf.getMessage());
+									}
+
+									if (notebookDeleteNoteParsed > 0)
+									{
+										notebook.deleteNoteFromSession(notebookDeleteNoteParsed);
+									}
+
+									break;
+
+									// Edit A Note
+								case 4:
+
+									String notebookEditNote;
+									int notebookEditNoteParsed = -1;
+									String updateText;
+
+									System.out.println("""
+
+											Which note would you like to edit?
+											""");
+
+									if (!sc.hasNextLine())
+									{
+										break;
+									}
+
+									// Get the input from the Player
+									notebookEditNote = sc.nextLine().trim();
+
+									try
+									{
+										notebookEditNoteParsed = Integer.parseInt(notebookEditNote);
+									}
+									catch (NumberFormatException nf)
+									{
+										displayMessage("\nNot a valid selection.");
+										//log.error(nf.getMessage());
+									}
+
+									if (notebookEditNoteParsed > 0)
+									{
+										System.out.println("""
+
+												What would you like to update the text to?
+												""");
+
+										if (!sc.hasNextLine())
+										{
+											break;
+										}
+
+										updateText = sc.nextLine().trim();
+
+										notebook.updateExistingNoteInSession(updateText, notebookEditNoteParsed);
+									}
+
+									break;
+
+									// Exit
+								case 5:
+									notebookOpen = false;
+									break;
+
+								default:
+									if (notebookActionParsed > 5)
+									{
+										displayMessage("\nNot a valid selection.");
+									}
+									break;
+								}
+							}
+
+							break;
 
 						case QUIT:
 
@@ -450,17 +620,17 @@ public class GameEngine
 
 							break;
 
-						// Handle Examine/Look the same
+							// Handle Examine/Look the same
 						case EXAMINE:
 						case LOOK:
 
 							// Check if the player wants to examine the current room
 							// Handles just typing "LOOK" or "EXAMINE," "EXAMINE ROOM," "LOOK AT ROOM," and "LOOK AROUND"
 							if (noun == null 
-								|| noun.isEmpty() 
-								|| noun.equalsIgnoreCase("room") 
-								|| noun.equalsIgnoreCase("around") 
-								|| noun.equalsIgnoreCase("at room"))
+							|| noun.isEmpty() 
+							|| noun.equalsIgnoreCase("room") 
+							|| noun.equalsIgnoreCase("around") 
+							|| noun.equalsIgnoreCase("at room"))
 							{
 								currentRoom.examine();
 							}
