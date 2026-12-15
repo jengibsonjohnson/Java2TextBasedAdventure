@@ -43,7 +43,9 @@ public class HiddenCompartment extends InteractableObject implements Openable
 
 	/**
 	 * Open the hatch and reveal the hidden compartment
+	 * 
 	 * @param currentRoom 		the Player's current room
+	 * @param player			the Player
 	 */
 	@Override
 	public void open(Room currentRoom, Player player) 
@@ -101,6 +103,8 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	
 	/**
 	 * Close the hatch to conceal the compartment
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	@Override
 	public void close(Room currentRoom) 
@@ -155,7 +159,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	/**
 	 * Gets whether the key has been created
 	 * 
-	 * @return
+	 * @return				true if the key has been created, otherwise false
 	 */
 	public Boolean getIsKeyCreated()
 	{
@@ -165,7 +169,7 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	/**
 	 * Set whether the key has been created
 	 * 
-	 * @param value
+	 * @param value				true if the key has been created, otherwise false
 	 */
 	public void setIsKeyCreated(Boolean value)
 	{
@@ -173,9 +177,9 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	}
 	
 	/**
-	 * Gets whether the key has been created
+	 * Gets whether the key has been taken
 	 * 
-	 * @return
+	 * @return				true if the key has been taken, otherwise false
 	 */
 	public Boolean getIsKeyTaken()
 	{
@@ -183,9 +187,9 @@ public class HiddenCompartment extends InteractableObject implements Openable
 	}
 
 	/**
-	 * Set whether the key has been created
+	 * Set whether the key has been taken
 	 * 
-	 * @param value
+	 * @param value				true if the key has been taken, otherwise false
 	 */
 	public void setIsKeyTaken(Boolean value)
 	{

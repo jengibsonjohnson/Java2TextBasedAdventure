@@ -43,6 +43,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 			return false;
 		}
 		
+		// If the player is trying to collect the Tonic
 		if (targetItem instanceof Tonic t)
 		{
 			t.collectTonic(player, t, this, currentRoom);
@@ -52,6 +53,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 			ItemFinder<CookingPot> potFinder = new ItemFinder<>(CookingPot.class);
 			CookingPot pot = potFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
 			
+			// Set that the Tonic is collected
 			if (pot instanceof CookingPot p)
 			{
 				p.setIsCollected(true);
@@ -104,6 +106,7 @@ public class Bottle extends InteractableObject implements Takeable, Droppable, U
 		{
 			p.setHasTakenBottle(true);
 			
+			// Set a new description
 			this.setDescription("""
 					
 					An empty glass bottle.

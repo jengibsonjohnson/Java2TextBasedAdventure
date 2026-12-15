@@ -55,7 +55,7 @@ public class GameEngine
 
 		notebook = new Notebook();
 		gameSessionId = notebook.generateGameSessionId();
-		log.info("Game Initialized");
+		log.info("Game Session Initialized: " + gameSessionId);
 
 		rooms.add(commonRoom);
 		rooms.add(kitchen);
@@ -165,7 +165,7 @@ public class GameEngine
 
 	/**
 	 * Consumer was implemented here to handle displaying messages to the Player. The Consumer accepts 
-	 * a String and outputs it to the console. This helper method is called game whenever Player feedback needs to display
+	 * a String and outputs it to the console. This helper method is called whenever Player feedback needs to display
 	 * 
 	 * @param message
 	 */
@@ -179,7 +179,7 @@ public class GameEngine
 	/**
 	 * Test method to display all rooms in descending alphabetical order. Uses the Room’s compareTo()
 	 * method from the Comparable interface and allows the list to be sorted in another order (in
-	 * this case, it is reverse-alphabetical
+	 * this case, it is reverse-alphabetical)
 	 * 
 	 * @param rooms		List of rooms
 	 */
@@ -190,6 +190,29 @@ public class GameEngine
 
 		// Print the room list
 		rooms.forEach(room -> displayMessage(room.getRoomName()));
+	}
+	
+	/**
+	 * Display the credits for the game
+	 * 
+	 * 6.4 Proper disposal of resources (try-with resources block)
+	 * 8-10.2 Demonstration of the FileReader and FileWriter classes
+	 */
+	public static void displayCredits()
+	{
+		try (FileReader fileReader = new FileReader("credits.txt");
+				Scanner creditScanner = new Scanner(fileReader))
+		{
+			while (creditScanner.hasNextLine())
+			{
+				displayMessage(creditScanner.nextLine());
+			}
+		}
+		catch (IOException e)
+		{
+			displayMessage("Credits file not found!");
+
+		} 
 	}
 
 	/**
@@ -241,7 +264,7 @@ public class GameEngine
 					String verb;
 					String noun = "";
 
-					// If the there is only one word, then set the verb
+					// If there is only one word, then set the verb
 					if (firstSpaceIndex == -1)
 					{
 						verb = command;
@@ -331,6 +354,7 @@ public class GameEngine
 									//log.error(nf.getMessage());
 								}
 
+								// If command was successfully parsed into integer, continue
 								switch (notebookActionParsed)
 								{
 
@@ -339,6 +363,7 @@ public class GameEngine
 
 									String notebookAddNote;
 
+									// Get input from Player for new note
 									System.out.println("""
 
 											What note would you like to add?
@@ -346,6 +371,7 @@ public class GameEngine
 
 									notebookAddNote = sc.nextLine().trim();
 
+									// Add the new note
 									notebook.AddNewNote(notebookAddNote);
 
 									break;
@@ -355,6 +381,7 @@ public class GameEngine
 
 									ArrayList<String> notes = notebook.seeAllNotesForSession();
 
+									// If no notes have been recorded for this game session
 									if (notes.isEmpty())
 									{
 										displayMessage("""
@@ -362,6 +389,7 @@ public class GameEngine
 												No notes have been recorded.
 												""");
 									}
+									// Display all notes found for this game session
 									else
 									{
 										displayMessage("""
@@ -384,6 +412,7 @@ public class GameEngine
 									String notebookDeleteNote;
 									int notebookDeleteNoteParsed = -1;
 
+									// Get input from Player about what note they want to delete
 									System.out.println("""
 
 											What note would you like to delete?
@@ -391,6 +420,7 @@ public class GameEngine
 
 									notebookDeleteNote = sc.nextLine().trim();
 
+									// Attempt to parse the value as an integer
 									try
 									{
 										notebookDeleteNoteParsed = Integer.parseInt(notebookDeleteNote);
@@ -398,9 +428,9 @@ public class GameEngine
 									catch (NumberFormatException nf)
 									{
 										displayMessage("\nNot a valid selection.");
-										//log.error(nf.getMessage());
 									}
 
+									// If the value is a valid integer, check to see if that id exists for the game session
 									if (notebookDeleteNoteParsed > 0)
 									{
 										notebook.deleteNoteFromSession(notebookDeleteNoteParsed);
@@ -415,6 +445,7 @@ public class GameEngine
 									int notebookEditNoteParsed = -1;
 									String updateText;
 
+									// Get input from Player about what note they want to edit
 									System.out.println("""
 
 											Which note would you like to edit?
@@ -425,9 +456,9 @@ public class GameEngine
 										break;
 									}
 
-									// Get the input from the Player
 									notebookEditNote = sc.nextLine().trim();
 
+									// Try to parse the value provided to an integer
 									try
 									{
 										notebookEditNoteParsed = Integer.parseInt(notebookEditNote);
@@ -435,9 +466,9 @@ public class GameEngine
 									catch (NumberFormatException nf)
 									{
 										displayMessage("\nNot a valid selection.");
-										//log.error(nf.getMessage());
 									}
 
+									// Get the input from the Player for the edited note text
 									if (notebookEditNoteParsed > 0)
 									{
 										System.out.println("""
@@ -452,6 +483,7 @@ public class GameEngine
 
 										updateText = sc.nextLine().trim();
 
+										// Update the existing note with the new note text
 										notebook.updateExistingNoteInSession(updateText, notebookEditNoteParsed);
 									}
 
@@ -460,6 +492,7 @@ public class GameEngine
 								// Export
 								case 5:
 									
+									// Export the file (locally only)
 									notebook.exportNotesToFile();
 									
 									break;
@@ -467,29 +500,40 @@ public class GameEngine
 								// Delete Export
 								case 6:
 									
+									// Delete exported file (locally only)
 									notebook.deleteExportFile();
 									
 									break;
 									
 								// Exit
 								case 7:
+									// Close the while loop
 									notebookOpen = false;
 									System.out.println("");
+									
 									break;
 
+								// Default or otherwise invalid integer passed in
 								default:
-									if (notebookActionParsed > 7)
+									if (notebookActionParsed > 7 || notebookActionParsed <= 0)
 									{
 										displayMessage("\nNot a valid selection.");
 									}
+									
 									break;
 								}
 							}
+							
+							// Tell Player their notebook has closed and they are back to the game
+							displayMessage("""
+									Notebook closed. Please provide a command to continue.
+									""");
 
 							break;
 
 						case QUIT:
 
+							// Player quits the game
 							displayMessage("""
 
 									You have quit the game.
@@ -541,6 +585,7 @@ public class GameEngine
 
 							InteractableObject itemToDrink = null;
 
+							// Get the item to drink from Player input
 							itemToDrink = player.searchInventory(noun);
 
 							if (itemToDrink == null)
@@ -548,7 +593,7 @@ public class GameEngine
 								itemToDrink = currentRoom.searchInventory(noun);
 							}
 
-							// Drink if found
+							// Drink if found and is Drinkable
 							if (itemToDrink != null && itemToDrink instanceof Drinkable d) 
 							{
 								Boolean drank = d.getDrinkEffect(player, currentRoom);
@@ -635,7 +680,7 @@ public class GameEngine
 
 							break;
 
-							// Handle Examine/Look the same
+						// Handle Examine/Look the same
 						case EXAMINE:
 						case LOOK:
 
@@ -694,21 +739,23 @@ public class GameEngine
 
 								if (direction != null)
 								{
-									// check if the direction the player chose has an exit
+									// Check if the direction the player chose has an exit
 									Room newRoom = currentRoom.getExit(noun);
 
-									// check if the Player is trying to get to Nell's Room when the door is locked
+									// Check if the Player is trying to get to Nell's Workshop when the door is locked by default 
 									if (currentRoom instanceof NellsRoom && direction == Direction.EAST)
 									{
 										ItemFinder<NellsDoor> doorFinder = new ItemFinder<>(NellsDoor.class);
 										NellsDoor door = doorFinder.findFirstIn(currentRoom.getInventory()).orElse(null);
 
+										// If the door is in the Player's current room and it's locked
 										if (door != null && Boolean.TRUE.equals(door.getIsLocked()))
 										{
 											displayMessage(door.getLockedMessage());
 											break;
 										}
 
+										// If the door is in the Player's current room and is unlocked, but closed
 										if (door != null && !Boolean.TRUE.equals(door.getIsOpen()))
 										{
 											displayMessage("""
@@ -722,7 +769,7 @@ public class GameEngine
 									if (newRoom != null)
 									{
 										/**
-										 * if so, update the player's current room to the neighboring room
+										 * If room has this exit, update the player's current room to the neighboring room
 										 * Add the visited room to the Player’s visited room list; the Set will
 										 * prevent the room being added more than once so the Player will not
 										 * see duplicate rooms when viewing the list
@@ -743,10 +790,10 @@ public class GameEngine
 									}
 								}
 							}
-							// 6.2 Use of catch, multi-catch, and finally clauses (this is mult-catch)
+							// 6.2 Use of catch, multi-catch, and finally clauses (this is a multi-catch)
 							catch (IllegalArgumentException | NullPointerException e)
 							{
-								// Catches invalid strings and safely triggers your fallback feedback
+								// Catches invalid strings and safely triggers fallback feedback
 								displayMessage("""
 
 										Not a valid direction.
@@ -839,10 +886,10 @@ public class GameEngine
 								objectToMove = currentRoom.searchInventory(noun);
 							}
 
-							// Close if found
+							// If the object was found and it is Moveable
 							if (objectToMove != null && objectToMove instanceof Moveable m) 
 							{
-								m.move();
+								m.move(currentRoom);
 								displayMessage(m.getMoveMessage());
 							} 
 							else 
@@ -1125,28 +1172,5 @@ public class GameEngine
 			// Display thank you message
 			displayMessage("Thanks for playing!");
 		}
-	}
-
-	/**
-	 * Display the credits for the game
-	 * 
-	 * 6.4 Proper disposal of resources (try-with resources block)
-	 * 8-10.2 Demonstration of the FileReader and FileWriter classes
-	 */
-	public static void displayCredits()
-	{
-		try (FileReader fileReader = new FileReader("credits.txt");
-				Scanner creditScanner = new Scanner(fileReader))
-		{
-			while (creditScanner.hasNextLine())
-			{
-				displayMessage(creditScanner.nextLine());
-			}
-		}
-		catch (IOException e)
-		{
-			displayMessage("Credits file not found!");
-
-		} 
 	}
 }

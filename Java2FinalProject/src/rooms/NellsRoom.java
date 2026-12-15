@@ -116,6 +116,7 @@ public class NellsRoom extends Room
 	
 	/**
 	 * Get the value for whether the book has been taken from the room
+	 * 
 	 * @return		true if the book has been taken, otherwise false
 	 */
 	public Boolean getHasBookBeenTaken()

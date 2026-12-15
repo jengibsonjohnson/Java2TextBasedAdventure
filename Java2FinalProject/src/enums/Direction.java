@@ -3,11 +3,6 @@
  */
 package enums;
 
-import game.*;
-import interfaces.*;
-import objects.*;
-import rooms.*;
-
 /**
  * Enum for Player Direction
  */

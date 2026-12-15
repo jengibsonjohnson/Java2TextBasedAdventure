@@ -1,10 +1,5 @@
 package enums;
 
-import game.*;
-import interfaces.*;
-import objects.*;
-import rooms.*;
-
 /**
  * Enum for Player Actions
  * 1.8 Use of enumerations (enums)

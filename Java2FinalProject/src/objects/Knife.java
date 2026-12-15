@@ -24,6 +24,8 @@ public class Knife extends InteractableObject implements Takeable, Droppable
 
 	/**
 	 * Special action when the Player drops this item
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
 	public void drop(Room currentRoom) 
@@ -37,6 +39,8 @@ public class Knife extends InteractableObject implements Takeable, Droppable
 
 	/**
 	 * Special action when the Player picks up this item
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
 	public void take(Room currentRoom) 

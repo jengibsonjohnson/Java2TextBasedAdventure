@@ -90,6 +90,7 @@ public class Pantry extends Room
 
 	/**
 	 * Sets whether the Player has taken the bottle
+	 * 
 	 * @param value 		true if taken, otherwise false
 	 */
 	public void setHasTakenBottle(Boolean value)
@@ -99,6 +100,7 @@ public class Pantry extends Room
 
 	/**
 	 * Gets the value for whether the Player has taken the bottle
+	 * 
 	 * @return			true if taken, otherwise false
 	 */
 	public Boolean getHasTakenBottle()
@@ -108,6 +110,7 @@ public class Pantry extends Room
 
 	/**
 	 * Sets whether the Player has taken the spice jars
+	 * 
 	 * @param value 		true if taken, otherwise false
 	 */
 	public void setHasTakenSpiceJars(Boolean value)
@@ -117,6 +120,7 @@ public class Pantry extends Room
 
 	/**
 	 * Gets the value for whether the Player has taken the spice jars
+	 * 
 	 * @return			true if taken, otherwise false
 	 */
 	public Boolean getHasTakenSpiceJars()

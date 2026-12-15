@@ -9,6 +9,7 @@ public class Hearth extends InteractableObject
 	private Boolean fireLit = false;
 	private Boolean woodAdded = false;
 	private Boolean ashesCreated = false;
+	private Boolean ashesTaken = false;
 
 	/**
 	 * Default constructor
@@ -99,6 +100,31 @@ public class Hearth extends InteractableObject
 		}
 		
 		this.ashesCreated = ashesCreated;
+	}
+	
+	/**
+	 * Set the flag that ashes were taken
+	 * 
+	 * @param value			true if ashes taken, otherwise false
+	 */
+	public void setAshesTaken(Boolean value)
+	{
+		// Verify a value is passed into the method
+		if (value == null)
+		{
+			return;
+		}
+		this.ashesTaken = value;
+	}
+	
+	/**
+	 * Get whether the ashes have been created
+	 * 
+	 * @return			true if ashes taken, otherwise false
+	 */
+	public Boolean getAshesTaken()
+	{
+		return this.ashesTaken;
 	}
 
 	/**

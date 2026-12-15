@@ -22,7 +22,7 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	}
 
 	/**
-	 * (Override) Use the item
+	 * Use the item
 	 * 1.4 Use of overridden methods and/or constructors
 	 * 1.9 Proper use of @Override notation
 	 * 
@@ -116,6 +116,8 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 
 	/**
 	 * Take the object and put in inventory
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
 	public void take(Room currentRoom)
@@ -125,6 +127,8 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 
 	/**
 	 * Drop the object and remove from inventory
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override	
 	public void drop(Room currentRoom)
@@ -135,7 +139,8 @@ public class Kindling extends InteractableObject implements Takeable, Droppable,
 	/**
 	 * Message presented to Player when attempting to use object
 	 * 
-	 * @return		the message to display to the Player
+	 * @param playerCurrentRoom 			the Player's current room
+	 * @return								the message to display to the Player
 	 */
 	@Override
 	public String getUseMessage(Room playerCurrentRoom) 

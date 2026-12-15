@@ -5,6 +5,9 @@ package game;
  */
 public class GameplayException extends Exception
 {
+	 /**
+     * Required for serialization.
+     */
 	private static final long serialVersionUID = 1L;
 
 	/**

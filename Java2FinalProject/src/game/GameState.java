@@ -38,6 +38,7 @@ public class GameState
 	
 	/**
 	 * Get the single game instance
+	 * 
 	 * @return 		the sole GameState instance shared throughout the application
 	 */
 	public static GameState getInstance()
@@ -49,7 +50,6 @@ public class GameState
      * Get the appropriate localized greeting that matches the given time
      * 
      * 5.1 Use of dates and times in your application
-     * 
      * 4.2 Use of at least two of the built-in functional interfaces (#1) 
      * Uses a Supplier<LocalTime> to provide the current time when the greeting is evaluated.
      * 

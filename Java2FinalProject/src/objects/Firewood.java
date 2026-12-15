@@ -1,9 +1,7 @@
 package objects;
 
-import game.*;
 import rooms.*;
 import interfaces.*;
-import enums.*;
 
 /**
  * Class for Firewood. The Player can use this to start a fire in the Kitchen Hearth
@@ -44,6 +42,7 @@ public class Firewood extends InteractableObject implements Takeable, Droppable,
 			return false;
 		}
 
+		// If the player in in the kitchen
 		if (currentRoom instanceof Kitchen k)
 		{
 			// Player can only set a fire in the hearth

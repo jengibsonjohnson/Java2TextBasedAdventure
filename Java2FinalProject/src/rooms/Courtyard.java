@@ -12,6 +12,8 @@ public class Courtyard extends Room
 
 	/**
 	 * Default Constructor, generates all the objects in the room
+	 * 
+	 * @param frontDoor			the Front Door Object as this is shared with the Common Room
 	 */
 	public Courtyard(InteractableObject frontDoor) 
 	{
@@ -106,6 +108,7 @@ public class Courtyard extends Room
 
 	/**
 	 * Get if the Player has taken the Axe
+	 * 
 	 * @return		true if is taken, otherwise false
 	 */
 	public Boolean getHasTakenAxe()
@@ -115,6 +118,7 @@ public class Courtyard extends Room
 
 	/**
 	 * Get if the Player has taken the Firewood
+	 * 
 	 * @return		true if is taken, otherwise false
 	 */
 	public Boolean getHasTakenFirewood()
@@ -124,6 +128,7 @@ public class Courtyard extends Room
 
 	/**
 	 * Set that the Player has taken the Axe
+	 * 
 	 * @param value			true if is taken, otherwise false
 	 */
 	public void setHasTakenAxe(Boolean value)

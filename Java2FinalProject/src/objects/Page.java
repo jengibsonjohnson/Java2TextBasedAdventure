@@ -42,6 +42,8 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 
 	/**
 	 * Special actions on dropping the page
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
 	public void drop(Room currentRoom) 
@@ -62,6 +64,8 @@ public class Page extends InteractableObject implements Takeable, Droppable, Leg
 
 	/**
 	 * Special actions on taking the page
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
 	public void take(Room currentRoom) 

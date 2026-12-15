@@ -3,6 +3,9 @@ package objects;
 import interfaces.*;
 import rooms.*;
 
+/**
+ * Class for Nell's Rug. This is an InteractableObject that can be moved
+ */
 public class NellsRug extends InteractableObject implements Moveable
 {
 	private String resultMessage;
@@ -22,15 +25,11 @@ public class NellsRug extends InteractableObject implements Moveable
 				around the edges of the RUG. Someone appears to have moved it more than once,
 				despite its age and condition.
 				""");
-		
-		// Add the Hidden Compartment to the room
-		hiddenCompartment = new HiddenCompartment();
-		nellsRoom.addItem(hiddenCompartment);
-		
+
 		// Set the rug as unmoved
 		this.hasRugBeenMoved = false;
 	}
-	
+
 	/**
 	 * Get whether the Player has already moved the rug aside to reveal the hidden compartment
 	 * 
@@ -40,7 +39,7 @@ public class NellsRug extends InteractableObject implements Moveable
 	{
 		return hasRugBeenMoved;
 	}
-	
+
 	/**
 	 * Set whether the Player has moved the rug
 	 * 
@@ -53,9 +52,11 @@ public class NellsRug extends InteractableObject implements Moveable
 
 	/**
 	 * Sets the message to display to the Player when they attempt to move the rug
+	 * 
+	 * @param currentRoom 			the Player's current room
 	 */
 	@Override
-	public void move() 
+	public void move(Room currentRoom) 
 	{
 		if(!hasRugBeenMoved)
 		{
@@ -67,6 +68,13 @@ public class NellsRug extends InteractableObject implements Moveable
 					""";
 
 			setHasRugBeenMoved(true);
+
+			// Add the Hidden Compartment to the room
+			if (currentRoom instanceof NellsRoom n)
+			{
+				hiddenCompartment = new HiddenCompartment();
+				n.addItem(hiddenCompartment);
+			}
 		}
 		else
 		{

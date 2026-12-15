@@ -1,4 +1,5 @@
 package interfaces;
+
 import objects.*;
 import rooms.Room;
 
@@ -9,6 +10,8 @@ public interface Takeable
 {
 	/** 
 	 * Method to take the object and put in inventory 
+	 * 
+	 * @param currentRoom			the Player's current room
 	 */
 	public void take(Room currentRoom);
 	

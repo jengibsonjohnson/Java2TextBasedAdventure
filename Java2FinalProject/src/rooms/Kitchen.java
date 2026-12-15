@@ -233,6 +233,7 @@ public class Kitchen extends Room
 
 	/**
 	 * Set if the Player has taken the Rose object 
+	 * 
 	 * @param value			true if has taken, otherwise false
 	 */
 	public void setHasTakenRose(Boolean value)
@@ -242,6 +243,7 @@ public class Kitchen extends Room
 
 	/**
 	 * Set if the Player has taken the Lily object 
+	 * 
 	 * @param value			true if has taken, otherwise false
 	 */
 	public void setHasTakenLily(Boolean value)
@@ -251,6 +253,7 @@ public class Kitchen extends Room
 
 	/**
 	 * Set if the Player has taken the Sage object 
+	 * 
 	 * @param value			true if has taken, otherwise false
 	 */
 	public void setHasTakenSage(Boolean value)
@@ -260,6 +263,7 @@ public class Kitchen extends Room
 
 	/**
 	 * Set if the Player has taken the Daisy object 
+	 * 
 	 * @param value			true if has taken, otherwise false
 	 */
 	public void setHasTakenDaisy(Boolean value)

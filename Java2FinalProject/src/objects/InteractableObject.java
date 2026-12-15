@@ -1,8 +1,4 @@
 package objects;
-import game.*;
-import rooms.*;
-import interfaces.*;
-import enums.*;
 
 /**
  * Base class for InteractableObject
@@ -16,6 +12,7 @@ public class InteractableObject
 
 	/**
 	 * Default constructor for InteractaleObject
+	 * 
 	 * @param objectName			the name of the object
 	 * @param objectDescription		the description of the object
 	 */
@@ -28,7 +25,8 @@ public class InteractableObject
 
 	/**
 	 * Get the name of the object
-	 * @return	the name
+	 * 
+	 * @return				the object name
 	 */
 	public String getName()
 	{
@@ -37,7 +35,8 @@ public class InteractableObject
 
 	/**
 	 * Get the description of the object
-	 * @return	the description
+	 * 
+	 * @return				the object description
 	 */
 	public String getDescription()
 	{
@@ -46,7 +45,8 @@ public class InteractableObject
 
 	/**
 	 * Set the name of the object
-	 * @param objectName
+	 * 
+	 * @param objectName			the object name
 	 */
 	public void setName(String objectName)
 	{
@@ -55,7 +55,8 @@ public class InteractableObject
 
 	/**
 	 * Set the description of the object
-	 * @param objectDescription
+	 * 
+	 * @param objectDescription			the object description
 	 */
 	public void setDescription(String objectDescription)
 	{

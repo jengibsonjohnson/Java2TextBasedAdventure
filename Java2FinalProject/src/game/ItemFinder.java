@@ -15,6 +15,7 @@ import objects.InteractableObject;
  */
 public class ItemFinder<T extends InteractableObject>
 {
+	// The target class type to search for
 	private final Class<T> targetType;
 	
 	/**
@@ -42,10 +43,7 @@ public class ItemFinder<T extends InteractableObject>
 			return Optional.empty();
 		}
 		
-		return items.stream()
-						.filter(targetType::isInstance)
-						.map(targetType::cast)
-						.findFirst();
+		return items.stream().filter(targetType::isInstance).map(targetType::cast).findFirst();
 	}
 
 }

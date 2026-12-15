@@ -35,8 +35,10 @@ public class Lily extends Ingredient
 	{
 		resultMessage = null;
 		
+		// If the Player in the kitchen
 		if (currentRoom instanceof Kitchen k)
 		{
+			// And the target item is the cooking pot, add the ingredient
 			if (targetItem instanceof CookingPot p)
 			{
 				wasIngredientAdded = p.addIngredient(this, currentRoom, player);

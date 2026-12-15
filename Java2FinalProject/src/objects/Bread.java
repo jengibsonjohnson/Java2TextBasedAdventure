@@ -54,6 +54,7 @@ public class Bread extends InteractableObject implements Edible
 
 		slices = eatSlice.apply(slices);
 		
+		// If there are no more slices, set that the bread eaten
 		if (slices == 0)
 		{
 			setIsEaten(true);

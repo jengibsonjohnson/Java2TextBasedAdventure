@@ -59,6 +59,7 @@ public class CommonRoom extends Room
 	
 	/**
 	 * Get the front door object (for use by Courtyard)
+	 * 
 	 * @return			the front door object
 	 */
 	public InteractableObject getFrontDoor()

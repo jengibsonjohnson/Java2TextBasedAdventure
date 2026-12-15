@@ -33,7 +33,7 @@ public class Player
 	 * Supplier was implemented here to handle generating a random amount of KINDLING the Player
 	 * starts the game with.
 	 * 
-	 * @param startingRoom	the room the Player starts in
+	 * @param startingRoom		the room the Player starts in
 	 */
 	public Player(Room startingRoom)
 	{		
@@ -81,7 +81,8 @@ public class Player
 
 	/**
 	 * Get the Player's current room/location
-	 * @return	the Room they are in
+	 * 
+	 * @return		the Room they are in
 	 */
 	public Room getCurrentRoom()
 	{
@@ -91,7 +92,7 @@ public class Player
 	/**
 	 * Set the current room/location, the room cannot be null
 	 * 
-	 * @param newRoom	the Room they are going to
+	 * @param newRoom		the Room they are going to
 	 */
 	public void setCurrentRoom(Room newRoom)
 	{
@@ -146,7 +147,7 @@ public class Player
 	/**
 	 * Get the current inventory for the Player
 	 * 
-	 * @return	the Inventory List
+	 * @return		the Inventory List
 	 */
 	public List<InteractableObject> getInventory()
 	{
@@ -183,6 +184,7 @@ public class Player
 
 	/**
 	 * Add item to inventory
+	 * 
 	 * @param item		item to add
 	 */
 	public void addItem(InteractableObject item)
@@ -192,6 +194,7 @@ public class Player
 
 	/**
 	 * Remove item from inventory
+	 * 
 	 * @param item		item to remove
 	 */
 	public void removeItem(InteractableObject item)

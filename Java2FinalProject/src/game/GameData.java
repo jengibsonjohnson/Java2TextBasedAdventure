@@ -13,6 +13,7 @@ public class GameData
 
 	/** 
 	 * Default constructor to create the base game data
+	 * 
 	 * @param player	the created Player object
 	 * @param helper	the created Helper object
 	 * @return			the GameData object

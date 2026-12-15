@@ -9,6 +9,8 @@ public interface Edible
 {
 	/**
 	 * Eat the item 
+	 * 
+	 * @param currentRoom 		the Player's current room
 	 */
 	public void eat(Room currentRoom);
 	

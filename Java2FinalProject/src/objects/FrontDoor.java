@@ -40,6 +40,7 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 		{
 			this.isOpen = true;
 
+			// Player can only shut the door if they are in the Common Room or the Courtyard
 			if (currentRoom instanceof CommonRoom)
 			{
 				resultMessage = """
@@ -81,6 +82,7 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 		{
 			this.isOpen = false;			
 
+			// Player can only shut the door if they are in the Common Room or the Courtyard
 			if (currentRoom instanceof CommonRoom) 
 			{
 				resultMessage = """
@@ -180,6 +182,8 @@ public class FrontDoor extends InteractableObject implements Openable, Breakable
 
 	/**
 	 * Pass the break message to display to the Player
+	 * 
+	 * @return		the message to display to the Player
 	 */
 	@Override
 	public String getBreakMessage() 

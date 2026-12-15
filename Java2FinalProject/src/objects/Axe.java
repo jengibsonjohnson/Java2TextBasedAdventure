@@ -1,12 +1,7 @@
 package objects;
 
-import interfaces.Breakable;
-import interfaces.Droppable;
-import interfaces.Reusable;
-import interfaces.Takeable;
-import interfaces.Usable;
-import rooms.Courtyard;
-import rooms.Room;
+import interfaces.*;
+import rooms.*;
 
 /**
  * Class for the Axe which can be used on Breakable objects. It can be taken, dropped, and reused.
@@ -76,6 +71,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 			return false;
 		}
 		
+		// If the target is breakable, break the item
 		if (targetItem instanceof Breakable b)
 		{
 			// Break the item, use the object's break message for display
@@ -89,6 +85,7 @@ public class Axe extends InteractableObject implements Takeable, Droppable, Usab
 			return true;
 		}
 		
+		// If the target is not breakable
 		resultMessage = "\nUsing the AXE on " + targetItem.getName().toUpperCase() + " has no effect.\n";
 		
 		return false;

@@ -113,6 +113,7 @@ public class Tonic extends InteractableObject implements Collectable, Drinkable
 		
 		player.removeItem(requiredBottle);
 		player.addItem(tonic);
+		player.setHasCreatedTonic(true);
 		resultMessage = """
 				
 				You carefully fill the bottle with the shimmering blue TONIC.

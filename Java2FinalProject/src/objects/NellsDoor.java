@@ -52,6 +52,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 	 * Method to handle unlocking an object with specific item/key 
 	 * 
 	 * @param key		the object the Player is using as a Key
+	 * @return			true if the key was used, otherwise false
 	 */
 	@Override
 	public Boolean unlock(InteractableObject key)
@@ -65,7 +66,7 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 			setIsLocked(false);
 
 			// Display successful message to player
-			resultMessage = "\nYou unlock " + getName().toUpperCase() + " with " + key.getName().toUpperCase() + "\n";
+			resultMessage = "\nYou unlock " + getName().toUpperCase() + " with " + key.getName().toUpperCase() + ".\n";
 			return true;
 		}
 		else
@@ -486,6 +487,8 @@ public class NellsDoor extends InteractableObject implements Lockable, Openable,
 
 	/**
 	 * Pass the break message to display to the Player
+	 * 
+	 * @return			the message to display
 	 */
 	@Override
 	public String getBreakMessage() 

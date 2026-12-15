@@ -19,7 +19,6 @@ import java.util.ArrayList;
  * 10.1 Implementation of a database with basic CRUD operations (Create, Read, Update, Delete)
  * 10.2 Proper opening and closure of a Database resource
  * 10.3 Inclusion of prepared statements if user input is used on SQL statements
-
  */
 public class Notebook 
 {
@@ -209,7 +208,8 @@ public class Notebook
 
 	/**
 	 * Updates Note text for the existing session, if that note exists
-	 * @param updateText
+	 * 
+	 * @param updateText			the new text for the existing notes
 	 */
 	public void updateExistingNoteInSession(String updateText, int idToUpdate)
 	{

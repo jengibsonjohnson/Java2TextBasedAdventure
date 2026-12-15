@@ -35,7 +35,7 @@ public class NellsBook extends InteractableObject implements Takeable, Droppable
 	/**
 	 * Overloaded Constructor with the Common Room input to tie the room to the book
 	 * 
-	 * @param commonRoom	Room object
+	 * @param nellsRoom		Room object
 	 */
 	public NellsBook(NellsRoom nellsRoom) 
 	{

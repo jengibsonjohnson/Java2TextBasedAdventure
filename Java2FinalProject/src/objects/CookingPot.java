@@ -164,6 +164,7 @@ public class CookingPot extends InteractableObject
 			return false;
 		}
 		
+		// Return true if the ingredient was found
 		return getIngredients().stream().anyMatch(item -> item.getName().equalsIgnoreCase(name));
 	}
 
@@ -188,6 +189,7 @@ public class CookingPot extends InteractableObject
 					A black iron pot hangs over the HEARTH. A shimmery blue TONIC swirls within.
 					""");
 		}
+		
 		else if (Boolean.TRUE.equals(getIsBoiling()))
 		{
 			super.setDescription("""
@@ -196,6 +198,7 @@ public class CookingPot extends InteractableObject
 					releasing an acrid smell that immediately discourages you from drinking it.
 					""");
 		}
+		
 		else if (!ingredients.isEmpty())
 		{
 			super.setDescription("""
@@ -229,6 +232,7 @@ public class CookingPot extends InteractableObject
 			return false;
 		}
 
+		// Check if the cooking pot has all the ingredients
 		Boolean hasRose = pot.getIngredients().stream()
 				.anyMatch(item -> 
 				item != null &&

@@ -40,8 +40,10 @@ public class Rose extends Ingredient
 			return false;
 		}
 
+		// If the player is currently in the kitchen
 		if (currentRoom instanceof Kitchen k)
 		{
+			// And targeting the cooking pot, add the ingredient
 			if (targetItem instanceof CookingPot p)
 			{
 				wasIngredientAdded = p.addIngredient(this, currentRoom, player);

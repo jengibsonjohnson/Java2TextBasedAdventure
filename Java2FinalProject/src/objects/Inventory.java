@@ -22,6 +22,7 @@ public class Inventory
 
 	/**
 	 * Add item to inventory
+	 * 
 	 * @param item		item to add
 	 */
 	public void addItem(InteractableObject item)
@@ -31,6 +32,7 @@ public class Inventory
 
 	/**
 	 * Remove item from inventory
+	 * 
 	 * @param item		item to remove
 	 */
 	public void removeItem(InteractableObject item)
@@ -40,6 +42,7 @@ public class Inventory
 
 	/**
 	 * Get the current inventory for the Player
+	 * 
 	 * @return		inventory List<InteractableObject>
 	 */
 	public ArrayList<InteractableObject> getInventory()
@@ -51,8 +54,9 @@ public class Inventory
 	 * Check to see if an inventory has an object
 	 * 2.1 Use of lambda expressions in at least five scenarios (#1)
 	 * 2.5 Valid object comparison in at least one scenario
-	 * @param name
-	 * @return
+	 * 
+	 * @param name				the item to search inventory for
+	 * @return					true if the item exists, otherwise false
 	 */
 	public Boolean getHasItem(String name) 
 	{
@@ -75,8 +79,9 @@ public class Inventory
 	 * Search the inventory by keyword and return the object
 	 * 2.1 Use of lambda expressions in at least five scenarios (#2)
 	 * 4.1 Use of a variables in lambda expression
-	 * @param name
-	 * @return
+	 * 
+	 * @param name				the item to search inventory for
+	 * @return					the InteractableObject that was found
 	 */
 	public InteractableObject searchInventory(String name)
 	{

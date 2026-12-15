@@ -1,9 +1,8 @@
 package objects;
 
-import game.*;
+import game.ItemFinder;
 import rooms.*;
-import interfaces.*;
-import enums.*;
+
 
 /**
  * Class for ASHES, created by combining KINDLING and FIREWOOD in HEARTH
@@ -44,6 +43,7 @@ public class Ashes extends Ingredient
 			return false;
 		}
 
+		// If the player is in the kitchen, targeting the cooking pot, add ingredient 
 		if (currentRoom instanceof Kitchen k)
 		{
 			if (targetItem instanceof CookingPot p)
@@ -70,20 +70,49 @@ public class Ashes extends Ingredient
 	}
 
 	/**
-	 * No special behavior when dropped
+	 * Special action when the Ashes are dropped
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
 	public void drop(Room currentRoom) 
 	{
-		// No special actions
+		// If the player is in the Kitchen
+		if (currentRoom instanceof Kitchen k)
+		{
+			// Find the Hearth object in the Kitchen using generic ItemFinder class
+			ItemFinder<Hearth> hearthFinder = new ItemFinder<>(Hearth.class);
+			Hearth hearth = hearthFinder.findFirstIn(k.getInventory()).orElse(null);
+			
+			// Set the new description
+			hearth.setDescription("""
+					
+					The fire has burned low, leaving a bed of gray ASHES streaked with faint 
+					orange embers that still radiate heat.
+					""");
+		}
 	}
 
 	/**
-	 * No special behavior when taken
+	 * Special action when the ashes are picked up
+	 * 
+	 * @param currentRoom		the Player's current room
 	 */
 	@Override
 	public void take(Room currentRoom) 
 	{
-		// No special actions
+		/// If the Player is in the kitchen
+		if (currentRoom instanceof Kitchen k)
+		{
+			// Find the Hearth object in the Kitchen using generic ItemFinder class
+			ItemFinder<Hearth> hearthFinder = new ItemFinder<>(Hearth.class);
+			Hearth hearth = hearthFinder.findFirstIn(k.getInventory()).orElse(null);
+			
+			// Set the new description
+			hearth.setDescription("""
+					
+					The fire has burned low, leaving orange embers that still radiate heat.
+					""");
+		}
 	}
 }
